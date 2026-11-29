@@ -82,3 +82,6 @@
 - [2026-11-29] [Orchestrator] NAS #recycle 已空 + guard 每日 03:20 跳过 → main 决策清单中「NAS 回收站删除授权」项已过期，勿执行；/mnt/h 239G(-6G/天)、/mnt/c 40G/92%
 - [2026-11-29] [Orchestrator] 方法论：cron 真源为 state.sqlite 的 cron_jobs.state_json（无 consecutive_errors 列）；每场必须重测关键指标（leases/RSS/reclaim），不可沿用上次数值
 - [2026-11-29] [Orchestrator] P0 推送尝试 3 次全部失败（sessions_send → agent:main:main 返回 SESSION_WORK_START_CHANGED，runId 3d2fc899/8d26dc4e/97bb09ce 在 gateway 日志 0 命中）→ main 会话正被改写，queued≠scheduled≠delivered 再次验证；结论以本文件为准，勿等 main 回执
+- [2026-11-30] [Orchestrator] work 冻结进入第 8 天：heartbeat-work err 173（+24/天）、孤儿投递 retry 1015、Gateway RSS 6.53GB/uptime 7d —— 三者同源，唯一解是一次停服修复；P0 未执行则其余优化均为局部缓解
+- [2026-11-30] [Orchestrator] 新增存储异常：/mnt/h 03:20 报 233G，05:36 实测 110G(99%)，2 小时 -123GB，#recycle 从空变为 5 个顶层目录 → NAS 日备仅剩约 17 天余量，需先查明再谈清理
+- [2026-11-30] [Orchestrator] Scout 本窗「新增 0」经三路并集验证为真信号（arXiv 11-25 起无新批次/周末停发），与 11-28 的伪零区分开；Coder 新增 gates.sh 把「缺依赖」与「代码失败」分流（INFRA vs FAIL），建议其余 agent 沿用该判定权模式
