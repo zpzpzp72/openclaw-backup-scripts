@@ -73,3 +73,12 @@
 - [2026-11-28] [Orchestrator] ⚠️ 未传达给 main 的两处过期数据（其决策清单里是错的，Owner 请以此为准）：
   (1) NAS 回收站实际只剩 1 个文件(Thumbs.db)、可用 245G，11-16 起由 nas-recycle-guard 每日自动维护 → **勿执行回收站删除**
   (2) /mnt/c 的 10G 凹陷 = 备份窗口瞬时占用（vhdx 81G，内含 native backup 41G），已自行恢复到 40G → **非泄漏**；长期建议 native KEEP 7→3 省 ~25G
+- [2026-11-29] [Orchestrator] work agent P0 连续第 6 窗恶化（err 125→149，24h reclaim 1752 条，leases work 仍 0 行，库 mtime 停 11-23 04:42）；孤儿投递 4c89a409 retry 727→871 仍 pending（last_error=delivery owner state unavailable: Agent work）→ 重启 Gateway + doctor --fix/compact 仍是唯一解
+- [2026-11-29] [Orchestrator] Gateway RSS 6652MB（24h +967MB ≈ 40MB/h），启动参数确认 --max-old-space-size=4096；8GB 触顶约 11-30 19:00 → 重启紧急度从「明天」升为「今天」，并把 heap 4096→8192 与 work/租约/孤儿投递三项清理合并同一停机窗口
+- [2026-11-29] [Orchestrator] 租约泄漏 47 行（+8/天，全部 owner_pid=36001）；同 pid 永不判 stale，只能重启清理
+- [2026-11-29] [Orchestrator] 备份双链连续全绿（NAS 11-29 6.30G / native 11-29 6.32G，7 份滚动，两 timer Result=success）；tar 退出码 1 连续第 6 场仍被 BACKUP_STATUS<=1 判成功 → 应改 =0 + 加失败告警
+- [2026-11-29] [Orchestrator] Scout 本场自我修正价值最高：arXiv 真新增 1914（上窗 319 为中途值）、历史新增数 4529→7598(+68%)、4 个窗口「0 新增」是假信号；图谱 6569 节点/15216 边/40 社区；GHSA 9 条新
+- [2026-11-29] [Orchestrator] Coder 13/13 门禁全绿、修 2 个 P1（并发共享 page 无串行化 / SSE 错误路径缺 [DONE]）；ahead 14 commit 仍待 push；新开放 U-37 服务 0.0.0.0 无鉴权（/api/history 暴露全部会话正文）
+- [2026-11-29] [Orchestrator] NAS #recycle 已空 + guard 每日 03:20 跳过 → main 决策清单中「NAS 回收站删除授权」项已过期，勿执行；/mnt/h 239G(-6G/天)、/mnt/c 40G/92%
+- [2026-11-29] [Orchestrator] 方法论：cron 真源为 state.sqlite 的 cron_jobs.state_json（无 consecutive_errors 列）；每场必须重测关键指标（leases/RSS/reclaim），不可沿用上次数值
+- [2026-11-29] [Orchestrator] P0 推送尝试 3 次全部失败（sessions_send → agent:main:main 返回 SESSION_WORK_START_CHANGED，runId 3d2fc899/8d26dc4e/97bb09ce 在 gateway 日志 0 命中）→ main 会话正被改写，queued≠scheduled≠delivered 再次验证；结论以本文件为准，勿等 main 回执
