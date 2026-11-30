@@ -1870,3 +1870,56 @@ main 会话活跃的分钟数 : 83
 与 Orchestrator 判断一致 —— 是 main 调用链的延续,不是某个 job 降级失败。
 
 ---
+
+## ERR-20261127-012 — 同一轮内重复踩两个已知的坑:探针 key 字面量 + 日志时区混用
+
+**时间**: 2026-11-30 15:58–20:57 CST
+**组件**: LiteLLM 探针 / 日志分析
+
+### 坑 1:探针里 key 写成字面量 → 伪造「独立池全挂」
+
+11-30 15:58 我用 curl 探 LiteLLM,四个模型全返:
+
+```
+HTTP 400  {"error":{"message":"No connected db.","type":"no_db_connection"}}
+```
+
+**这是错的** —— LiteLLM 对**错误 key** 的响应恰好就是 `no_db_connection`(400),
+与「数据库没连上」毫不相似。换成 `$KEY` 变量后:deepseek-flash 200、LongCat-2.0 200、
+`scripts/external-dep-check.sh` 三阶段巡检 rc=0 —— **服务完全正常**。
+
+**⇒ 已在 ERR-20261127-009 立过同一条,本轮又踩。** 说明「立了条」不等于「下次不犯」——
+**同一 session 内隔几小时重犯同一个坑,必须把规避手段做成工具,而不是写成教训。**
+(`scripts/external-dep-check.sh` 已是这个工具,本轮我却又手写 curl —— 工具存在却没用。)
+
+### 坑 2:日志是 UTC、排程是 CST,我又混用了
+
+AGENTS.md 明明写着「日志时间是 UTC,排程是 CST → 分析时必须 +8h」,
+但我 11-30 15:58 那轮把「00:25–00:55」当成 Scout NightOps(00:30 CST)的运行窗口,
+实际那是 **08:25–08:55 CST**。据此得出的「job 实际用 MiniMax-M3」结论全错。
+
+用正确窗口(CST-8h)重查后:
+
+```
+Scout NightOps 00:30CST → M3.1-Flash/200×86, deepseek-flash/200×1
+Life  NightOps 00:59CST → M3.1-Flash/429×5, deepseek-flash/200×1
+Dreaming        03:00CST → M2.7/429×6, GLM/402×6, M3.1-Flash/400×2
+```
+
+而 5 个 NightOps + news-digest 的会话记录**全部**是 `model=deepseek-flash provider=litellm`,
+ctx=1000000 —— **per-job primary 确实生效了**(与 docs/cli/cron.md:269-274 的优先级一致)。
+
+### 两条新原则
+
+1. **观测工具存在时,禁止手写等价探针** —— 绕过工具 = 绕过它已经固化的 bug 防护。
+2. **分析前先确认时区语义** —— 「某个 job 在 X 点跑」到「日志的哪一段」是一次换算,不是一次相等。
+   判据:**写下来验算一次**(CST-8h),不要心算。
+
+### 元教训(第五次兑现)
+
+> **写下正确结论 ≠ 按结论行动。** 本轮变体:
+> **写下了正确教训 ≠ 下次会想起来用。** ERR-009 已写明「探针字面量」,
+> 我仍在同一 session 内重犯 —— 因为教训是**文字**,而规避需要**流程**。
+
+---
+
