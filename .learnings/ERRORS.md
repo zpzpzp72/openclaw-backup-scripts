@@ -1923,3 +1923,52 @@ ctx=1000000 —— **per-job primary 确实生效了**(与 docs/cli/cron.md:269-
 
 ---
 
+
+## ERR-20261129-009 — fallback 链被改成「全走同一个故障域」,LiteLLM 挂时全员无路可走
+
+**时间**: 2026-11-30 05:30 → 21:10 CST
+**组件**: cron job fallback 链 / LiteLLM 代理
+
+### 现象
+
+11-30 03:01 起 LiteLLM 代理对**所有**模型返回 `400 {"type":"no_db_connection"}`:
+
+```
+health/liveliness → 200   (不碰 DB 的静态端点)
+health/readiness  → 200
+/v1/models       → 401   (无 key)
+/v1/chat/completions → 400 no_db_connection  (带 key,连测 6 次全 400)
+```
+
+**「进程活着」与「能服务请求」是两回事** —— health 端点不碰数据库,DB 断了它照样 200。
+
+### 真正的损失:fallback 链被改成了单一故障域
+
+另一个 agent(orchestrator)把 7 个 job 的 job 级 fallback 从
+`minimax/MiniMax-M2.7, minimax/MiniMax-M3.1-Flash`（**直连**,不经 LiteLLM）
+改成了 `litellm/LongCat-2.0, litellm/MiniMax-M2.7`（**全部经 LiteLLM**）。
+
+⇒ LiteLLM 的 DB 一断,这些 job **连一条退路都没有** —— 降级链上的每一项都在同一个故障域里。
+
+### 修法
+
+job 级 fallback 恢复为 `[minimax/MiniMax-M2.7, minimax/MiniMax-M3.1-Flash, litellm/LongCat-2.0]`:
+
+- **primary** = `litellm/deepseek-flash`（独立配额池，LiteLLM 正常时最优）
+- **fallback[0..1]** = `minimax/*` **直连**（不经 LiteLLM → 与 LiteLLM 故障解耦）
+- **fallback[2]** = `litellm/LongCat-2.0`（同池但不同模型）
+
+实测：`minimax/MiniMax-M2.7` 直连 **200 / 3.4s 可用**（与 LiteLLM 无关）。
+备份：`/tmp/cron_backup_20261130-2110/cron_list.json`
+
+### 通用教训
+
+1. **fallback 链的每一项必须在【不同的故障域】**,不能只是「不同的模型」。
+   两个模型挂在同一个代理后面 = 一个故障点。
+2. **health 端点 200 不代表服务可用** —— 要用真实业务请求验证。
+   `no_db_connection` 这种错误只有真正发请求才看得见。
+3. **多 agent 并行改同一配置要有单一裁决者**（MEMORY 早已记过,这次又发生):
+   对方把直连兜底改成了同域兜底,若无人复核,就是一次静默的可用性下降。
+   ⇒ 每次改完 fallback,**必须验证「是否还有非本故障域的退路」**。
+
+---
