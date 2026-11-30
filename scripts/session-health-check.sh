@@ -27,8 +27,15 @@ mkdir -p "$WS/logs"
     echo "   → 这是【检查器自身故障】,不是「系统无风险」。不要把这次结果当成正常。"
   else
     timeout 300 python3 "$WS/scripts/session-health-checker.py" 2>&1
-    RC=$?
     echo "  [checker rc=$RC]"
+    echo "  --- 外部依赖分阶段巡检 ---"
+    timeout 120 bash "$WS/scripts/external-dep-check.sh" 2>&1
+    DRC=$?
+    echo "  [external-dep rc=$DRC]"
+    if [ "$DRC" -ne 0 ]; then
+      echo "  ⚠️ 外部依赖不可用(见上方阶段判读):阶段1=进程/阶段2=认证/阶段3=后端"
+    fi
+    RC=$?
     if [ "$RC" -eq 2 ]; then
       echo "  ❌ 体检未取得有效数据(rc=2),本轮结论【无效】,不要当成「无风险」。"
     fi
