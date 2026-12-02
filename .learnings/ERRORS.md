@@ -2103,3 +2103,62 @@ nas-recycle-cleanup.sh --days 7  DRY RUN  →  候选 1 份, 合计可释放 8 G
    必须用 `ls -la`(顶层)+ `find -maxdepth 1` + 文件计数求和来替代递归 `du`。
 
 ---
+
+## ERR-20261203-001 — 会话 ctx 取自「配置声明的 contextWindow」,与模型实际能力无关
+
+**时间**: 2026-12-02 20:30 → 2026-12-03 05:15 CST
+**组件**: `openclaw.json` `models.providers.*.models[].contextWindow`
+
+### 现象
+
+agent 会话被「钉死」在小上下文: 换模型后旧会话仍按小 ctx 算预算 → 必然 `Context overflow`。
+长期把它归因为「fallback 链末位放了小上下文模型」,并计划把该模型从链里删掉。
+
+### 根因(实测)
+
+```
+会话记录的 ctx   模型                          配置声明     实际能力
+1048576           minimax/MiniMax-M3              1048576      -
+1048576           minimax/MiniMax-M3.1-Flash      1048576      -
+1000000           litellm/deepseek-flash         1000000      -
+  204800           minimax/MiniMax-M2.7             204800      -
+  131072           ollama/qwen3.6:27b              131072      262144
+```
+
+**每个会话的 ctx 精确等于配置里声明的 `contextWindow`** —— 与模型实际能力无关。
+
+而 `ollama/qwen3:4b-instruct` 的声明是 **8192**,实际能力是 **262144**(差 32 倍),
+且它**功能完全正常**(实测 `status=200 / outputs:1 / PONG`)。
+
+### ⇒ 修法应当是「改声明值」,不是「删模型」
+
+```
+删除兜底项  → 失去最后一个【本地、不依赖任何上游】的选择(MiniMax 会 429、LiteLLM 已 400)
+改声明值    → 兜底仍在,但不再把会话 ctx 钉在 8k
+```
+
+影响面: 9 条链末位(defaults + 8 个 agent)引用 `ollama/qwen3:4b-instruct`;
+job 级 0 个引用(它们的兜底末位是 minimax/* 直连,ctx 204800/1048576,不受影响)。
+
+### 顺带发现:另一类同型错误
+
+```
+openrouter/qwen/qwen3.6-plus            声明 32000
+siliconflow/Qwen/Qwen2.5-7B-Instruct     声明 32000
+siliconflow/Qwen3.5-397B-A17B            声明 32000
+siliconflow/stepfun-ai/Step-3.5-Flash    声明 32000
+litellm/Qwen2.5-7B / Step-3.5-Flash / qwen3.6-plus  声明 32000
+```
+
+这些是 32000 —— 属「该模型本身就小」还是「声明抄了默认值」需逐个核(尚未核)。
+
+### 教训
+
+1. **配置里的数值是【声明】,不是【事实】。**
+   我把「声明 8192」当成了「这个模型只有 8192」,于是想删它 —— 差点删掉一个完全正常的模型。
+   ⇒ 凡看到「某模型很小/某能力不足」,先核**实际能力**,再决定是换模型还是改声明。
+2. **「症状指向的对象」未必是「问题所在」。**
+   症状是「会话 ctx 小」,我直接去找「谁把 ctx 弄小了」,却没问「ctx 是从哪来的」。
+   ⇒ 遇到「某状态被写死」类问题,先定位**写入源**,再谈改谁。
+
+---
