@@ -1972,3 +1972,90 @@ job 级 fallback 恢复为 `[minimax/MiniMax-M2.7, minimax/MiniMax-M3.1-Flash, l
    ⇒ 每次改完 fallback,**必须验证「是否还有非本故障域的退路」**。
 
 ---
+
+## ERR-20261202-001 — 「永久性失败」被当成「可重试」→ 无限重试循环;且重启会搬故障而非修故障
+
+**时间**: 2026-11-25 → 2026-12-02 07:00 CST
+**组件**: delivery queue (`delivery_queue_entries`) / agent DB lease / Gateway 重启
+
+### 现象
+
+scout agent 每 60 秒报一次 `SQLite session reclamation commit checkpoint expired`，
+13:00-15:00 两小时内 2031 次；投递条目 `ce09847c` 同期重试 1874 次。
+
+### 完整因果链(全部实测)
+
+```
+11-25 起  scout 的回复以【卡片回复】形式发给飞书消息 fdb4ed26-1479-4989-84bb-7bd41bca8a54
+          (reply.source=implicit, 隐式回复) 
+        → 该 message id 已失效 → Feishu 返 99992354
+          "The request you send is not a valid {open_message_id} or not exists"
+          (11-25 至今 32 次 Failed to route，【全部】同一 code)
+        → delivery entry 状态 = unknown_after_send（不敢盲重投）
+        → requiresProducerClaim=true → 等生产者(scout)认领
+        → 结算需 patch scout 的 session DB
+        → scout 的 lease 已失效 → reclaim checkpoint expired → 拒绝
+        → entry 永远 settlement_pending → 每 60 秒重试一次，无终止条件
+```
+
+### 关键对照
+
+```
+entry      retry_count  recovery_state        状态
+4c89a409   1272         completed_permanent   work 的,已达终态
+ce09847c   1            settlement_pending     scout 的,唯一非终态
+
+队列 319 条里: 315 completed_permanent / 3 completed_bounded / 1 settlement_pending
+```
+
+### 教训 1:两种「重投失败」的处置完全相反
+
+```
+暂时性(网络/限流)      → 该重试,退避后重投
+永久性(资源已不存在)    → 重试无意义,而当前实现会无限重试
+```
+
+`unknown_after_send` 的语义是「我不知道对方收没收到,所以不盲重投」——
+**但配套的重试循环仍然每 60 秒跑一次**,于是「不敢重投」变成了「不停重试」。
+
+⇒ **任何重试循环都必须回答:「重试多少次后放弃? 放弃后做什么?」**
+只写「不敢盲重投」而不写终止条件 = 无限循环。
+
+### 教训 2:「重启修好了 agent X」是假象
+
+```
+work   reclaim 错误末次 Dec 02 00:38:28 → 之后 0 次   ✅
+scout  reclaim 错误首次 Dec 02 00:41:43 → 之后 3809 次 ❌
+```
+
+Gateway 重启会恢复一批 agent 的 lease，于是**卡住的投递条目转而阻塞下一个目标 agent**
+(它要重投就得 patch 目标 agent 的 DB,patch 失败就一直卡着)。
+
+⇒ **故障沿「投递链」传播,不是沿「agent」隔离**。
+⇒ 修复动作后必须**复查其他 agent 是否新增同类错误**,不能只看被修的那个。
+
+### 教训 3:表象与根因可隔三个环节
+
+```
+表象: SQLite session reclamation commit checkpoint expired (像 DB 损坏)
+  ↓ 一层
+中间: delivery entry 永远 settlement_pending
+  ↓ 再一层
+根因: 飞书 message id 已失效 → reply API 恒返 400
+```
+
+`doctor --session-sqlite inspect --session-sqlite-agent scout` 报 **0 issue(s)** —— 因为 DB 确实没坏。
+
+### 附带:我自己在同一议题上连续三次归因错误
+
+```
+v46      猜「heartbeat 继承全局链」  → heartbeat 全部 skipped,从未调模型
+v47      猜「agent:main 主会话自己」  → 该窗口 main 只有 2 次调用
+v49 初稿 猜「ownerAllowFrom 缺失」    → telegram:123456789 在配置里零命中,
+                                         它是 openclaw status 的【示例文案】
+```
+
+⇒ 每次都是**用了一个看起来合理但未经反证的机制**。
+⇒ 判据:凡写「根因是 X」,必须附**「什么证据会推翻它」**,并在写完后**主动去找那个证据**。
+
+---
