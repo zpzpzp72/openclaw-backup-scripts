@@ -23,6 +23,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _pending_delivery import pending_delivery_entries
+
 CTX_TOKEN_LIMIT = 200000
 CTX_WARN_RATIO = 0.5
 PINNED_CTX_LIMIT = 32768
@@ -328,6 +331,19 @@ def main():
         print('  ⚠️ 全局 fallback 链末位是小上下文模型(' + str(len(bad)) + ' 条, 改 openclaw.json 需 ZP 批准):')
         for b in bad:
             print('    ' + str(b['agent']).ljust(14) + ' 末位=' + str(b['last']).ljust(32) + ' context=' + str(b['ctx']))
+    pending, perr = pending_delivery_entries()
+    if pending:
+        print('  🔴 投递队列卡住(这是 reclaim 报错的【根因】,不是症状):')
+        for pe in pending:
+            print('    ' + pe['id'][:38] + '  state=' + pe['state'] + '  retries=' + str(pe['retries']))
+            print('        target=' + pe['target'] + '  channel=' + pe['channel'] + '  status=' + pe['status'])
+            if pe['error']:
+                print('        error=' + pe['error'][:150])
+        print('  → 根因链: 该 entry 要结算就得 patch 目标 agent 的 session DB,')
+        print('     而目标 agent 的 lease 已失效 → 拒绝 → entry 永远 pending → 每 60 秒重试')
+        print('  → 处置: 停 Gateway 后 openclaw doctor --fix(解 lease), 再让队列收敛')
+    elif perr:
+        print('  ⚠️ 投递队列读取失败: ' + perr + ' (本项结论无效)')
     print('  -> P0 处置: 停机后 openclaw doctor --fix(需 Gateway 重启)')
     print('  -> P1 处置: 若某任务反复 context overflow, 把它改 isolated 或轮转主会话')
     return RC_RISK if (risky or pins) else RC_OK
