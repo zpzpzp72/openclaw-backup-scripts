@@ -194,9 +194,12 @@ def job_chain_landmines():
                 continue
             aid = j.get('agentId')
             ga = None
-            for v in ((CFG.get('agents') or {}).get('entries') or {}).values():
-                if str(v.get('name')) == str(aid):
-                    ga = v.get('model') or {}
+            entries = (CFG.get('agents') or {}).get('entries') or {}
+            # 按 key 或 name 匹配 —— main 这个 entry 的 name 字段是 None,
+            # 只按 name 匹配会永远查不到 main 的链(2026-12-02 实测误判「无独立池兜底」)
+            for ek, ev_ in entries.items():
+                if str(ek) == str(aid) or (ev_ or {}).get('name') == aid:
+                    ga = ev_.get('model') or {}
                     break
             gp = ga.get('primary') if ga else None
             gfb = (ga.get('fallbacks') or []) if ga else []
