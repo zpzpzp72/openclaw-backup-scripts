@@ -2391,3 +2391,36 @@ IP 判定函数里留了一行草稿代码 `if ($ip -match '^\') { return $false
 - `param()` 块里 `[switch]$Apply,` 的**尾逗号在写盘时丢失** → `MissingEndParenthesisInFunctionParameterList`，
   解析错误指向最后一行参数，很有迷惑性。写完 PowerShell 脚本必须先跑一次 `-WhatIf`/DRY RUN 验证解析。
 - 非法正则 / 语法错误的**首要症状是静默返回空**，不是显式报错 → 校验脚本必须自带一个「必然命中」的自测样本。
+
+---
+
+## ERR-20261215-004 — 「查不到任务」的三重陷阱:try/catch 抓不到非终止性错误 / 非提权看不见 SYSTEM 任务 / Once+Repetition 不可靠
+
+### 现象（2026-12-15 装 RDP 自动封禁计划任务时连续踩中）
+
+1. 安装器用 `Register-ScheduledTask` 注册 **AtStartup** 触发器，在非提权下报 `Access is denied (0x80070005)`，
+   但 `$ErrorActionPreference = 'Continue'` → 这是**非终止性错误** → try/catch **完全没触发** →
+   该步骤被记成 `ok=true` → **假成功**
+2. 提权注册时 elevated 查询确实看到 2 个任务；但 **Once + Repetition** 的那个只触发了**一次**就再没触发
+3. 非提权会话里 `Get-ScheduledTask` / `schtasks /query` / `Get-ChildItem C:\Windows\System32\Tasks`
+   **全都查不到**这两个 SYSTEM 任务 → 一度误判「任务被删了」
+
+### 根因
+
+1. `ErrorActionPreference=Continue` 时 cmdlet 失败是**非终止性**错误，`try/catch` 抓不到 → 必须显式查 `$LASTEXITCODE`
+2. **SYSTEM 任务的定义对非提权会话不可读**（System32\Tasks 目录 ACL + TaskCache ACL）→ 非提权查询**静默返回空** →
+   「查不到」≠「不存在」
+3. `New-ScheduledTaskTrigger -Once -RepetitionDuration 3650 天` 这类自定义重复触发器不如 `schtasks /create /sc minute` 可靠
+
+### 正确做法
+
+1. 注册类操作：`$ErrorActionPreference='Stop'` + 检查 `$LASTEXITCODE` + **注册后立即回查确认存在**，两条都过才算成功
+2. 验证「任务是否活着」用**黑盒**：看它写出的痕迹文件有没有按周期增长，而不是去查任务存储
+3. 需要 SYSTEM / 开机触发器时用 `schtasks.exe /create`（实测持久），不要用 Register-ScheduledTask 的 AtStartup
+4. 查不到任何东西时，先问「我这个会话有权限看吗」，再问「它是不是没了」
+
+### 附带
+
+- bash 里内联 PowerShell 的 `$_` 会被 shell 展开 → 「表达式或语句中包含意外的标记」。含 `$_` 的 PS 一律落 .ps1 文件
+- PS 脚本混入**中文字面量** + 无 BOM UTF-8 → 按 ANSI/GBK 解读 → 乱码字节破坏引号 → 整个脚本 ParserError。
+  **PS 脚本一律全 ASCII**（这条我当天已犯两次）
