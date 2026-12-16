@@ -2472,3 +2472,75 @@ kill -9 27909 2>/dev/null; pkill -9 -f 'lw2.sh' 2>/dev/null; sleep 1; date ...; 
 3. **拿到空输出时，先跑一条最小命令确认通道正常**（如 `date`），再判断是「无数据」还是「命令死了」
    —— 这是 ERR-20261127-001/002 的同族：取不到数据 ≠ 数据表明没问题
 4. 同类自伤还有：`kill $(pgrep -f <pattern>)` 会把当前 shell 一起带走
+
+---
+
+## ERR-20261216-001 — npm 的 registry+proxy 组合会把大 packument 拖死；换镜像又可能撞 400
+
+### 现象
+
+升级 2026.10.5 → 2026.12.12 连续失败两轮：
+
+- 第一轮：`npm i openclaw@2026.12.12` 跑了 23 分钟，rchar 停在 50,181,414 且 **8 秒零增长**，CPU 仅 12s，npm cache 零新增 → **卡死不是慢**
+- 第二轮：换 npmmirror 后 `npm error 400 Bad Request - GET https:[redacted-path]`（某个 `@openclaw/*` 子包在镜像上不可用）
+
+### 根因
+
+1. WSL 直连境外 TLS 被挡（baidu 200；npmjs/npmmirror/ipify 全 SSL_ERROR_SYSCALL）
+2. npm 被 `~/.npmrc` 强制走 APNetwork 代理，而该代理扛不住 openclaw 的 **27.9MB 完整 packument**
+3. 换镜像绕开大文件问题，却在子包上撞 400 → 两头堵
+
+### 正确做法
+
+1. **动升级前先单独实测下载吞吐**，不要用「curl 单个小文件 200」代表整条链路可用：
+   packument / tarball / 子包分别测，记录 size/time/speed
+2. 代理可用时优先走**官方 registry**（子包齐全）；镜像只在确认覆盖完整依赖树后用
+3. 判「卡死」用 `/proc/<pid>/io` 的 rchar/wchar 两次采样 + npm cache 文件增量，**不要用挂钟时间**
+4. npm 不认 `no_proxy`（认 `noproxy`）；用错键名会静默不生效
+
+---
+
+## ERR-20261216-002 — 用 `ps | grep "openclaw update"` 判断 updater 是否存活 → 假阴性
+
+### 现象
+
+看到 `update status` 长期停在 `Phases: requested`，`ps aux | grep "[o]penclaw update"` **一个都没匹配到**，
+于是判定「handoff 进程已死、升级静默失败」，差点放弃。
+
+### 根因
+
+托管式升级的真实进程名是：
+
+- `/usr/local/lib/nodejs/.../node /tmp/openclaw-update-run-handoff-XXXX/handoff.cjs ...`（handoff 包装器）
+- `openclaw`（**裸进程名**，`openclaw update --yes` 的实际执行体）
+
+两者都**不包含 "openclaw update" 这个连续子串** → grep 必然漏。
+
+### 正确做法
+
+1. 判断进程存活用 **PID + `/proc/<pid>/cmdline`**（或 `pgrep -f handoff`），不要靠易碎的字符串匹配
+2. **「grep 不到」≠「不存在」**（与 ERR-20261215-004 同族）
+3. 先取进程列表再逐个读 cmdline，而不是先猜模式
+
+---
+
+## ERR-20261216-003 — 给上游产物打补丁时锚点写死版式 → 上游改版后静默失效
+
+### 现象
+
+`scripts/openclaw-mic-button-deploy.sh` 跑完输出 `Deployed: ...openclaw-mic-button-20261216-200533.js`，
+但随后 python 段抛 `needle missing after dedup` → **js 文件建了，index.html 里却没有引用** →
+Control UI 上 mic 按钮不会出现。**脚本退出码仍非零、且前半段已打印 "Deployed"，看起来像成功。**
+
+### 根因
+
+注入锚点写死为两空格缩进 + 换行的字面量 `"  </body>\n</html>"`；
+而 2026.12.13 的 index.html 结尾是 `</script> </body></html>` —— **同一行、无换行**。
+
+### 正确做法
+
+1. 给上游产物打补丁，锚点要锚**语义位置**而不是**版式**：用 `src.rfind("</body>")` 定位最后一个 `</body>` 再插入
+2. 去重正则要容忍任意空白：`\s*<script[^>]*mic-button[^>]*></script>`
+3. **注入后必须回读验证**（grep 引用是否真的进了 index.html），并清理注入失败留下的孤儿文件
+4. 部署脚本的「前半段成功 + 后半段失败」要能被上层看见：失败时**删除已创建的产物**（本脚本已做 `rm -f "$NEW_FILE"`），
+   并且**验证步骤要独立于脚本自述**——我这次是靠「grep index.html 里的引用」才发现失败，脚本自己的输出是误导的

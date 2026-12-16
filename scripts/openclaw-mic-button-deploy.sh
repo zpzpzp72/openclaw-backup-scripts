@@ -76,9 +76,11 @@ if [ -n "$CURRENT_REF" ]; then
   log "RECOVER: index.html reference $CURRENT_REF → openclaw-mic-button-$TS.js"
 else
   # FRESH DEPLOY: no reference at all
-  NEEDLE=$'  </body>\n</html>'
-  if ! grep -qF "$NEEDLE" "$INDEX"; then
-    log "FATAL: expected needle '$NEEDLE' not found in index.html — manual review required"
+  # Anchor on the LAST </body>, not on a fixed "  </body>\n</html>" literal:
+  # upstream 2026.12.13 emits "</script> </body></html>" on one line, so the old
+  # literal silently stopped matching (file created, reference never injected).
+  if ! grep -qF "</body>" "$INDEX"; then
+    log "FATAL: no </body> anchor found in index.html — package layout changed?"
     rm -f "$NEW_FILE"
     exit 3
   fi
@@ -88,11 +90,12 @@ import re
 p = "$INDEX"
 with open(p) as f: src = f.read()
 # Remove any existing openclaw-mic-button script tags before the </body> marker
-src = re.sub(r'\n    <script type="module" src="/openclaw-mic-button-\d+-\d+\.js"></script>', '', src)
-needle = "  </body>\n</html>"
-if needle not in src:
-    raise SystemExit("needle missing after dedup")
-new = src.replace(needle, f'    <script type="module" src="/openclaw-mic-button-$TS.js"></script>\n  </body>\n</html>', 1)
+src = re.sub(r'\s*<script type="module" src="/openclaw-mic-button-[^"]*\.js"></script>', '', src)
+idx = src.rfind("</body>")
+if idx == -1:
+    raise SystemExit("no </body> anchor after dedup")
+tag = '\n    <script type="module" src="/openclaw-mic-button-$TS.js"></script>'
+new = src[:idx] + tag + src[idx:]
 with open(p, 'w') as f: f.write(new)
 PYEOF
   log "DEPLOY: injected script tag in index.html"
