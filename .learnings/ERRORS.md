@@ -2544,3 +2544,6 @@ Control UI 上 mic 按钮不会出现。**脚本退出码仍非零、且前半�
 3. **注入后必须回读验证**（grep 引用是否真的进了 index.html），并清理注入失败留下的孤儿文件
 4. 部署脚本的「前半段成功 + 后半段失败」要能被上层看见：失败时**删除已创建的产物**（本脚本已做 `rm -f "$NEW_FILE"`），
    并且**验证步骤要独立于脚本自述**——我这次是靠「grep index.html 里的引用」才发现失败，脚本自己的输出是误导的
+## 2026-12-16 — `openclaw cron scratch --json` 返回形状(自伤小坑)
+- 现象: `scratch --json` 顶层是 {scratch:{content,revision,updatedAtMs}, currentRevision, maxBytes}，直接当字符串写入会 TypeError。
+- 做法: 取 `d['scratch']['content']`；写回用 `--expected-revision <currentRevision> --file <path>`（必须真实存在的文件，先落盘再传）。
