@@ -26,8 +26,16 @@ mkdir -p "$WS/logs"
     echo "❌ 体检失败: PATH 里找不到 openclaw CLI (PATH=$PATH)"
     echo "   → 这是【检查器自身故障】,不是「系统无风险」。不要把这次结果当成正常。"
   else
+    # ★ 2026-12-16 修: 原来直接引用未赋值的 $RC(set -u 下=unbound variable),
+    #   脚本在第 30 行就中断 -> 「外部依赖巡检」整段从未执行过(日志里 0 次)。
+    #   现在分别捕获两段退出码,并把整体结论写清楚。
     timeout 300 python3 "$WS/scripts/session-health-checker.py" 2>&1
-    echo "  [checker rc=$RC]"
+    CRC=$?
+    echo "  [checker rc=$CRC]"
+    if [ "$CRC" -eq 2 ]; then
+      echo "  ❌ 体检未取得有效数据(rc=2),本轮结论【无效】,不要当成「无风险」。"
+    fi
+
     echo "  --- 外部依赖分阶段巡检 ---"
     timeout 120 bash "$WS/scripts/external-dep-check.sh" 2>&1
     DRC=$?
@@ -35,10 +43,8 @@ mkdir -p "$WS/logs"
     if [ "$DRC" -ne 0 ]; then
       echo "  ⚠️ 外部依赖不可用(见上方阶段判读):阶段1=进程/阶段2=认证/阶段3=后端"
     fi
-    RC=$?
-    if [ "$RC" -eq 2 ]; then
-      echo "  ❌ 体检未取得有效数据(rc=2),本轮结论【无效】,不要当成「无风险」。"
-    fi
+    RC=$CRC
+    [ "$DRC" -ne 0 ] && RC=1
   fi
   echo
 } >> "$LOG" 2>&1

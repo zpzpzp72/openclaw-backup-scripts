@@ -16,6 +16,7 @@
 判据来源 (v42): 任务健康与否不取决于属于哪个 agent,
   而取决于它续用的那个会话是否还是可用资产。
 '''
+import datetime
 import glob
 import json
 import os
@@ -29,7 +30,12 @@ from _pending_delivery import pending_delivery_entries
 CTX_TOKEN_LIMIT = 200000
 CTX_WARN_RATIO = 0.5
 PINNED_CTX_LIMIT = 32768
-LOG_GLOB = '/tmp/openclaw/openclaw-*.log'
+# ★ 2026-12-16 修: 日志有两个位置。
+#   旧 Gateway(2026.10.5)写 /tmp/openclaw/openclaw-*.log;
+#   新 Gateway(2026.12.13)写 ~/.openclaw/logs/openclaw-*.log。
+#   只扫 /tmp 会让「lease 失效」证据永远停留在旧版本日志上 -> 假 P0。
+LOG_GLOBS = ['/tmp/openclaw/openclaw-*.log',
+             os.path.expanduser('~/.openclaw/logs/openclaw-*.log')]
 LOG_TAIL_LINES = 20000
 CONFIG_PATH = os.path.join(os.path.expanduser('~'), '.openclaw', 'openclaw.json')
 RC_OK = 0
@@ -85,12 +91,46 @@ def gateway_pid():
         return None
 
 
-def lease_evidence():
+def gateway_start_epoch(pid):
+    """当前 Gateway 进程的启动时间(epoch 秒)。用于把日志证据限定在本次启动内。"""
+    if not pid:
+        return None
+    try:
+        r = subprocess.run(['ps', '-o', 'lstart=', '-p', str(pid)],
+                           capture_output=True, text=True, timeout=20)
+        s = (r.stdout or '').strip()
+        if not s:
+            return None
+        return datetime.datetime.strptime(s, '%a %b %d %H:%M:%S %Y').timestamp()
+    except Exception:
+        return None
+
+
+def _line_ts(ln):
+    """取日志行的时间戳(epoch 秒);取不到返回 None。"""
+    m = re.search(r'"time":"(\d{4}-\d{2}-\d{2}T[\d:.]+[+\-Z][^"]*)"', ln)
+    if not m:
+        return None
+    s = m.group(1).replace('Z', '+00:00')
+    try:
+        dt = datetime.datetime.fromisoformat(s)
+        if dt.tzinfo is None:
+            dt = dt.astimezone()
+        return dt.timestamp()
+    except Exception:
+        return None
+
+
+def lease_evidence(pid=None):
     leased = set()
     broken = set()
-    files = sorted(glob.glob(LOG_GLOB), key=os.path.getmtime)[-2:]
+    files = []
+    for g in LOG_GLOBS:
+        files.extend(glob.glob(g))
+    files = sorted(set(files), key=os.path.getmtime)[-3:]
     if not files:
         return None, '无日志文件'
+    boot = gateway_start_epoch(pid)
     for f in files:
         try:
             with open(f, errors='ignore') as fh:
@@ -98,13 +138,20 @@ def lease_evidence():
         except Exception:
             continue
         for ln in lines:
+            # ★ 只采信本次 Gateway 启动之后的行:
+            #   旧启动里的 'checkpoint expired' 已经被重启/doctor --fix 修复,
+            #   继续引用 = 把已修复的历史故障当成现行 P0(12-16 实测误报 main)。
+            ts = _line_ts(ln)
+            if boot is not None and ts is not None and ts < boot - 5:
+                continue
             if 'reclamation commit checkpoint expired' in ln:
                 for m in re.findall(r'/agents/([A-Za-z0-9_-]+)/agent/', ln):
                     broken.add(m)
             elif 'active-leases' in ln:
                 for m in re.findall(r'/agents/([A-Za-z0-9_-]+)/agent/', ln):
                     leased.add(m)
-    src = '日志证据(' + str(len(files)) + ' 个文件, 末尾 ' + str(LOG_TAIL_LINES) + ' 行)'
+    src = ('日志证据(' + str(len(files)) + ' 个文件, 末尾 ' + str(LOG_TAIL_LINES) + ' 行'
+           + (', 仅本次启动 ' + datetime.datetime.fromtimestamp(boot).strftime('%m-%d %H:%M') if boot else ''))
     return {'leased': leased, 'broken': broken}, src
 
 
@@ -229,7 +276,7 @@ def job_chain_landmines():
 
 def main():
     pid = gateway_pid()
-    ev, src = lease_evidence()
+    ev, src = lease_evidence(pid)
     leased = ev['leased'] if ev else set()
     broken = ev['broken'] if ev else set()
 
