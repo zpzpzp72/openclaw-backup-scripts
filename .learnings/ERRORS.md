@@ -2547,3 +2547,73 @@ Control UI 上 mic 按钮不会出现。**脚本退出码仍非零、且前半�
 ## 2026-12-16 — `openclaw cron scratch --json` 返回形状(自伤小坑)
 - 现象: `scratch --json` 顶层是 {scratch:{content,revision,updatedAtMs}, currentRevision, maxBytes}，直接当字符串写入会 TypeError。
 - 做法: 取 `d['scratch']['content']`；写回用 `--expected-revision <currentRevision> --file <path>`（必须真实存在的文件，先落盘再传）。
+
+---
+
+## ERR-20261216-004 — `heartbeat skipped: empty-heartbeat-file` 与文件无关；heartbeat 的清单早就搬到 automation scratch 了
+
+### 现象
+
+`heartbeat-life`（job `9577c18f-f37f-42a2-b2f4-2936d07c9cab`）状态长期 `lastRunStatus=skipped`、
+`consecutiveSkipped=1026`、`error=heartbeat skipped: empty-heartbeat-file`，
+**同时 `agents/life/HEARTBEAT.md` 文件明明有 9.9KB 内容**（Step 1–5 + 6 段落盘纪律）。
+按字面去查「文件是不是空的」永远查不出来。
+
+### 根因
+
+1. 该 automation 的 payload 带 **`skipIfScratchEmpty: true`** —— 它的门是**automation scratch 是否为空**，
+   不是工作区里的 `HEARTBEAT.md`。报错串 `empty-heartbeat-file` 是历史命名，**误导**。
+2. checklist 一直只写在文件里，scratch 空 → 每 30 分钟 tick 都 skipped，连跳 1026 次。
+3. 今天 19:57 `openclaw doctor` 做 heartbeat→scratch 迁移（`maybeMigrateHeartbeatFilesToScratch`），
+   把 `HEARTBEAT.md` 写进 scratch 并**把原文件移走**（归档 `~/.openclaw/backups/heartbeat-migration/<agent>-<sha>.md.<tmp>/HEARTBEAT.md`），
+   18 分钟后（20:04）才是这个 job **历史上第一次真正执行**。
+
+### 正确做法
+
+1. 判 heartbeat 为什么不跑，先看 `payload.skipIfScratchEmpty` + `openclaw automations scratch <id>` 是否有内容，
+   **不要**去 grep 工作区的 HEARTBEAT.md 内容（源码路径：`src/infra/heartbeat-runner.ts` L1092 `shouldBypassFileGates` / L1119 空文件判定）。
+2. 迁移之后，**改清单 = 改 scratch**：`openclaw automations scratch <id> --file <f> --expected-revision <n>`。
+   再往 `agents/<x>/HEARTBEAT.md` 写文件**不会生效**（文件已不存在）。
+3. `scratch --json` 的形状是 `{scratch:{content,revision,updatedAtMs}, currentRevision, maxBytes}` —— 取 `d['scratch']['content']`。
+4. 迁移是**按 agent 逐个**做的：life/scout 已迁走，main 的 `workspace-main/HEARTBEAT.md` 仍在文件态 → 判某个 agent 前先看它到底在哪。
+
+### 附带教训：单次 tick 超时会把整场判失败
+
+`timeoutSeconds` 600 时，本场因为做了大量 `journalctl --since/--until` 反查（12-02~12-04 按自然日重算）
+**超时被杀** → 调度器收到 `Automation "heartbeat-life" failed — Cause: timeout`。
+→ **先把 Step1–5 落盘，反查另起一轮**；已把 `timeoutSeconds` 从 600 上调到 900。
+
+### 本次的真实状态（同日巡检）
+
+- `work` agent **解冻**：主库 mtime 11-23 04:42 → **12-16 20:04**，`transcript_events` 最新写入 12-15 14:11，
+  `heartbeat-work` 12-16 20:04 = ok，孤儿投递 `4c89a409…` 已从 `delivery_queue_entries` 消失。
+- `checkpoint expired`：**12-16 仅 2 条**；历史峰值 12-02 = 18,174 / 12-03 = 18,667（较 11-23~11-30 的 ~1.7 千/日 高一个量级），
+  12-04 = 18,532，12-05 = 1,943，12-15 重启后 203 → 已收敛。
+- 外网恢复（20:08 google/arxiv/github/bili 全 200）；B站日报 12-16 10:00、news_digest 12-16 08:03 均已推送成功；
+  **12-15 那份 news_digest 确认从未推送**（`grep -c 20261215` = 0，日志上一次发送是 12-04）。
+- NAS `/mnt/h` 100%（可用 70G，`#recycle` 里 0 个 tgz → 空间不是回收站吃的）。
+
+<!-- project: path:/home/zhiping/.openclaw/workspace/agents/life -->
+
+---
+
+## ERR-20261216-005 — 诊断用的后台轮询循环没有被回收，在配额窗口里持续空转（自伤）
+
+### 现象
+
+12-16 夜间做 RDP/升级取证时，我起了多个后台等待循环（每个每 45~50 秒调一次 `openclaw cron list --json`）。
+轮次边界会让 exec 会话句柄丢失（"no longer tracked"），**但 OS 进程没死** —— 循环继续跑。
+到 00:2x 清理时，发现 **8 个会话 / 4 个 wait 进程仍在轮询**，正处在 2056 配额耗尽的窗口里。
+
+### 影响
+
+- 每次 `openclaw cron list --json` 都会拉起一个 node 进程并连 Gateway → 在配额已耗尽的窗口里**加剧负载与成本**
+- 这些轮询与我判断的 scout/coder「模型调用没起步 / 反复内部重试无进展」在同一时间窗 → **部分失败可能是我自己造成的**
+
+### 正确做法
+
+1. 诊断轮询必须**有界**（固定最大轮数 + 总时限），且**一旦判定条件成立就立刻退出**
+2. **换轮次前先回收**：句柄丢失不代表进程结束，要按 PID 显式 kill（`ps -eo pid,args | grep <my-script>`）
+3. 等待结果要**写文件**而不是只留在会话输出里——句柄会丢，文件不会
+4. 在配额窗口（MEMORY 记录的 5h 整点滚动）内，**不要开高频轮询**
+5. 报告失败时先自查：有没有自己留下的后台循环在同期空转
