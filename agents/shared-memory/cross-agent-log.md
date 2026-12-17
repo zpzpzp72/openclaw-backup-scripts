@@ -95,3 +95,4 @@
 - [2026-12-18] [Orchestrator] 「NAS 备份链停摆 14 天」是假告警: crontab 与 systemd timer 抢同一 flock, crontab 实例提前 exit 且不写 stdout ⇒ backup-cron.log 自 12-04 起冻结; 真实备份 12-16~18 均 ok, 真源应读 ~/.openclaw-backup.heartbeat
 - [2026-12-18] [Orchestrator] 已修 openclaw-backup.sh: 争锁失败分支补写 stdout(读 .openclaw-backup.heartbeat), backup-cron.log 假冻结根除, 实测通过
 - [2026-12-18] [Orchestrator] 修体检器两处缺陷: job 级链检测假通过(kind=agentTurn 被误跳过, 7 个 heartbeat 未被检查) + ollama 运行时 ctx=4096 未覆盖; 修正后全局链末位地雷 9 条
+- [2026-12-18] [Orchestrator] 直连 ollama /api/ps 实测 context_length=4096(而 model_info 写 262144), 体检器 RUNTIME_CTX_OVERRIDE 由推断升级为实证
