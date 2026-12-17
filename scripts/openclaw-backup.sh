@@ -6,7 +6,26 @@ STOP_GATEWAY=${STOP_GATEWAY:-0}
 
 # 防止并发运行（crontab 双触发保底）
 exec 200>/var/lock/openclaw-backup.lock
-flock -n 200 || { echo "[$(date '+%Y-%m-%d %H:%M:%S')] 备份已在运行，退出" >> "$HOME/.openclaw-backup.log"; exit 0; }
+# ★ 修复 (2026-12-18): 争锁失败时 ALSO 写 stdout。
+#   现状: crontab(0 3 * * *) 与 systemd openclaw-backup.timer 都是 03:00 跑本脚本,
+#   抢同一个 flock。systemd 实例通常先抢到, crontab 实例在此处 exit 0,
+#   而提示只写 ~/.openclaw-backup.log → crontab 重定向的 logs/backup-cron.log
+#   自 2026-12-04 起永远收不到 status 行 → 被 NightOps/Scout/Coder 误判为
+#   「NAS 备份链停摆 14 天」假 P0(实际备份每日都成功)。
+#   这里补一条 stdout, 无论谁抢到锁, backup-cron.log 每天都有新鲜内容。
+flock -n 200 || {
+  echo "[$(date '+%Y-%m-%d %H:%M:%S')] 备份已在运行，退出" >> "$HOME/.openclaw-backup.log"
+  if [ -f "$HOME/.openclaw-backup.heartbeat" ]; then
+    HB_STATUS=$(grep -oP '^status=\K\S+' "$HOME/.openclaw-backup.heartbeat" 2>/dev/null | head -1)
+    HB_LAST=$(grep -oP '^last_run=\K\S+' "$HOME/.openclaw-backup.heartbeat" 2>/dev/null | head -1)
+    HB_BACKUP=$(grep -oP '^last_backup=\K\S+' "$HOME/.openclaw-backup.heartbeat" 2>/dev/null | head -1)
+    HB_EPOCH=$(grep -oP '^last_run_epoch=\K\S+' "$HOME/.openclaw-backup.heartbeat" 2>/dev/null | head -1)
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] backup status=$HB_STATUS last_run=$HB_LAST last_backup=$HB_BACKUP last_run_epoch=$HB_EPOCH (skipped: lock held by another instance)"
+  else
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] backup status=unknown heartbeat_file_missing"
+  fi
+  exit 0
+}
 
 # OpenClaw 自动备份脚本（带旧文件清理）
 # 每天凌晨执行，检查目录修改后备份并发送邮件
