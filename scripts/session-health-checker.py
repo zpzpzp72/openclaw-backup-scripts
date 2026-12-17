@@ -30,6 +30,16 @@ from _pending_delivery import pending_delivery_entries
 CTX_TOKEN_LIMIT = 200000
 CTX_WARN_RATIO = 0.5
 PINNED_CTX_LIMIT = 32768
+
+# ★ 运行时真实上下文覆盖 (2026-12-18)
+#   openclaw.json 里 models.providers.*.models[].contextWindow 只是**元数据**,
+#   不会传给 ollama server。实测 2026-12-17: ollama server 的 n_ctx 只有 4096,
+#   而 openclaw.json 里写的是 262144 ⇒ 用配置值判断会**漏报** ollama 末位地雷。
+#   依据: 400 {"message":"request (4292 tokens) exceeds the available context size (4096 tokens)"}
+RUNTIME_CTX_OVERRIDE = {
+    "ollama/qwen3:4b-instruct": 4096,
+    "ollama/qwen3.6:27b": 4096,
+}
 # ★ 2026-12-16 修: 日志有两个位置。
 #   旧 Gateway(2026.10.5)写 /tmp/openclaw/openclaw-*.log;
 #   新 Gateway(2026.12.13)写 ~/.openclaw/logs/openclaw-*.log。
@@ -190,6 +200,7 @@ def chain_landmines():
             lim = m.get('contextWindow') or m.get('limit') or m.get('contextLength')
             if lim:
                 ctxmap[pn + '/' + str(m.get('id'))] = int(lim)
+    ctxmap.update(RUNTIME_CTX_OVERRIDE)
     ag = cfg.get('agents') or {}
     chains = []
     dm = (ag.get('defaults') or {}).get('model') or {}
@@ -233,14 +244,20 @@ def job_chain_landmines():
             lim = m.get("contextWindow") or m.get("limit") or m.get("contextLength")
             if lim:
                 ctxmap[pn + "/" + str(m.get("id"))] = int(lim)
+    ctxmap.update(RUNTIME_CTX_OVERRIDE)
     out = []
     for j in jobs:
         p = j.get("payload") or {}
         fb = p.get("fallbacks") or []
         prim = p.get("model")
         if not fb and not prim:
-            # heartbeat 类: CLI 拒绝 per-job 模型覆盖,只能继承 agent 全局链
-            if str(p.get('kind')) != 'heartbeat':
+            # ★ 修复 (2026-12-18): 之前只把 payload.kind == 'heartbeat' 当作「继承全局链」,
+            #   但实测 heartbeat-* 这批 job 的 payload.kind 实为 'agentTurn'(不是 'heartbeat'),
+            #   ⇒ 全部被 continue 跳过 ⇒ 07:00 报「✅ job 级模型链检查通过(8 个 job)」是**假通过**,
+            #   实际 7 个未 pin 的 heartbeat-* 根本没被检查, 而它们正是继承 ollama 末位链的那批。
+            #   修正: 只要 job 没有自己的 model/fallbacks, 一律按「继承 agent 全局链」检查;
+            #   systemEvent 类不发推理请求, 仍跳过。
+            if str(p.get('kind')) == 'systemEvent':
                 continue
             aid = j.get('agentId')
             ga = None
@@ -257,7 +274,7 @@ def job_chain_landmines():
             gsmall = [c for c in gchain if ctxmap.get(c) is not None and ctxmap[c] <= PINNED_CTX_LIMIT]
             gind = [c for c in gchain if 'deepseek-flash' in c or 'LongCat' in c]
             out.append({'job': str(j.get('name')), 'id': str(j.get('id')),
-                        'kind': 'heartbeat', 'primary': gp,
+                        'kind': str(p.get('kind')), 'primary': gp,
                         'fallbacks': list(gfb), 'small': gsmall,
                         'has_independent': bool(gind),
                         'inherited': True,
