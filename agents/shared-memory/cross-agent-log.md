@@ -94,3 +94,4 @@
 - [2026-12-16] [Orchestrator] 体检器两处自伤已修(32c83473): ① lease 证据跨 Gateway 启动未裁剪 → 升级重启后仍报 main lease=broken 假阳性, 且漏扫 `~/.openclaw/logs/`; ② session-health-check.sh 引用未赋值 $RC 在 set -u 下中断, 外部依赖巡检 0 次执行(已复跑: deepseek-flash 200, LongCat 429 配额). 复跑后 8/8 lease=held, P0 清零; 升级后 Gateway CPU 465-980% 待观察。 <!-- project: github.com/zpzpzp72/openclaw-backup-scripts -->
 - [2026-12-18] [Orchestrator] 「NAS 备份链停摆 14 天」是假告警: crontab 与 systemd timer 抢同一 flock, crontab 实例提前 exit 且不写 stdout ⇒ backup-cron.log 自 12-04 起冻结; 真实备份 12-16~18 均 ok, 真源应读 ~/.openclaw-backup.heartbeat
 - [2026-12-18] [Orchestrator] 已修 openclaw-backup.sh: 争锁失败分支补写 stdout(读 .openclaw-backup.heartbeat), backup-cron.log 假冻结根除, 实测通过
+- [2026-12-18] [Orchestrator] 修体检器两处缺陷: job 级链检测假通过(kind=agentTurn 被误跳过, 7 个 heartbeat 未被检查) + ollama 运行时 ctx=4096 未覆盖; 修正后全局链末位地雷 9 条
