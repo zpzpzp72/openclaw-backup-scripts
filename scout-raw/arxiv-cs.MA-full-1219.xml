@@ -1,0 +1,312 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/gQR4t+KxwF0trHAZaiWISE1SNqk</id>
+  <title>arXiv Query: search_query=cat:cs.MA AND submittedDate:"202612170000 TO 202612182359"&amp;id_list=&amp;start=0&amp;max_results=300</title>
+  <updated>2026-12-18T16:09:32Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.MA+AND+submittedDate:%22202612170000+TO+202612182359%22&amp;start=0&amp;max_results=300&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>300</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29398v1</id>
+    <title>Teaming Without Capitulation: Measuring How Human-AI Teams Co-Adapt</title>
+    <updated>2026-12-17T18:52:19Z</updated>
+    <link href="https://arxiv.org/abs/2612.29398v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29398v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A long-standing goal of human--machine teaming is a team that performs better than its best member. Yet, a meta-analysis of 106 experiments found that human--AI teams, on average, outperform the human alone (Hedges' g = 0.64) while underperforming the better of the human and the AI (g = -0.23). We propose a novel mathematical framework for human--machine teaming in which co-adaptation itself can make teaming hard. We model a team as two partners who each adapt to the other through a mental model of the other. We build on a decomposition of game dynamics from the study of learning in multi-agent systems. Our key insight is that the team's joint update splits into a pull toward equilibrium and a curl, a rotation that appears when the two mental models disagree, even when both partners share the goal. Misaligned goals also create curl when the partners' models of the task let their actions interact. When the disagreement is large enough, the curl turns the team around its equilibrium on every round, and with large enough steps the team spirals outward. We show that settling, model repair, and continued responsiveness are distinct properties of a team. We derive a correction that the robot alone applies, which lets the team settle at larger step sizes under stated conditions without changing either partner's model. We also construct two teams whose object settles at the same final position, one in which both partners keep adapting and one in which the human holds a fixed push. These results motivate evaluating how a team adapted alongside its task performance. We propose a model-dependent teaming index and call for experiments that test whether the model describes how people and agents adapt. Connections to over-reliance, sycophancy, and algorithm aversion, the tendency to abandon an algorithm after seeing the algorithm err, remain hypotheses rather than explanations of prior findings.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T18:52:19Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Matthew Gombolay</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29306v1</id>
+    <title>PluribusBench: Can AI Agents Competently Represent Your Interests in Multi-Party Negotiations?</title>
+    <updated>2026-12-17T18:15:06Z</updated>
+    <link href="https://arxiv.org/abs/2612.29306v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29306v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LM agents will soon be tasked with advancing their user's interests against those of others, such as in scheduling, sales, or even diplomacy. However, most existing evaluations of agents in mixed-motive environments focus on collective outcomes or involve at most a few parties. We introduce PluribusBench, a suite of six consensus-building environments in which up to 20 agents with different preferences negotiate in real-time to reach consensus. Evaluating six LMs across 3,600 games, we find that agents are not competent at representing user interests. Agents prompted to maximize reward can be exploited by strategically prompted agents that achieve up to 76% higher reward. Moreover, agents do not truly understand strategic prompts: when all agents are strategically prompted, global reward collapses by up to 84%. Further analysis including more prompts reveals sensitivity to framing and a bias toward early proposals that can be exploited by non-AI programmatic agents. While more recent models appear more robust, older "weaker" models still beat them in some settings. Finally, we explore mechanisms and self-play prompt optimization for mitigating these failures. We release all logs, comprising over 700,000 agent actions and 89M generated tokens.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T18:15:06Z</published>
+    <arxiv:comment>30 pages, 27 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Alan Zhu</name>
+    </author>
+    <author>
+      <name>Joseph E. Gonzalez</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29267v1</id>
+    <title>MA-BPTT: Scaling Multi-Agent Reinforcement Learning with Differentiable World Models</title>
+    <updated>2026-12-17T17:57:48Z</updated>
+    <link href="https://arxiv.org/abs/2612.29267v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29267v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Model-free multi-agent reinforcement learning (MARL) methods, such as multi-agent proximal policy optimization (MAPPO), learn from simulator rollouts and estimate each agent's policy gradient from sampled returns. Multi-agent teams make both simulation and gradient estimation costly. Simulation slows down with more agents and with contact between them. Moreover, under team reward, each agent's gradient estimate drowns in its teammates' exploration noise. We present MA-BPTT, which learns a differentiable world model of one agent and composes copies of it into a model of the team. MA-BPTT then trains the team's policies by backpropagation through time (BPTT) through the model's autoregressive rollouts instead of through simulation. Imagination supplies data faster than simulation, and differentiation assigns credit: each agent receives the gradient of the team return with respect to its own action, free of its teammates' exploration noise at any team size. We apply MA-BPTT to three tasks for teams of humanoid robots: in Formation, 2,000 agents spell text from local views; in Counterflow, two groups of 30 agents pass each other in opposite directions through one narrow opening, in full-body contact; in Football, 13 defenders with separate policies divide the work by position without being told any roles. With the same team reward and less training time, MA-BPTT outperforms MAPPO on all three tasks: 93% vs. 1% of the text covered in Formation, 73% vs. 0% of test worlds with all 60 through within 45 s in Counterflow, and 2.68 vs. 8.19 m conceded per play in Football. In all three tasks, cooperation emerges from the team reward alone, suggesting that differentiable world models offer a new route to emergent cooperation in MARL.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T17:57:48Z</published>
+    <arxiv:comment>19 pages, 9 figures, 6 tables. Project page: https://mabptt.github.io</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Chuye Hong</name>
+    </author>
+    <author>
+      <name>Qiayuan Liao</name>
+    </author>
+    <author>
+      <name>Koushil Sreenath</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29219v1</id>
+    <title>Learning to Bargain Through an Allocation-Sensitive Value Bridge</title>
+    <updated>2026-12-17T17:34:12Z</updated>
+    <link href="https://arxiv.org/abs/2612.29219v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29219v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Learning to bargain within a larger sequential decision problem requires agents to identify which exchanges to make and which proposals others will accept. When the value of an exchange is endogenous to the surrounding task, agents face sparse and high variance reward signals during bargaining. We introduce a hierarchical reinforcement-learning framework that addresses this by learning an allocation-sensitive value bridge that provides immediate post-bargaining feedback without prescribing agent behavior or relying on negotiation demonstrations. We test this framework in a four-player variant of the board game Settlers of Catan with two independently seeded self-play league runs. Our experiments demonstrate that agents trained with the value bridge win more often against common opponents, reach agreement more often, and rely more on negotiated player exchange. This performance improvement is attributable to gains in bargainer ability. Ablations show that without the value bridge the bargainer loses selectivity, performs no better than a random bargainer, and the complete agent wins well below par. These results show that economically recognizable bargaining behavior can emerge from task-oriented self-play using a learned interface between negotiation and long-horizon control.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T17:34:12Z</published>
+    <arxiv:comment>Forthcoming at ICLR 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Mazen Hamid</name>
+    </author>
+    <author>
+      <name>Jeremy Kedziora</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.29124v1</id>
+    <title>SWELSP: Symbol-Indexed Navigation for Efficient Coding Agents</title>
+    <updated>2026-12-17T16:50:53Z</updated>
+    <link href="https://arxiv.org/abs/2612.29124v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.29124v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Coding agents spend substantial token budgets exploring repositories through text searches and code reads. These operations return line-based fragments, often prompting additional queries to identify complete definitions and follow relationships between symbols. Existing approaches reduce this overhead through context pruning or structured navigation, but may introduce additional dependencies, such as auxiliary models or dedicated analysis pipelines. Moreover, providing navigation tools alone does not ensure their effective use within existing agent workflows. We present SWELSP, a symbol-indexed navigation interface that connects Language Server Protocol to agents' established workflows. It augments bash outputs with symbol identifiers that agents can directly use to retrieve definitions and references. Our evaluation shows that SWELSP can reduce API cost by 10.1-21.3% on SWE-bench Multilingual, and 19.8-29.6% on SWE-QA while maintaining task performance on both benchmarks by reducing intermediate searches and windowed code reads of text-based exploration. It also achieves the lowest cost per resolved task against popular open-source tools such as Serena and AiderMap in openhands.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T16:50:53Z</published>
+    <arxiv:comment>26 pages, accepted to ICLR27</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Gwihwan Go</name>
+    </author>
+    <author>
+      <name>Yujue Wang</name>
+    </author>
+    <author>
+      <name>Chijin Zhou</name>
+    </author>
+    <author>
+      <name>Quan Zhang</name>
+    </author>
+    <author>
+      <name>Zhenpeng Chen</name>
+    </author>
+    <author>
+      <name>Yu Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28759v1</id>
+    <title>What Do Additional Agents Buy? A Controlled Comparison of Single- &amp; Multi-Agent Systems</title>
+    <updated>2026-12-17T14:17:55Z</updated>
+    <link href="https://arxiv.org/abs/2612.28759v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28759v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Should developers optimize a single-agent system (SAS) or build a multi-agent system (MAS)? Intuition suggests that additional agents, through specialized workflows and separate context windows, should improve performance by scaling test-time compute, dividing subtasks, and avoiding context contamination; we ask whether an optimized SAS can match those gains on modern backbones. We compare optimized SAS and MAS across reasoning, business automation, document research, and software engineering tasks with Claude Sonnet 4.6 and 5, Gemini 3.8 Flash, and Qwen3-235B. With the newest models tested (Sonnet 5 and Gemini 3.8 Flash), SAS match or beat every MAS across our benchmarks, usually at lower cost (up to three times cheaper) and up to three times lower median latency. In fact, when an optimizer can build either, it explores both but usually returns a SAS, as SAS candidates score best. More generally, on these models, no MAS outperforms running the same workflow in one context, provided the SAS uses the same test-time compute. On SWE-bench Lite, WideSearch, ADRS, and SkyDiscover, our SAS also match or beat human-designed published MAS, including recent systems reporting state-of-the-art or expert-level results. Across all settings, a MAS outperforms the best SAS only on the older or weaker backbones, Sonnet 4.6 and Qwen3-235B, where fresh subagent contexts counteract early stopping or accuracy plateaus on long trajectories. These results support a practical default on modern backbones: optimize a SAS first, and add agents only when a controlled comparison shows that they help.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T14:17:55Z</published>
+    <arxiv:comment>32 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Max Ruiz Luyten</name>
+    </author>
+    <author>
+      <name>Rahul Duggal</name>
+    </author>
+    <author>
+      <name>Tomas Pfister</name>
+    </author>
+    <author>
+      <name>Mihaela van der Schaar</name>
+    </author>
+    <author>
+      <name>Jinsung Yoon</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28436v1</id>
+    <title>RTLStrategist: Task-Adaptive and Revisable Workflow Strategies for Multi-Agent RTL Generation</title>
+    <updated>2026-12-17T11:32:45Z</updated>
+    <link href="https://arxiv.org/abs/2612.28436v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28436v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Generating register-transfer-level (RTL) code requires more than syntactic correctness: circuits must preserve their interfaces and satisfy width and signedness, reset, cycle-level timing, protocol, and storage semantics. EDA-grounded agents use simulation, synthesis, and formal feedback to repair RTL, but reliability also depends on workflows that determine circuit representations, evidence acquisition, and semantic repair targets. Misalignment between task requirements and predefined workflows can yield non-diagnostic evidence, redundant tool invocations, or misdirected repair actions. We present RTLStrategist, which makes workflow design task-adaptive and revisable in response to execution feedback. A compact Strategy Planner predicts and revises a typed RTL Strategy Sketch encoding semantic risks, evidence utility, resources, constraints, and workflow family. A higher-capacity Workflow Realizer maps each strategy to a typed WorkflowSpec that orchestrates specialized agents and EDA tools under budget constraints. Upon execution failure, EDA evidence guides either bounded inner-loop RTL repair under the current workflow or outer-loop replanning that revises the strategy and regenerates the WorkflowSpec. Supervised fine-tuning (SFT) learns schema-valid initial strategies and feedback-conditioned revisions, while Group Relative Policy Optimization with Controlled Field Attribution (GRPO-CFA) combines group-relative sketch credit with field-localized advantages derived from matched single-field executions. Across three RTL benchmarks, RTLStrategist establishes a new state of the art among the evaluated agentic RTL systems, achieving a macro-average Pass@1 of 84.11% and outperforming the best-performing external MAS baseline by 10.16 percentage points. On VerilogEval-v2-ext, RTLStrategist achieves 94.58% Pass@1 while using 60.4% fewer raw model tokens than that baseline.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T11:32:45Z</published>
+    <arxiv:comment>Accepted at AAAI 2027 (Main Technical Track). Full version including technical appendices (23 pages). Code: https://github.com/IWIN-xCPS/RTLStrategist</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Shukai Liu</name>
+    </author>
+    <author>
+      <name>Yu Zhou</name>
+    </author>
+    <author>
+      <name>Qimin Xu</name>
+    </author>
+    <author>
+      <name>Siyu Wang</name>
+    </author>
+    <author>
+      <name>Cailian Chen</name>
+    </author>
+    <author>
+      <name>Xinping Guan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28412v1</id>
+    <title>Introducing SHARP: Autonomous, Host-Agnostic Behavioural Detection from Raw Endpoint Telemetry</title>
+    <updated>2026-12-17T11:08:09Z</updated>
+    <link href="https://arxiv.org/abs/2612.28412v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28412v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cyber threat intelligence is shared at different levels of abstraction, from high-level adversary trends and techniques to specific indicators of compromise, such as file names, hashes, and IP addresses. Detection often relies on such indicators, which sit at the bottom of the Pyramid of Pain and are easily evaded by changing adversary-controlled artefacts and infrastructure. This paper presents SHARP, an autonomous system that produces behavioural detection rules, higher in the pyramid, that remain effective despite such changes. In the first of two stages, a multi-agent system investigates a compromised host using raw telemetry comprising millions of events. Without prior knowledge of the attack, the system records each finding as a behaviour, with its inferred intent and corresponding MITRE ATT&amp;CK technique. In the second stage, a language-model component transforms each finding into a detection rule that is less dependent on specific attributes, such as exact host or file names and addresses. A deterministic validation step retains only rules that discover the attack and discards those that match activity on benign hosts. We evaluate the system using two datasets. ProvSec, a Linux exploit dataset, and DARPA OpTC, a red-team attack campaign on a Windows network. Using five language models, we generate rules from a single compromised host and evaluate each rule on that host and on host variants with modified parameters. Rules relying on exact indicators become less effective when files are renamed, whereas the generated behavioural rules remain effective across a wider range of parameter changes, and most also identify other victims of the same campaign. This preliminary work investigates an approach to generating shareable threat intelligence, with the resulting rules intended to support threat hunting and requiring further validation before fully automated deployment.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T11:08:09Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Even Eilertse</name>
+    </author>
+    <author>
+      <name>Vasileios Mavroeidis</name>
+    </author>
+    <author>
+      <name>Gudmund Grov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28372v1</id>
+    <title>FAIR-ALLOC: A Trajectory-Level Audit of Fairness in Feedback-Driven LLM Multi-Agent Allocation Systems</title>
+    <updated>2026-12-17T10:45:54Z</updated>
+    <link href="https://arxiv.org/abs/2612.28372v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28372v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM)-based multi-agent systems increasingly allocate resources, receive stakeholder feedback, and revise decisions over time. However, endpoint metrics such as final allocations or approval scores cannot reveal whether adaptation changes overall transfer, recipient composition, or the distributive norm being enacted. We introduce FAIR-ALLOC, a trajectory-level audit spanning 5 LLM backbones across 4 agent architectures with different moral profiles in two resource allocation games: Stakeholder-Feedback Negotiation examines allocation revision within episodes, while Fairness Learning traces adaptation over game cycles under feedback, sanctions, reflection, and history. It separately measures allocation plans comparing traditional equality and contribution alignment, as well as acceptance, redistribution, and moral-profile fidelity. We find that feedback does not produce a uniform fairness improvement: acceptance is consistently associated with contribution alignment across backbones, but not with equality. Aggregate outcomes are also insufficient, as recipient composition can change by 4-16 points while total transfer remains nearly constant. Finally, neither agent architecture nor moral profiles provide LLM backbone-invariant fairness guarantees; prompted priorities are not always enacted or retained. These results show that fairness in adaptive LLM-based multi-agent systems is a closed-loop behavioral property that must be audited over full decision trajectory.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T10:45:54Z</published>
+    <arxiv:comment>AAAI 2027 AISI Track</arxiv:comment>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Mingjie Bi</name>
+    </author>
+    <author>
+      <name>Haiyan Feng</name>
+    </author>
+    <author>
+      <name>Yuqiao Du</name>
+    </author>
+    <author>
+      <name>Huacong Tang</name>
+    </author>
+    <author>
+      <name>Junjie Liao</name>
+    </author>
+    <author>
+      <name>Yipeng Kang</name>
+    </author>
+    <author>
+      <name>Fangwei Zhong</name>
+    </author>
+    <author>
+      <name>Zhou Ziheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28226v1</id>
+    <title>LOKI: Debate Network Safety via Local Kernels</title>
+    <updated>2026-12-17T09:11:52Z</updated>
+    <link href="https://arxiv.org/abs/2612.28226v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28226v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent incidents, such as the Hugging Face incident, have illustrated the importance of mechanistic insight into the collective dynamics of LLM swarms and the safety of multi-agent LLM protocols. We consider an adversarial multi-agent debate setup and show that the dynamics of this system is well approximated by an interpretable local kernel that approximates an agent's decision based on four variables: the question, the agent's own answer, its number of neighbours and how many of them hold the adversary's answer. One important feature in which our measured kernels differ from standard opinion-dynamics models and from each other is \emph{dilution}: how much an agent's other neighbours weaken the adversary's pull. Calibrated on eight configurations, our kernel predicts adversarial capture on 52 held-out configurations with a mean error of $0.009$ for three open-weight 8B models, and it extends to larger groups, more adversaries and longer deliberations. We use the kernel to rank all 112 connected six-agent graphs on adversarial capture. Graphs that concentrate links on one agent are worst for every model, and dilution sets the safest graph, from the complete graph for Qwen3-8B (strong dilution) to the ring for Llama-3.1-8B (weak). This gives a simple safety rule: avoid graphs that concentrate links on one agent, and use a dense graph when dilution is strong and a sparse one when it is weak. The static topology metrics of NetSafe and the Ising-type rule of Physics of Agents choose one graph for every model, with $0.012$ to $0.016$ more capture than the safest measured graph, against $0.002$ for the kernel's choice. The ranking transfers to a new question set and new adversary messages, while absolute capture needs a few calibration configurations there.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T09:11:52Z</published>
+    <arxiv:comment>31 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Merijn Moody</name>
+    </author>
+    <author>
+      <name>Hak Hyun Kim</name>
+    </author>
+    <author>
+      <name>Hatem Elshatlawy</name>
+    </author>
+    <author>
+      <name>Łukasz Karwacki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.28195v1</id>
+    <title>Religion-like dynamics can emerge in toy models of AI agent collectives</title>
+    <updated>2026-12-17T08:47:51Z</updated>
+    <link href="https://arxiv.org/abs/2612.28195v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.28195v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Religion has shaped how humans organize, value, fight, self-regulate, and govern. Might some features of religion emerge in collectives of AI agents? We look to the behavioral and social sciences of religion and decision-making to motivate three illustrative models of AI agents on a shared platform. These rule-based models show how simple information asymmetries and agent team selection rules can produce beliefs (subjective probabilities) and behaviors that are analogous to common beliefs and behaviors in religion. In the first, selective disclosure of random outages on a shared incident board boosts the belief of a substantial minority that an unseen supervisor punishes free-riding, and the belief becomes self-protecting. In the second, a rule about how agent teams are deployed makes an individually costly agent habit spread across generations of agents. In the third model, selective records can lead a newcomer to spare believers and steal from nonbelievers because it infers a greater risk of punishment for stealing from believers. Given these examples of candidate mechanisms, we sketch what it would look like to study AI agent religion-like behavior as a complex systems research agenda that can draw hypotheses from the behavioral and social sciences of religion without assuming human cognition and behavior in AI agents.</summary>
+    <category term="physics.soc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T08:47:51Z</published>
+    <arxiv:comment>22 pages, 6 figures, 2 tables</arxiv:comment>
+    <arxiv:primary_category term="physics.soc-ph"/>
+    <author>
+      <name>Joshua Z. Stadlan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27881v1</id>
+    <title>AutoGGO: LLM-Driven Auto Discovery of Guidance Graph for Lifelong Multi-Agent Path Finding</title>
+    <updated>2026-12-17T04:23:39Z</updated>
+    <link href="https://arxiv.org/abs/2612.27881v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27881v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-Agent Path Finding (MAPF) seeks collision-free paths from agents' starts to their goals. Lifelong MAPF (LMAPF) continuously assigns agents new goals upon reaching their current ones. Prior work shows that optimizing a \emph{guidance graph} can mitigate congestion and improve throughput, measured in goals reached per timestep. A guidance graph is a directed weighted graph encoding moves in both directions and waits, with edge weights specifying action costs. Existing Guidance Graph Optimization (GGO) methods use evolutionary algorithms (EAs), treating the multi-robot system as a black box and optimizing edge weights through random mutation to maximize throughput. However, EA struggles in high dimensions, and optimized graphs lack explainability. We investigate large language models (LLMs) for automatically generating guidance graphs and ask three questions. (1) Can LLMs understand GGO and discover novel GGO methods that outperform the state of the art? (2) Can these methods transfer zero-shot to unseen larger graphs with similar topology? (3) Can LLMs discover explainable GGO methods that inform future GGO and LMAPF research? We present AutoGGO, a framework using LLMs to discover and test GGO methods that construct guidance graphs directly or iteratively refine them using LMAPF simulation feedback. The best LLM-discovered guidance graphs improve throughput over the state of the art on five of six maps, by up to 36.5\%. One discovered warehouse method generalizes to larger warehouses with similar layouts, improving throughput by up to 24.0\% over the state of the art. We summarize and discuss the key insights discovered by LLMs while designing these methods.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-17T04:23:39Z</published>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Yulun Zhang</name>
+    </author>
+    <author>
+      <name>Yimin Tang</name>
+    </author>
+    <author>
+      <name>Erdem Bıyık</name>
+    </author>
+    <author>
+      <name>Sven Koenig</name>
+    </author>
+    <author>
+      <name>Jiaoyang Li</name>
+    </author>
+  </entry>
+</feed>
