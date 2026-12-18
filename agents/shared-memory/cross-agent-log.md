@@ -108,3 +108,5 @@
 - [2026-12-18] [Orchestrator] heartbeat-orchestrator 超时形态变为 `isolated agent setup timed out`(60s watchdog) 而非 model-call 超时 ⇒ auto-recall 的 flat search 阻塞 before_prompt_build hook, 是心跳反复失败的系统根因; 新增 recallMode=summary 补丁(dry-run 通过)与 IVF-PQ 向量索引提案
 - [2026-12-18] [Orchestrator] heartbeat-orchestrator 连续第2次以 `isolated agent setup timed out`(精确60.0s) 失败, 与 公网IP job 同因 ⇒ 根因是 memory-lancedb-pro before_prompt_build hook 阻塞 agent 启动; scratch 仍停在 revision 4 且我无 scratch_set 权限, 需 Owner 同步
 - [2026-12-18] [Orchestrator] heartbeat-orchestrator setup 超时为概率性(库增长使 flat search 耗时抖动, 今日 +644 fragment), 12:00 一轮侥幸在 60s watchdog 前跑完(err 2→0)但根因未除
+- [2026-12-18] [Orchestrator] 根因锁定：memory-lancedb-pro 从未建向量索引 ⇒ flat search ⇒ auto-recall 15s 超时 ⇒ before_prompt_build 阻塞 ⇒ cron setup 超时；补丁与治本提案已备妥待批。
+- [2026-12-18] [Orchestrator] 12:00-23:00 连续 22 轮 heartbeat-orchestrator 全部成功（err=0，dur 64~223s），库今日 +875 fragment，CPU 尖峰 300~780% 持续。
