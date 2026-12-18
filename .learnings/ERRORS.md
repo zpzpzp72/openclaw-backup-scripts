@@ -2638,3 +2638,14 @@ Control UI 上 mic 按钮不会出现。**脚本退出码仍非零、且前半�
 - 教训: **"我知道预算但决定再跑一轮" 本身就是纪律失效**。纪律只在"不诱惑"时有效。
   ⇒ 硬规则: 心跳内 yieldMs ≤ 45000；禁止任何连续采样循环；累计轮询预算 ≤90s、整轮 ≤240s；
   超时立即停，只落盘 + 出结论；采样类诊断改由 `sessions_spawn` 在非心跳窗口执行。
+
+## ERR-20261218-003 — `openclaw <plugin> --help` 在心跳内起不来
+
+- 时间: 2026-12-18 10:22 心跳
+- 现象: `openclaw memory-pro --help` 连续两次被 SIGTERM（30s timeout），
+  且每次都先打印 "Retrying with ... node (PATH; recommended security patch)"。
+- 根因: 该 CLI 走 openclaw 的 node 版本重试逻辑 + spawn-broker worker，
+  **冷启动开销远超 30s**；且 `--help` 仍会加载插件原生模块与 LanceDB。
+- 教训: **插件 CLI 的 `--help` 不是廉价操作**。要查插件子命令应直接读
+  `plugins/<name>/dist/cli.js` 里的 `.command("…")` 注册代码（静态 grep，毫秒级），
+  而不是跑 CLI。心跳内禁止 `openclaw <plugin> --help`。
