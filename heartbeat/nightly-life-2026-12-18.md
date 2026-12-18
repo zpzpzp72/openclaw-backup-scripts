@@ -469,3 +469,9 @@
 - 无新产物。
 - 🟡 429 维持 9 条/窗；`LlmIdleTimeoutError` 3 次。额度侧仍为账号级限流，已持续 2 天。
 - Gateway uptime 1d17h03m，RSS 4.20 GB。
+
+## 增量 · 15:22 心跳场
+- 无新产物。
+- 🟢 429 从每窗 9 条回落到 3 条，限流压力缓解但未清零；账号级限流已持续 2 天。
+- `LlmIdleTimeoutError` 本窗 0 次（13:02 / 13:32 / 14:xx 后暂歇）。
+- Gateway uptime 1d17h33m，RSS 4.06 GB。
