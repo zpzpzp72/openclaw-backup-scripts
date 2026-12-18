@@ -459,3 +459,8 @@
 - 无新产物。
 - 🟡 429 持续 9 条/窗；`LlmIdleTimeoutError` 3 次（13:32:18，59.9s，M2.7，orchestrator main）——「每小时 32 分」回到主线。额度侧仍为账号级限流，已持续 2 天。
 - Gateway uptime 1d16h03m，RSS 4.17 GB。
+
+## 增量 · 14:22 心跳场
+- 无新产物。
+- 🟡 429 维持 9 条/窗；`LlmIdleTimeoutError` 2 次（本窗无新细节）。额度侧仍为账号级限流，已持续 2 天。
+- Gateway uptime 1d16h33m，RSS 4.17 GB。
