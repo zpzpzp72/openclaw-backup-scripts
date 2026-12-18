@@ -103,3 +103,4 @@
 - [2026-12-18] [Orchestrator] LanceDB memories.lance/_versions 累积 1968 个 manifest/810MB 且旧版本从不回收(插件无 cleanup API); 12-18 idle-timeout 风暴已从 91 降至 12 条且全为 minimax, ollama 末位地雷未引爆
 - [2026-12-18] [Orchestrator] Gateway CPU 尖峰为周期性(10:18-10:19 持续400~700%且无写入量, 属纯计算), 与心跳周期吻合; @lancedb/lancedb 0.26.2 的 JS 绑定不暴露 cleanup_old_versions ⇒ _versions 810MB 无法用官方 API 回收
 - [2026-12-18] [Orchestrator] 找到 CPU 尖峰更可能根因: LanceDB FTS 索引自 07-23 未更新(仅 1 个非空索引目录)而 data 已 5556 fragment, BM25 查询疑似退化为全表扫描; 插件自带 `memory-pro reindex-fts` 修复命令(未实测)
+- [2026-12-18] [Orchestrator] 根因锁定: memory-lancedb-pro 从未创建向量索引(仅 FTS), vectorSearch 退化为 flat search 对全库 5556 fragment×1024维做暴力距离计算 ⇒ Gateway CPU 尖峰; 治本需加 IVF-PQ 向量索引, 快速缓解为降低 auto-recall 频率
