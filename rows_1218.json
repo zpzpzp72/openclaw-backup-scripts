@@ -1,0 +1,527 @@
+[
+ [
+  "scout-2026-12-18-arxiv-2612.17454",
+  "arxiv",
+  "NetMAT: Memory-Governed Multi-Agent Framework for Agentic Networks",
+  "2612.17454",
+  "Agentic networks place large language model (LLM) agents inside feedback loops that govern shared infrastructure. Persistent memory gives these collectives continuity, but it can also turn relational language into control state. We introduce NetMAT, a memory-governed multi-agent framework that assigns action authority by information provenance. A typed router admits verified performance memory to candidate selection and releases interaction history only after action commit. A domain adapter supplies legal candidates, task features, typed messages, and verifiable telemetry. An LLM scores the frozen candidates, while a conditional-choice calibrator combines those scores with authorised task evidence. Under the stated adapter and inference assumptions, relational history cannot change the joint action committed in the current control cycle. A repeat-corrected audit separates memory response from black-box serving variation and traces it from model scores to physical outcomes. We instantiate the interface in multi-cell downlink orthogonal frequency-division multiple access and evaluate model-based, score-free, and deterministic selectors. Matched component contrasts localise the primar",
+  "high",
+  [
+   "cs.DC",
+   "cs.MA"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.15506",
+  "arxiv",
+  "Right Answer, Wrong Register: Evaluating Frontier LLMs on Code-Switched Moroccan Darija",
+  "2612.15506",
+  "Published benchmarks for Moroccan Arabic (Darija) evaluate large language models (LLMs) on clean, single-register input: a prompt written wholly in Darija, wholly in Modern Standard Arabic (MSA), or wholly in Latin-script Arabizi. Real Moroccan messaging does none of these consistently; it code-switches between French, Arabic-script Darija, and Arabizi, often within a single sentence. We introduce a small, native-reviewed diagnostic benchmark of 60 items that targets this gap, spanning three registers (French-Darija code-switch, Arabizi, Arabic-script Darija) and three task categories (factual QA, reasoning, instruction-following). Evaluating two frontier models from different families (Gemini 3.1 Flash-Lite and Claude Sonnet 5) with an LLM-judge protocol and manual spot-checks, we find that the dominant non-content failure is register infidelity: models frequently recover the correct content while answering in the wrong register, most clearly by collapsing an Arabizi prompt into formal MSA. A related pattern is that both models tend to follow the surface presence of French in a prompt, answering French-containing code-switched items entirely in French even when the question is abo",
+  "high",
+  [
+   "cs.CL"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21970",
+  "arxiv",
+  "ArtRL: Adaptively Rewriting Tasks Online for Agentic RL",
+  "2612.21970",
+  "Agentic reinforcement learning (RL) on long-horizon tasks is now a key stage of LLM training. As the policy improves, more fixed tasks become trivially solved, while those out of reach stay unsolved; neither provides a learning signal, and performance plateaus. We introduce ArtRL (Adaptively Rewriting Tasks Online for Agentic RL), a new paradigm in which every training task adapts its difficulty to the policy. When a task gives no signal, a coding agent reads its rollouts and rewrites the task's instruction, environment, reference solution, and verifier. Yet doing this well online is hard: each rewrite must exercise a real skill, match the policy's ability, and stay correctly graded, without stalling training. ArtRL meets this with four designs: trace-guided rewriting adds scaffolding where attempts get stuck and real domain requirements where all pass; two-level task memory, spanning each task's history and results on other tasks, calibrates difficulty; decoupled verification has a second agent write the verifier blind to the reference solution, so it checks what is asked, not how; and asynchronous task refresh runs alongside RL, adding zero wall-clock time. With RL alone (no SFT)",
+  "high",
+  [
+   "cs.LG"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22462",
+  "arxiv",
+  "EarthArena: Benchmarking Agents on Real-world, Long-Horizon Scientific Tasks in Earth Observation",
+  "2612.22462",
+  "Scientific investigations in Earth observation (EO) rely heavily on rigorous spatiotemporal reasoning and physical modeling, combining multi-source heterogeneous sensor data, geospatial processing pipelines, and interdisciplinary analysis into long-horizon workflows with interdependent stages. Spatiotemporal misalignments, preprocessing errors, and physical inconsistencies can propagate through these workflows and undermine scientific conclusions. Yet existing benchmarks provide limited evidence of whether AI agents can maintain scientific validity throughout realistic EO investigations. We introduce EarthArena, a benchmark comprising 129 executable tasks derived from 36 peer-reviewed publications across diverse EO domains. Each case organizes interdependent tasks around a scientific question, with reference results and human-reviewed rubrics for evaluating answers, intermediate artifacts, and execution evidence. Scientific feedback supports revision after an unsuccessful initial submission, with at most two submissions per task. Across six models and three agent harnesses, the best-performing configuration achieves a case-averaged Rubric score of 43.92, indicating substantial room",
+  "high",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.19069",
+  "arxiv",
+  "PoliRAG-Bench: A Multi-Domain Benchmark for Citation-Aware Retrieval-Augmented Generation in Polish",
+  "2612.19069",
+  "We present a multi-domain benchmark for evaluating retrieval-augmented generation (RAG) systems in Polish, covering administrative, financial, legal, and encyclopedic domains. The benchmark provides human-annotated instances across six datasets, each equipped with annotations that enable both rule-based and LLM-as-a-Judge evaluation. Fast rule-based metrics deterministically check answer content, citations, and refusal behavior without requiring an external judge. LLM-as-a-Judge metrics assess answer correctness and conciseness, covering cases where rule-based evaluation is insufficient. We evaluate eleven language models ranging from 8B to 671B parameters and find that model size alone does not predict performance. The benchmark fills a gap in Polish RAG research as a complement to existing information retrieval and question answering benchmarks. We also provide an extensible annotation schema that can be adapted to different domains and languages, as well as flexible support for new metrics.",
+  "high",
+  [
+   "cs.AI",
+   "cs.CL"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22303",
+  "arxiv",
+  "MIND: A Naturalistic Corpus of Longitudinal Dialogues for Mental State Inference about Non-Ideal Agents",
+  "2612.22303",
+  "As interactions between humans and large language models (LLMs) expand into domains like mental health support, accurately modeling human minds becomes essential. However, existing LLM benchmarks reward consistent and normative answers. Optimizing for these pulls models' assumptions toward rational choice theory. Real people are non-ideal agents, especially in hot states such as a psychological crisis: what they say about their own minds is shaped by self-presentation and often revised later. We introduce MIND (Mental-state Inference in Naturalistic Dialogues), a framework and corpus derived from longitudinal mental health support dialogues, designed to assess empathic accuracy in applied theory of mind (ToM). MIND scores a model's inferences about a client's thoughts, wants and feelings against the client's own later account. Across 24 LLMs from five families, the best model correctly answers 62% of items. While newer models are significantly better at utilizing context that supports the answer, they remain almost equally vulnerable to being misled by refuting evidence, calling for model training and evaluation that reward epistemic vigilance. Self-distillation on MIND raises a 9B",
+  "high",
+  [
+   "cs.CL"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.15528",
+  "arxiv",
+  "Faithfulness Under Pressure: Evaluating Hallucination Detectors for Financial RAG",
+  "2612.15528",
+  "Retrieval-augmented generation (RAG) is increasingly used in financial applications where generated answers must be grounded in specific documents, filings, or disclosures. Yet even with relevant context, answers may contradict, overextend, or misinterpret the supplied evidence. This paper presents a comparative study of intrinsic hallucination detection for financial RAG, where the task is to determine whether an answer is faithful to a supplied question-context pair. We evaluate DSPy-based prompt optimization, fine-tuned detectors, encoder-based detectors, and LLM-as-Judge frameworks across public benchmarks and finance-specific settings. To examine finance-specific behavior, we construct FinDER-HD, a balanced hallucination-detection benchmark derived from FinDER by synthesizing unfaithful counterparts for faithful financial question-context-answer examples. We further evaluate filing-scale robustness on PHANTOM, which varies context length, evidence position, and filing type. Results show that detector performance varies substantially across datasets, financial topics, reasoning types, and context regimes. DSPy-based prompt optimization is competitive under limited supervision, ",
+  "high",
+  [
+   "cs.CL",
+   "cs.LG"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22002",
+  "arxiv",
+  "dMRI-Agent: An LLM-Driven Intelligent Agent for Automating Computational Diffusion MRI Workflows",
+  "2612.22002",
+  "Diffusion MRI (dMRI) is essential for characterizing white-matter connectivity and brain tissue microstructure, supporting a wide range of neuroscientific and clinical investigations. However, dMRI analysis involves complex computational workflows spanning data preprocessing, tissue modeling, connectivity analysis, and result interpretation, whose execution requires substantial domain expertise and coordination across heterogeneous software tools. Here, we introduce dMRI-Agent, a large language model (LLM)-driven intelligent agent system that automates dMRI processing and analysis through natural-language instructions. dMRI-Agent incorporates an expert-guided protocol design that integrates domain-specific knowledge and established analysis practices to guide and constrain agent decision-making. Further, dMRI-Agent adopts an adaptive Planner--Executor architecture that separates global workflow planning from stage-level execution, mitigating contextual burden and improving computational efficiency. Integrated into 3D Slicer, dMRI-Agent provides an accessible interface for user interaction, data management, and result visualization, leveraging an established neuroimaging platform an",
+  "high",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.17438",
+  "arxiv",
+  "The Agentic Task Ecosystem: A Supply-Side Record of Agentic Automation",
+  "2612.17438",
+  "Large language models increasingly use external tools to act on digital systems, but there is little systematic evidence about which kinds of work developers are making available to them. We present the Agentic Task Ecosystem (ATE), a tagged, open dataset of 694,411 deduplicated tools from 123,069 public MCP server listings. As a supply-side measure, ATE is an early signal, both preceding and complementary to evidence on AI exposure and usage data. To build ATE, we combine top-down matching to O*NET tasks with a bottom-up taxonomy of the full corpus to study both where agent tooling is emerging and how developers are defining work for machines. Under our strict matching standard, only 2.6\\% of tools map cleanly onto a complete O*NET task. The bottom-up taxonomy shows what this match rate leaves out. Some categories represent task components, while others span or bundle several recorded tasks. A small set describes work with no O*NET precedent, much of it involving the management of agents. Throughout, the units that describe human work (task statements) and machine work (tool descriptions) do not align: machine-performable units arrive both finer and coarser than recorded tasks. Ta",
+  "high",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22278",
+  "arxiv",
+  "PMD: Plan Memory Diffuser for Preference Offline Planning",
+  "2612.22278",
+  "Diffusion-based planners model complete state-action trajectories as a diffusion process and generate long-horizon plans through iterative denoising, offering a natural substrate for preference-aligned offline decision making. Existing methods typically embed preference information during training or conditional generation. As a result, adapting a planner to new preference objectives requires retraining. Unconstrained preference guidance can push generated trajectories outside the support of the offline dataset, leading to degraded task performance. We propose Plan Memory Diffuser (PMD), which moves preference alignment from training time to inference time by injecting gradient guidance into the reverse denoising process of a frozen pretrained planner. PMD comprises two plug-and-play components: Dynamic Memory Guidance (DMG), which retrieves high-quality historical trajectories from an online-updated memory bank and constructs a memory gradient that keeps candidate trajectories within the data-supported region, and Preference Diffusion Planning (PDP), which steers sampling toward preferred behaviors through gradients of a preference reward model learned from rule-derived pairwise c",
+  "high",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21852",
+  "arxiv",
+  "Retrieve, Read, or Reason? Dynamic Action Trajectory Optimization for Multimodal Document Understanding",
+  "2612.21852",
+  "Multimodal Document Understanding (MDU) requires grounding answers in documents spanning hundreds of pages with dense text and complex layouts. Current approaches, ranging from one-shot retrieval to iterative RAG, struggle to navigate this massive information space, often falling into a Paradox of Path Length: extending cross-modal reasoning chains to bridge semantic gaps leads to information dispersion and the propagation of local retrieval failures. To address this, we propose ATOM, a training-free framework for inference-time trajectory planning that reformulates MDU as an action trajectory optimization problem. To tackle information dispersion, ATOM introduces three Memory-Centric Atomic Actions (Retrieve, Read, Reason) that crystallize scattered evidence into a persistent unified memory. To mitigate propagated misguidance, we design a Visual-Semantic Lookahead Planner (VSLP). By simulating future steps in a latent belief space, VSLP evaluates intermediate actions via a hybrid value function, allowing the agent to prioritize promising trajectories and reduce further investment in low-value continuations. Extensive experiments on four benchmarks show that ATOM attains the best a",
+  "high",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.15580",
+  "arxiv",
+  "Sampling or Coordination? Cost-Accuracy Frontiers for Homogeneous Small-Model LLM Agent Workflows",
+  "2612.15580",
+  "Multi-agent workflows such as debate often beat a single LLM call but spend several times the tokens. At the same budget, does coordinating calls beat sampling repeatedly with a majority vote (self-consistency, SC)? For a small language model (Qwen2.5-3B-Instruct, 4-bit, run locally) on GSM8K, MATH, MMLU, MMLU-Pro engineering and HumanEval, it did not: at equal or lower total-token cost, no debate, generator-evaluator or planner-executor workflow was detectably more accurate than the best SC or single-call configuration on any task, and on GSM8K and MATH debate used 3.1 times the tokens of the cheapest SC configuration at least as accurate. On the hardest MATH problems (levels 4 and 5), under a protocol fixed before any SC or coordination accuracy was computed, every workflow scored 5 to 8 points below SC of no greater cost. Four more models on GSM8K and MATH (two Qwen3 thinking models, Phi-4-mini, and Qwen2.5-3B unquantized) gave the same verdict under total and output tokens; the thinking models' long private reasoning made debate cheaper than eight SC samples, though four stayed cheaper. A generated token used 29 to 39 times the measured GPU energy of a prompt token (code, GSM8K",
+  "high",
+  [
+   "cs.DC",
+   "cs.CL",
+   "cs.LG"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21630",
+  "arxiv",
+  "SWE-KERNEL-BENCH: A Live Benchmark for GPU Kernel Generation",
+  "2612.21630",
+  "We introduce SWE-KERNEL-BENCH, a live GPU kernel optimization benchmark that is periodically refreshed with new tasks derived from performance improvements merged into widely used open-source repositories. Its automated pipeline converts merged pull requests into tasks, each pairing an unoptimized source implementation with the corresponding maintainer-reviewed and shipped gold implementation. The benchmark evaluates whether coding agents can attain this performance target while preserving correctness. The first release contains 160 tasks from 10 production repositories and spans CUDA and Triton. Evaluating the benchmark on NVIDIA H100 with eight contemporary agentic systems shows that the best-performing system produces correct kernels for 92% of tasks, yet matches or exceeds gold performance on only 58%, revealing substantial headroom in real-world GPU kernel optimization. SWE-KERNEL-BENCH is available at https://github.com/IBM/swe-kernel-bench.",
+  "high",
+  [
+   "cs.LG",
+   "cs.AI",
+   "cs.DC"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.19048",
+  "arxiv",
+  "Is It Culture or Numbers? Disentangling Cultural Bias from Numerical Fragility in LLM Mathematical Reasoning",
+  "2612.19048",
+  "Large language models (LLMs) are increasingly evaluated not only for their mathematical reasoning ability but also for whether this ability generalizes equitably across cultural contexts. Recent studies have reported lower mathematical reasoning accuracy when standard benchmarks are culturally adapted to non-Western settings, interpreting this degradation as evidence of cultural bias in mathematical reasoning. However, cultural adaptation often modifies more than cultural semantics: replacing currencies, measurement units, and quantities can simultaneously introduce substantial numerical perturbations, making it difficult to determine whether performance degradation is caused by culture or by changes to the numerical structure of the problem. For every problem, we independently manipulate two dimensions: cultural entities, including names, foods, locations, currencies, and units, and numerical values resulting from metric and currency transformations. This produces three controlled variants in addition to the original benchmark: Culture-Only, Values-Only, and Full-Adaptation, enabling direct comparison of the effect of cultural semantics against that of numerical perturbation. Cont",
+  "medium",
+  [
+   "cs.AI",
+   "cs.CL"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.17474",
+  "arxiv",
+  "Selective Tool-Context Calibration for MCP Agents",
+  "2612.17474",
+  "Zero-intervention Model Context Protocol deployments expose the full tool pool with original descriptions, but small open-weight LLMs struggle with large distracting pools, and full-pool prompting is costly or infeasible. We study selective tool-context calibration for frozen small LLMs: a training-free, accuracy-only calibration gate replaces an axis's fixed default only when the calibrated choice's advantage is statistically supported out-of-fold (query-level lower confidence bound, nested leave-one-case-out). On extended MCPToolBench++ (685 tools; pools 32-256; eight local small LLMs), the verdict is asymmetric: the retriever configuration (dense, lexical, hybrid fusion, local-LLM query expansion), selectable by gold-tool recall without target-LLM generations, passes, while generation-based context-assembly calibration (retrieval depth K, description variant v) fails at every granularity, also post hoc under a uniformly re-authored corpus.",
+  "medium",
+  [
+   "cs.CL",
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21645",
+  "arxiv",
+  "RTP: Recall Then Prune for the Recall-Interference Paradox in High-Resolution MLLMs",
+  "2612.21645",
+  "Fine-grained reasoning in high-resolution images requires multimodal large language models (MLLMs) to locate small, question-relevant regions without overwhelming the final decoder. When a single relevance threshold controls both region discovery and crop selection, recovering more evidence also admits additional visual content. Threshold sweeps and fixed-evidence experiments reveal a recall-interference trade-off: restrictive selection can miss relevant regions, whereas permissive selection can introduce redundant or irrelevant crops that reduce answer accuracy. We call this the recall-interference paradox and propose RTP (Recall Then Prune), a training-free two-stage method for frozen white-box MLLMs. Hidden-State-Assisted Recall (HSAR) combines purified role-conditioned attention with multi-layer hidden-state similarity to recover regions missed by attention alone. Posterior-Sufficient Pruning (PSP) scores each crop in isolation and selects the smallest subset satisfying a joint evidence criterion under a finite-witness model. In our evaluation, RTP improves overall accuracy over HiDe in all nine backbone-benchmark settings on V* and HR-Bench at 4K/8K, and fixed presets transfer",
+  "medium",
+  [
+   "cs.CV",
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21999",
+  "arxiv",
+  "A Second Opinion for Memory: Label-Free Error Stratification and Selective Repair for Long-Term Conversational Agents",
+  "2612.21999",
+  "Long-term conversational agents answer from external memory through a single retrieve-and-generate pass that can fail silently. On LoCoMo, a structured-memory baseline matching full-context accuracy still answers over a quarter of questions incorrectly, while common introspective signals do not distinguish errors from successes. We present DGMA, Decorrelation-Gated Memory Access, a selective repair layer built on a simple criterion: a label-free check is informative only when its outcome differs between right and wrong answers. DGMA reads one frozen store through structured facts, dialogue windows, and whole sessions, representations with different failure modes. Agreement between the two most decorrelated readings stratifies LoCoMo error from 14.5% under agreement to 70.9% under joint failure. DGMA locks agreed answers and applies verified rescue, arbitration, or retry to the rest, without training or memory writes. Without label-informed trigger selection, DGMA raises LoCoMo from 72.6 to 80.3 at 22.6k tokens per question: $+1.8$ from reader stabilization and $+5.9$ from the gated layer. After label-informed pruning, it reaches 80.5 at 15.5k tokens, below the estimated 20k full-co",
+  "medium",
+  [
+   "cs.CL",
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.17348",
+  "arxiv",
+  "The Answer Is Always First, and That Is Where Small Models Are Weakest: Position Bias in LLM Tool Selection on MetaTool Task2",
+  "2612.17348",
+  "Tool selection asks a model to pick the tool that fits a user request, or to answer that none does. Every request passes through it before any work is done. MetaTool Task2 is a widely used benchmark for that decision. In every released row the correct tool is the first of ten candidates; GPQA Diamond has been reported to fix its answer the same way (Xu et al., 2026). If the answer never moves, the benchmark cannot distinguish a model that reads the request from one that always names the first candidate. Either would score well. We tested this by moving the correct tool through every list position. Four open-weight models, Qwen3-0.6B to Qwen3-4B, were evaluated on the 200 English requests that have a correct tool, once under free decoding and once restricted to the listed answers. However, the models do not fail in this way. With the correct tool last, they name the first-listed tool at most 7.5% of the time. The effect runs the other way: accuracy is lowest when the correct tool comes first, and moving it off the top raises accuracy in 7 of 8 model and decoding combinations, by as much as 23.3 points (95% CI [17.9, 28.6]) for Qwen3-0.6B. At the first position the models both name n",
+  "medium",
+  [
+   "cs.CL"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21946",
+  "arxiv",
+  "SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks",
+  "2612.21946",
+  "As autonomous coding agents achieve strong performance in general software engineering, they are increasingly adopted across quantitative research and trading systems. Unlike general software bugs that surface as explicit crashes, quantitative defects often fail silently: code executes and yields plausible outputs while violating mathematical, statistical, or economic assumptions, undermining research validity and capital safety. Yet existing repository-level benchmarks focus on general-purpose software infrastructure, leaving quantitative engineering reliability unmeasured. To fill this gap, we introduce SWE-Quant, a PR-grounded benchmark of 200 real-world 2026 tasks across 12 institutional quantitative repositories and 26,847 executable tests, evaluated offline under fail-closed grading with audited contracts. Across 19 models from 8 families, even the strongest frontier models resolve under 60% of tasks, with 72.0% of failures arising from silent quantitative or regression violations versus 9.7% general SE errors, confirming a persistent reliability gap in quantitative software engineering. The SWE-Quant dataset will be publicly released upon acceptance.",
+  "medium",
+  [
+   "cs.CL",
+   "cs.AI",
+   "cs.SE"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22023",
+  "arxiv",
+  "Hierarchical Sim-GraphRAG for LLM-Assisted Conceptual Design of a Dual-Arm Space Robot Capturing Tumbling Targets",
+  "2612.22023",
+  "Conceptual design of a free-flying dual-arm space robot for tumbling-target capture requires multibody dynamics (MBD) simulations across diverse mission conditions. High solver cost restricts the number of design of experiments (DOE) cases evaluated at the early design stage. Conventional surrogate models and key performance indicator (KPI) tables also reduce time-history data to summary metrics that omit contact sequences and joint saturation behaviors. This study presents a hierarchical Simulation-Graph Retrieval-Augmented Generation (Sim-GraphRAG) framework for large language model (LLM)-assisted conceptual design. The framework combines a three-layer nondimensional DOE of feasible arm geometries with a simulation property graph that connects KPIs and phase-partitioned contact histories through group summaries, paired comparison links, and contact-posture links. Comparative evaluations with two commercial LLMs assess Sim-GraphRAG against KPI-table querying, dense text retrieval, and a Gaussian-process surrogate on a multi-class MBD capture dataset. On recorded-case queries, Sim-GraphRAG achieves higher accuracy with fewer retrieved records and lower token usage than text retriev",
+  "medium",
+  [
+   "cs.AI",
+   "cs.RO"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22039",
+  "arxiv",
+  "When to Remember: Working-Set Scheduling for Agentic RL Rollouts",
+  "2612.22039",
+  "Agentic reinforcement learning (RL) requires efficient rollout generation across multi-turn model and tool interactions. Synchronous rollouts advance a fixed batch of trajectories whose mean context length generally grows as execution progresses. Early in a rollout, admitting more trajectories can sustain efficient decode batches while others execute tools. As contexts grow, the marginal benefit of additional decode concurrency falls, while rebuilding evicted state becomes more expensive. Hybrid LLMs further constrain state retention through two capacities: context-dependent KV cache and fixed-size recurrent state per trajectory. We introduce QwenKeep, a two-phase working-set scheduler that decides when to favor state reuse over additional concurrency and how much work to admit while preserving that reuse. It initially favors decode concurrency, then switches to cache-first admission when estimated prefill savings outweigh the decode cost of reduced concurrency. KV-cache and recurrent-state budgets jointly bound the protected working set, with reservations for subsequent context growth. We implement QwenKeep on SGLang and evaluate it on four benchmarks with the hybrid Qwen3.5-397B ",
+  "medium",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22423",
+  "arxiv",
+  "Gradient-Guided Smoothing for LLM Safety Defense",
+  "2612.22423",
+  "Large language models remain susceptible to jailbreak attacks, despite extensive safety alignment. Smoothing-based defense methods can leverage their intrinsic safety capabilities, but the efficacy relies on the brittleness of jailbreak attacks and degrades when jailbreak contexts exhibit larger semantic margins. We observe that successful attacks typically exploit low-probability regions of the input space, where LLMs' safe bounds are difficult to reliably generalize. Thus, we propose guiding perturbations toward higher-density areas to restore the effectiveness of LLMs' safety mechanisms. In detail, we present gradient-guided smoothing that combines random noise with Gauss-Southwell type iterative ascent to the log density of the context-aware input distribution. Experimental results across four jailbreak attacks and three instruction-following benchmarks demonstrate that our method effectively improves safety while maintaining the utility of LLMs.",
+  "medium",
+  [
+   "cs.CL",
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.15513",
+  "arxiv",
+  "AutoNetSim: Intent-Driven Wireless Network Experimentation with Self-Evolving Agents",
+  "2612.15513",
+  "Wireless network simulation and optimization are difficult because they require solving a complex cross-layer configuration problem while interacting with complex 3D radio environments. For decades, engineers have relied on channel models, channel simulators, and extensive standards to guide this process, but using them correctly still requires substantial domain expertise and engineering effort. Recent language-model agents can automate parts of wireless reasoning and code generation, yet they are not trained for the cross-layer setting in which an agent must construct a 3D radio environment, bind it to radio and network assumptions, and run simulations inside it. We present AutoNetSim, a self-evolving language-agent system for intent-driven wireless network simulation. Given a natural-language request, it constructs an executable radio environment that combines a 3D scene with a cross-layer wireless-system configuration and optimization. The system uses a multi-agent architecture with specialized scene-building, simulation, reflection, planning, and skill-learning agents. It learns from previous tutorials, worked examples, prior simulation results, and its own failed trajectories",
+  "medium",
+  [
+   "cs.NI",
+   "cs.MA"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.15525",
+  "arxiv",
+  "SwiftMem: Towards Lightweight and Efficient Memory for LLM Agents",
+  "2612.15525",
+  "Tool-based memory systems enable agents to autonomously manage long-term memories, but may introduce substantial token overhead through unnecessary retrieval and excessive memory returns. We propose SwiftMem, a lightweight and token-efficient memory system that uses plain text files and three simple memory tools. SwiftMem introduces memory probing to guide retrieval decisions, tag-based query enhancement to improve retrieval quality, and Adaptive Memory Subset Selection to balance retrieval utility and cost. Experiments on two benchmarks show that SwiftMem achieves superior memory performance while substantially reducing token consumption compared with existing tool-based memory systems (up to 1/2).",
+  "medium",
+  [
+   "cs.CL"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.15571",
+  "arxiv",
+  "PerturbScope: A Teacher-Audited Multi-Agent System for Single-Cell Perturbation Prediction",
+  "2612.15571",
+  "Single-cell perturbation screens measure how compounds reshape transcription, yet profiling every drug across doses and contexts is impractical. Models must therefore predict responses to compounds absent from training, for which molecular fingerprints do not encode pharmacological meaning. PerturbScope is a teacher-audited multi-agent system that separates drug-knowledge construction from numerical prediction. Chemist, Pharmacologist, and Cartographer agents built on Qwen3.5-9B compile each compound into a structured Drug Knowledge Capsule, and a GPT-5.5 teacher audits every capsule against a fixed schema, returning field-level revisions. No language model receives treated expression, response labels, fold predictions, or evaluation metrics. A prior-plus-residual predictor combines the audited capsule with molecular fingerprints, matched-control expression, dose, and duration to estimate a 3,000-gene perturbation delta. On three held-out benchmarks, PerturbScope reaches delta Pearson correlations of 0.3544, 0.3972 and 0.8444 over differentially expressed genes, exceeding the strongest evaluated baselines. Response direction, pathway signs, and dose ordering are recovered more reli",
+  "medium",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.17412",
+  "arxiv",
+  "Rhylthyme: A Declarative Language and Agent-Native Runtime for Human-Executed, Resource-Constrained Schedules",
+  "2612.17412",
+  "Scheduling software falls into three kinds: tools that compute a plan and hand it to a person as a static artifact; engines that execute a dependency graph on machines with no person in the loop; and checklists with timers that walk a person through steps without any model of shared resources or parallel work. Rhylthyme (\"real time\") is built for what falls between them: capacity-constrained, multi-track schedules whose executor is a human working against a clock, with steps the executor starts and ends. We describe (i) a compact JSON language of parallel tracks, timed steps, dependency triggers, environments and resource constraints, annotated with workflow and time ontology terms; (ii) a validator, an auto-planner with several strategies, and two runtimes (a terminal runner and a web player with timeline, itinerary and dependency-graph views); and (iii) a Model Context Protocol server that exposes validation, timing analysis, catalog search, import and publication as annotated tools, so that a language-model agent authors and delivers a schedule as tool calls, not prose. On 24 expert-authored programs, a four-turn authoring prompt improves step and dependency extraction on all se",
+  "medium",
+  [
+   "cs.DC",
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.15575",
+  "arxiv",
+  "The Quality-Efficiency Frontier in Authorship Verification: When Are LLMs Worth the Cost?",
+  "2612.15575",
+  "Authorship verification (AV) plays a central role in trust and safety applications, where high-stakes decisions and large volumes of text demand both accuracy and efficiency. Yet AV research has focused primarily on predictive quality, leaving unanswered whether the improvements offered by large language models (LLMs) justify their training and inference costs. We address this gap by introducing TrainAVUE and InferAVUE, two measures that relate retained F1 gains to measured time and memory. We compare 10 LLMs with 11 non-LLM methods and evaluate 19 training configurations and 17 inference-efficiency techniques on five LLMs across two English and two German benchmarks. Fine-tuned LLMs outperform the strongest non-LLM methods by 10--19 F1 points; QLoRA can reduce training memory by 55\\% at comparable F1, while token pruning can reduce inference latency by 38\\% while retaining 97.8\\% of F1. However, these gains come at different costs: on long documents, the first improvement over non-LLM methods requires 7.4--9.3$\\times$ higher latency for only 0.02--0.03 additional F1. Our findings show that LLM-based AV offers more favorable quality--efficiency trade-offs on short texts, while non-",
+  "medium",
+  [
+   "cs.CL",
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22220",
+  "arxiv",
+  "Endless-Harness: Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents",
+  "2612.22220",
+  "An agent may realize that an observation matters only after it has disappeared from context. We introduce Endless-Context-Manager, a DeepSeek Harness (DSH) plugin that delegates memory management to a long-lived subagent. While the main agent works, the Context Manager records findings, tracks which claims the evidence supports, and can flag reasoning errors. It frees space by summarizing selected passages while keeping the originals accessible. We also release Skill Router, which lets the main agent load specialized procedures as the task evolves. Across four long-horizon benchmarks in mathematics, physics, and theoretical computer science, mean relative gains over standard DSH with DeepSeek-V4.1-Flash are 11.6% with the Context Manager, 8.9% with skills, and 11.8% with both.",
+  "medium",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22335",
+  "arxiv",
+  "StructReveal-Bench: Evaluating Evidence-Aware Claim Adjudication with Selective Visualization in Data Agents",
+  "2612.22335",
+  "In raw-table analysis, correct computation can still lead to an unsupported claim when aggregate summaries obscure decisive structure. Existing benchmarks emphasize end-to-end execution or reasoning over provided charts, but rarely test whether agents can recognize insufficient evidence and acquire the structural evidence needed to justify a claim. We introduce StructReveal-Bench, a 300-instance benchmark of statistically deceptive raw-table tasks for evaluating evidence-aware claim adjudication under evidential uncertainty across five representative workflow demands. It includes a dedicated visualization-driven subset that requires agents to actively reveal otherwise hidden structure in raw data. We also propose PlotPilot, a claim-centered workflow that couples selective visualization with verification-driven local repair of conflicted support in one loop. Across GPT-5.4, Qwen3.7-plus, and DeepSeek V3.2, PlotPilot improves overall StructReveal-Bench accuracy over the best external baseline under each backbone by 6.67, 2.00, and 19.44 percentage points, respectively, while preserving competitive performance on standard data-agent benchmarks. Matched visual-access controls and two-b",
+  "medium",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22483",
+  "arxiv",
+  "Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents",
+  "2612.22483",
+  "Language models can now operate robots: they look through the robot's cameras, write control code, and read back what happened. Yet manipulation is metric. A plug meets its socket within millimetres, and images do not say where things are. We present Uni-StereoX, a robot-use agent whose perception, planning and manipulation share one state: a metric 3D point cloud that the robot builds online from the ordinary motion of its RGB wrist cameras, without a depth sensor. Every point records how precisely and how recently it was measured, points contradicted by newer views are removed, and space that was never seen stays empty. The controller moves and grasps against this cloud, and the language-model planner queries the same cloud as measurements and as metric views. On the RoboDojo Agent tasks, without task-specific training, Uni-StereoX with GPT-6.3 Astra obtains a graded score of 91.02 out of 100, and 92.13 on the precision tasks, where contact, insertion and alignment depend most on local geometry.",
+  "medium",
+  [
+   "cs.RO",
+   "cs.AI",
+   "cs.CV"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.17422",
+  "arxiv",
+  "Disentangling Answer Correctness and Evidence Provenance in Retrieval-Augmented Generation for Engineering Standards",
+  "2612.17422",
+  "Retrieval-Augmented Generation (RAG) systems are commonly evaluated by retrieval performance and answer correctness, but a correct answer does not imply that a model can reliably produce citations that software can verify. In a 2x2 controlled experiment with Qwen3-14B, we compare a base model and a domain-supervised fine-tuned (SFT) model with and without RAG. With RAG enabled, their strict answer correctness rates are 83% and 80%, respectively, while their end-to-end traceability success rates under the frozen evaluation protocol are 90% and 4%. Further analysis shows that the dominant failure in the latter configuration is not a collapse in answer quality, but unstable compliance of the historical domain-SFT configuration with the structured citation protocol, leading to missing, invalid, or deterministically unresolvable citation IDs. Motivated by this observation, we separate reliability in high-constraint RAG systems into three layers: evidence availability, answer correctness, and provenance integrity. We further adopt a simple deterministic provenance design in which the language model returns only an answer and local citation IDs from the current evidence package, while for",
+  "medium",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.17436",
+  "arxiv",
+  "Decision Span: A Schedule-Independent Measure of Decision Time for LLM Agent Systems",
+  "2612.17436",
+  "Comparing LLM agent systems (a serial tool loop, a parallel ensemble, an orchestrator, or a decentralized swarm) needs a resource axis. Wall-clock time folds in scheduling and hardware, while total tokens, call counts, and dollar cost measure work, not time, scoring 100 calls in parallel like 100 in series. We formalize Decision Span (DS): the output-token-weighted longest path through an agent system's generation DAG, up to the action that commits to the environment. As a span it credits parallelism (branches count as max, not a sum) and charges serial depth; measured in decode steps it is schedule-independent, and it reads only the text flowing between calls, so it fits any architecture. DS separates a decision's span T (its time axis) from compute work W, with P=W/T a parallelism index; we ground it in sequential-decision theory (SPRT/DDM). On MATH-500 with a fixed model, DS draws a distinction cost metrics cannot: parallel breadth (selfconsistency) reaches the same accuracy as serial depth at 4.4x lower T without more work, and a genuine multi-agent orchestrator beats self-consistency under a DS budget on fan-out tasks, while a single agent is preferable only at unbounded budge",
+  "medium",
+  [
+   "cs.DC",
+   "cs.MA"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2610.05533",
+  "arxiv",
+  "Written Instructions Versus Searched Prompts: Comparisons Around a Longevity-Tuned Language Model",
+  "2610.05533",
+  "In three registered comparisons, a short task instruction met a five-point non-inferiority rule against the realised prompt-search harnesses under the primary scorer. Results changed with the output rule, and cheap baselines reduced several measured search gains. On Financial PhraseBank (FPB), one instruction was non-inferior to each of four searched harnesses for base Qwen3-1.7B and SmolLM3-3B, at 16% to 23% of their input tokens; a three-example recipe was not shown non-inferior. With Qwen3-14B, an instruction selected on selection rows, among ones written by models of three vendors, was non-inferior to both of two clean-start harnesses on two LongevityBench letter tasks pooled (+3.1 and +0.5 points) and on 1,200 MedMCQA questions with which our scan found no earlier contact by this project (+0.8 and +1.8 points). On MedMCQA the harnesses beat a constant letter by +36.2 and +35.2 points but thinking off by only +2.2 and +1.2. A strict scorer that reads only literal answer formats reverses the letter-task result and, on MedMCQA, favours one harness by more than five points. On 600 sampled answers per panel, two model readers whose vendors also wrote instructions agreed with the pr",
+  "medium",
+  [
+   "cs.LG",
+   "cs.AI",
+   "cs.CL"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.17476",
+  "arxiv",
+  "SynthDocQA: Infinite Ground Truth for File-Grounded Enterprise LLM Evaluation",
+  "2612.17476",
+  "Static PDF question-answering benchmarks that measure an LLM's capability to understand enterprise documents have a shelf life. Once released, they are memorized, leaked into training data, become stale, and over-fit within a release cycle. Our research aims to stop shipping one more static corpus and ship the benchmark generator instead. In this paper, we introduce SynthDocQA, a reproducible pipeline that generates synthetic, enterprise-style PDF benchmarks on-the-fly. In our approach, a document intermediate representation (IR) factorizes each document into five independent axes, enabling controllable generation of diverse and structurally complex content. To approximate enterprise appearance, we combine layout templates distilled from 201,834 real enterprise PDF document pages. Using SynthDocQA, we provide a reference benchmarking dataset: 100 PDF documents, 2,451 pages, and 9,798 QA records across 41 enterprise domains, produced without any human annotation effort. The same corpus can be used to evaluate three different research problems: (i) document QA for LLMs and VLMs, (ii) PDF parser fidelity, and (iii) intrinsic dataset quality. Across 14 models with multi-judge scoring, ",
+  "medium",
+  [
+   "cs.CL",
+   "cs.AI",
+   "cs.LG"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21623",
+  "arxiv",
+  "One Rollout Is Enough: Offline On-Policy Distillation for Vision-Language Models",
+  "2612.21623",
+  "On-policy distillation (OPD) improves small vision-language models (VLMs) on multimodal reasoning by scoring student-generated rollouts, and visual OPD methods further contrast original and degraded views to upweight visually critical tokens. However, both paradigms regenerate and score complete reasoning chains online at every step, making autoregressive rollout generation a major training bottleneck. Moving OPD offline by caching initial-student rollouts once eliminates repeated generation, but removes the online resampling required by scalar visual reweighting. Without resampling, suppressing a cached visual mistake shifts freed probability toward the student's own runner-up error, whereas caching full vocabulary distributions everywhere is storage-prohibitive. We introduce R$^3$-OPD, a one-rollout offline OPD framework built on the insight that one rollout already aligns on-policy prefixes, so explicitly redirecting only sparse visually sensitive tokens replaces online resampling. Given one cached rollout per input, Reread runs a training-free counterfactual pass with amplified image attention to locate lexical positions with the largest full-distribution shift; Redirect compre",
+  "medium",
+  [
+   "cs.CV",
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21854",
+  "arxiv",
+  "One, Two, Too Many: Evaluating Spatial Object Counts in Recent Text-to-Image Diffusion Models",
+  "2612.21854",
+  "Object counting remains one of the weakest capabilities of text-to-image (T2I) diffusion models, yet the benchmarks used to measure it are themselves unrelia-ble: automatic judges built on vision language models (VLMs) often miscount as soon as images contain more than about five objects, prompts are frequently am-biguous and scoring schemes award points to clearly incorrect images. We ana-lyze five recent T2I benchmarks, document these flaws with concrete examples, and evaluate nine recent open-weight T2I models with an average age of only 3.9 months using the existing measures. We then present SITUATE+, a benchmark of 720 prompts in nine natural scenes covering 18 object types, counts from 1 to 15, spatial relations and color constraints, for which exact ground-truth images are rendered with Blender. Comparing eight judge configurations on these ground-truth images, an evaluation harness around the segmentation model SAM 3.1 reaches 93% accuracy, while the popular Qwen3 VL 8B judge reaches only 42%. Applied to the nine T2I models, even the best system answers fewer than 56% of the prompts fully correctly, with accuracy degrading sharply as object counts grow; detailed prompts and",
+  "medium",
+  [
+   "cs.CV",
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22083",
+  "arxiv",
+  "Can an Optimizer Agent Replace a Learning-Rate Sweep? A Diagnostic Study of Agent-in-the-Loop Optimization for VLA Post-Training",
+  "2612.22083",
+  "Agent-in-the-loop optimizers let a coding agent rewrite the optimizer while a model trains, and have been reported to match or improve on fixed recipes not tuned for the target setting when models are trained from scratch. We ask whether this carries over to vision-language-action (VLA) post-training, where runs are short, the model is pretrained, and the goal is closed-loop task success. We fine-tune $π_{0.5}$ with LoRA for 6,000 updates on the four LIBERO suites using the official, unmodified OPAL package, and evaluate every run on the same 500 paired episodes per suite. Started from a default recipe, OPAL ends 14.8-34.8 points below a learning rate chosen by a single offline sweep on one suite, and giving the agent four additional signals closes the gap only on a seed used to develop them. A replay locates the cause in the learning-rate magnitude, which these agents keep too small: scaling their final programs to the tuned magnitude reduces their pooled 12.1-point gap over five runs to 0.2 points. Most of the evidence an agent can act on within a run favors a smaller learning rate, including held-out loss until updates 3,100-4,120 of 6,000. When the magnitude is supplied, the ag",
+  "medium",
+  [
+   "cs.RO",
+   "cs.LG"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22230",
+  "arxiv",
+  "FORGE: Towards Adaptive Symbolic Learning for Multimodal Neuro-Symbolic System with Hierarchical Action",
+  "2612.22230",
+  "Neuro-symbolic systems have largely focused on deriving symbolic answers from a predefined knowledge base or neural network, leaving open how explicit knowledge can be adaptively acquired from unstructured experience, grounded in multimodal observations, and realized as continuous actions. We present FORGE, an adaptive multimodal neuro-symbolic learning paradigm that uses an expandable production-rule system as a persistent interface between multimodal perception and action generation. A four-stage auto-formalization workflow first converts natural-language experience into a proposition catalog and typed production rules to form a knowledge base, allowing new propositions to be introduced when the existing vocabulary is insufficient. At inference, a vision-language model performs next-token prediction to instantiate rule antecedents. A knowledge base then retrieves compatible rules and arbitrates them using learned utilities, producing symbolic decisions that condition every denoising step of a diffusion-transformer action generator. We instantiate FORGE for autonomous-driving trajectory planning. From the DriveLMM-o1 dataset, the workflow extracts 5,678 template-specific rules to ",
+  "medium",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.22279",
+  "arxiv",
+  "Bridging the Reachability-Completion Gap in Active UAV Vision-Language Navigation: A Benchmark and Framework",
+  "2612.22279",
+  "Vision-Language Navigation (VLN) is progressing toward instruction-driven UAV agents for autonomous inspection. Prevailing benchmarks focus on destination arrival, neglecting whether agents acquire task-valid visual evidence after arrival. We formalize this discrepancy as the reachability-completion gap, wherein navigation success does not entail embodied completion. To study this gap, we introduce AirInspect, a benchmark built on the Landmark-Target-Evidence (L-T-E) protocol that separately evaluates semantic navigation, viewpoint refinement, and evidence acquisition. We further present ActUAV, a hierarchical active-perception method that decouples long-range semantic navigation from near-field optimization via event-triggered recovery and deterministic geometric gating. Experiments in simulation show that ActUAV outperforms tested baselines, while AirInspect exposes post-arrival evidence failures (especially in fine-grained inspection) obscured by navigation-centric metrics. These findings underscore the necessity of evaluating embodied visual completion beyond mere arrival.",
+  "medium",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.15514",
+  "arxiv",
+  "ST-Crisis: A Diagnostic Benchmark for Spatiotemporal Grounding in Crisis Communication",
+  "2612.15514",
+  "During crisis events, large volumes of situational awareness (SA) information are shared across heterogeneous platforms, providing valuable insights into rapidly evolving conditions and needs. Current systems use such information through aggregation to generate insights for decision-making. However, few studies have systematically examined how this information can be leveraged to address users' specific information needs. Large language models (LLMs) have been applied to crisis information retrieval and response generation, but their ability to synthesize and reason with spatiotemporal signals in situational awareness information remains underexplored. We introduce ST-Crisis, a benchmark dataset designed to evaluate spatiotemporal grounding and reasoning in crisis response. The dataset contains situational awareness posts paired with related crisis need queries. We conduct a diagnostic evaluation of vanilla LLMs and spatiotemporally grounded retrieval-augmented generation (RAG) models with ST-Crisis, revealing the strengths and limitations of current models in retrieving and reasoning with spatiotemporal signals for crisis communication.",
+  "low",
+  [
+   "cs.CL"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.19065",
+  "arxiv",
+  "Minara Agent: A Finance-Native Runtime with Outcome-Gated Self-Improvement",
+  "2612.19065",
+  "Financial agents connect research, artifact production, and execution across sessions. These workflows require coherent authorization, persistent context, and feedback from outcomes that emerge after a decision. We present Minara Agent, a finance-native runtime that integrates these requirements through shared tools, execution controls, and outcome-gated self-improvement. Host policy enforces permission tiers, scoped confirmation, and spending limits at tool dispatch. Volatility-ordered context preserves reusable prompt prefixes, while deferred tool loading and compaction manage long-running sessions. A persistent methodology store records quantitative rules, links their use to executed trades, and promotes newly learned rules when scored outcomes satisfy a Wilson-bound eligibility test. Budgeted multi-agent analysis supports portfolio decisions within the same runtime. We evaluate Minara, OpenClaw, Hermes, and Claude Code across seven benchmarks and three base models, covering financial reports, web research, spreadsheets, prompt-injection resistance, workspace execution, procedural skills, and terminal tasks. Minara leads FinReportBench under all three models, with composite scor",
+  "low",
+  [
+   "cs.DC",
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2611.19840",
+  "arxiv",
+  "Grounding Language Models in Speech Does Not Fix \"AI Flavor\": Calibrated LLM Judges, Goodhart Traps, and a Preference-Tuning Fix",
+  "2611.19840",
+  "Chinese outputs of large language models carry a perceptible \"AI flavor\": formulaic sentence frames, stacked written-register connectives, repetition loops, and layout leakage. A popular hypothesis blames text-only training for the missing inner-speech layer of human writing; injecting speech or prosody signals should therefore reduce it. We test it with controlled interventions on a 0.6B model; all three fail: (i) phoneme-interleaved continued pretraining yields no spokenness gain under text-matched controls while raising repetition (+0.13 [+0.03, +0.23]); (ii) prosody-plan conditional generation reaches an adherence of only 0.257 against a pre-registered 0.50 gate; (iii) a rule-based reward built on TTS prosody-feature distance is not distinguishable in double-blind evaluation by either humans (8/16) or a calibrated LLM judge (9/16). A root cause is evaluation: single-rater blind evaluation at n~20 only detects extreme (>=85%) preferences. We therefore build a calibrated LLM-judge protocol: the judge passes catch trials on known-answer pairs (16/16; pilots 22/24 and 24/24, versus 0.75 for the human rater), then annotates with two independent judges under A/B swap, disagreement co",
+  "low",
+  [
+   "cs.CL",
+   "cs.LG"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21593",
+  "arxiv",
+  "SKETCH-AND-ACT: Rethinking Planning for Diffusion Language Agents",
+  "2612.21593",
+  "A diffusion language agent can rewrite a mistaken step in a plan. But what should it write if execution reveals only that its guess was wrong? Across three embodied environments, we attribute 159 of 220 failed initial plans from Plan-and-Patch to arguments chosen before evidence was available. In 137 of these cases, execution never revealed a valid replacement. Whether a detector or a reference plan selects where to edit, one repair round recovers at most 20.4% of those failures. We introduce SKETCH-AND-ACT, a planning paradigm for diffusion language agents. We use successful replays to train the planner to represent deferred arguments as shared variables. The sketch guides the search for evidence. The agent checks proposed values against observations and substitutes each accepted value throughout the plan. On ALFWorld, ScienceWorld, and BabyAI, SKETCH-AND-ACT with selective revision improves final success over Plan-and-Patch by 23.9, 12.2, and 17.0 percentage points under the same limit of three repair rounds, each significant under an exact McNemar test (p<0.05). Especially on ALFWorld, a single attempt reaches 83.6% and revision raises it to 99.3%. A dLLM suits this paradigm wel",
+  "low",
+  [
+   "cs.CL"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21771",
+  "arxiv",
+  "RSI-Drift: Do Recursively Self-Improving Agents Evolve in the Right Direction When the World Changes?",
+  "2612.21771",
+  "Agents based on large language models (LLMs) have achieved strong results on long-horizon tasks, and recursive self-improvement goes further: agents refine not only their skills and experience but also the very mechanism that produces these improvements. Existing benchmarks, however, evaluate this ability in fixed environments, leaving a key question open: when the environment changes silently, does recursive self-improvement still move the agent in the right direction? We propose RSI-Drift, a unified framework and benchmark of 165 multi-round tasks across e-commerce, software deployment, and ML pipelines, in which an agent operates a simulated Web platform through its HTTP-style API while maintaining its own skills, notes, and improvement procedure. Every change is adapted from the real change history or documented API behavior of platforms such as Saleor, GitHub, and MLflow and verified to be solvable and discoverable. Running the same agent from a shared checkpoint in a world with the change and in one without it isolates the effect of the change, and a modular design lets environments, changes, and self-improvement strategies be extended independently. Experiments with eight pr",
+  "low",
+  [
+   "cs.AI"
+  ]
+ ],
+ [
+  "scout-2026-12-18-arxiv-2612.21833",
+  "arxiv",
+  "TRACS: Combining LLM-Generated Plan Trajectories with Classical Search for Numeric Planning",
+  "2612.21833",
+  "Numeric planning requires long-horizon reasoning under logical and numerical constraints. Advances in model architecture and increases in model scale have strengthened the planning capabilities of frontier large language models (LLMs), but a single inapplicable action can invalidate an entire generated plan. We introduce TRACS, a solver-centered hybrid that exploits LLM planning capability without requiring the model to solve each problem independently. Stagnation signals trigger occasional requests for LLM continuations from selected states. Symbolic replay retains valid prefixes for integration into native eager or lazy search. Symbolic validation preserves plan validity, while bounded intervention preserves the backbone's conditional completeness. We instantiate TRACS with a 9B proposer trained on solver-verified residual continuations using supervised fine-tuning followed by policy optimization, rewarding executable progress and penalizing state revisits. Across Depots-Num and ZenoTravel-Num, the lazy-search variant of TRACS achieves full coverage and substantially improves solution quality over native planners under the reported deployments.",
+  "low",
+  [
+   "cs.AI"
+  ]
+ ]
+]
