@@ -448,3 +448,9 @@
 - 🟡 429 持续并回到「每场 12 条」水准：12:25 后 M2.7 ×8 + M3.1-Flash ×6，均 fallback 到 deepseek/deepseek-flash。**两个 MiniMax 模型同时被限流，确认是账号级额度问题**，与 12-17 夜间回潮同形态。已持续 2 天。
 - `LlmIdleTimeoutError` 本窗 0 次（12:32 那次未见，待下窗核）。
 - Gateway uptime 1d15h03m，RSS 4.13 GB。
+
+## 增量 · 13:22 心跳场
+- 无新产物。
+- 🟡 429 持续：12:55 后 9 条（M2.7 ×9 / M3.1-Flash ×9 个模型名计数为 15 条含前窗），主力 fallback 到 deepseek-flash。额度侧仍为账号级限流，已持续 2 天。
+- `LlmIdleTimeoutError` 3 次（含 13:02:17，59.9s，M2.7，orchestrator main）——「每小时 02/32 分」模式恢复。
+- Gateway uptime 1d15h33m，RSS 4.10 GB。
