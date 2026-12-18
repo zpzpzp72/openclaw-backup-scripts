@@ -238,3 +238,10 @@
 - 🟡 **429 从单点扩散到两个模型**：02:55 后 6 条 `rate_limit`，03:10:46 MiniMax-M3.1-Flash、03:22:29 MiniMax-M2.7（fallback 到 deepseek-flash）。形态回到 12-18 12:09 之后：首发 M3.1-Flash → 扩散到 M2.7。本日累计 7 条。账号级限流第 3 天，确认未恢复。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底，不自行重试。
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.7s，orchestrator main）。
 - Gateway pid 144377，uptime 2d05h33m，RSS 4.25 GB，CPU 128%。
+
+## 增量 · 03:52 心跳场
+
+- 无新产物。
+- 🟡 **429 进入密集期**：03:25 后 12 条 `rate_limit` 相关日志（含 failover/fallback decision 行），本日累计 19 条。两个 MiniMax 模型同时被限流，形态与 12-18 12:25 之后一致（每窗 9–12 条）。账号级限流第 3 天确认未恢复。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底，不自行重试。
+- 🟢 `LlmIdleTimeoutError` 本窗 0 次。
+- Gateway pid 144377，uptime 2d06h03m，RSS 4.11 GB，CPU 128%。
