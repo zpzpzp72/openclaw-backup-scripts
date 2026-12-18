@@ -442,3 +442,9 @@
 - 🟡 **429 扩散到 M3.1-Flash**：11:55 后 429 = 6，其中 12:09:07 `model=MiniMax-M3.1-Flash provider=minimax failoverReason=rate_limit`，fallback 决策指向 `deepseek/deepseek-flash`。此前 429 只出现在 M2.7（11:33 一次），现在主力 fallback 模型也中招 → 说明是**整个 MiniMax 账号的额度/限流**，不是单模型问题。🟡 已持续 2 天。
 - `LlmIdleTimeoutError` 第 13 次（12:02:50，59.6s，M2.7，orchestrator main）——回到 02/32 分那条固定超时线。
 - Gateway uptime 1d14h33m，RSS 4.18 GB。
+
+## 增量 · 12:52 心跳场
+- 无新产物。
+- 🟡 429 持续并回到「每场 12 条」水准：12:25 后 M2.7 ×8 + M3.1-Flash ×6，均 fallback 到 deepseek/deepseek-flash。**两个 MiniMax 模型同时被限流，确认是账号级额度问题**，与 12-17 夜间回潮同形态。已持续 2 天。
+- `LlmIdleTimeoutError` 本窗 0 次（12:32 那次未见，待下窗核）。
+- Gateway uptime 1d15h03m，RSS 4.13 GB。

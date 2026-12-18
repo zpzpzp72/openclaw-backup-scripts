@@ -75,3 +75,6 @@
 - 无新产物。
 - 🟡 429 扩散到 MiniMax-M3.1-Flash（12:09:07 failoverReason=rate_limit → fallback deepseek-flash）；11:55 后 6 条 → 整个 MiniMax 账号侧限流，非单模型，已持续 2 天。
 - LlmIdleTimeoutError 第 13 次（12:02:50，M2.7，59.6s）。
+
+### 12:52 增量
+- 无新产物。🟡 429 回到每场 12 条（M2.7 ×8、M3.1-Flash ×6），确认账号级限流。
