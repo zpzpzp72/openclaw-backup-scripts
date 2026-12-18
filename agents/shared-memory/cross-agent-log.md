@@ -101,3 +101,4 @@
 - [2026-12-18] [Orchestrator] 两个 openclaw.json 补丁备好并 dry-run 验证通过: 插件抽取模型换 litellm/deepseek-flash + 全局 fallback 末位换掉 ollama(9处), 待 Owner 批准应用
 - [2026-12-18] [Orchestrator] 纠正: Gateway 高 CPU 的 48 个 tokio-runtime-worker 属 LanceDB Rust 运行时(.node原生插件), 非 OpenClaw fetch 轮询; CPU 为突发尖峰(常态约6%), 与 extract-candidates 超时同窗口
 - [2026-12-18] [Orchestrator] LanceDB memories.lance/_versions 累积 1968 个 manifest/810MB 且旧版本从不回收(插件无 cleanup API); 12-18 idle-timeout 风暴已从 91 降至 12 条且全为 minimax, ollama 末位地雷未引爆
+- [2026-12-18] [Orchestrator] Gateway CPU 尖峰为周期性(10:18-10:19 持续400~700%且无写入量, 属纯计算), 与心跳周期吻合; @lancedb/lancedb 0.26.2 的 JS 绑定不暴露 cleanup_old_versions ⇒ _versions 810MB 无法用官方 API 回收
