@@ -572,3 +572,12 @@
 - 🟡 `LlmIdleTimeoutError` 1 次（23:02:30，59.7s，M2.7，orchestrator main）——固定超时模式断续复发。
 - 🟢 旁路观察：他方流程于 23:22 重写 `memory/2026-04-15.md`（530 KB 历史纪要），git 工作区未见该文件改动，来源非 Life，未介入。
 - Gateway uptime 2d01h33m，RSS 4.32 GB。
+
+## 增量 · 23:52 心跳场
+- Life 两条第一方管线无新产物。
+- 🟢 429 连续 17 窗清零（15:25 起约 8.5 小时）；账号级限流已持续 2 天，未证实彻底恢复。
+- 🟡 `LlmIdleTimeoutError` 2 次：
+  - 23:32:06 MiniMax-M3 / 119.9s / `agent:main:internal-session-effects:skill-workshop-review` —— **第三种形态**（此前见过 M2.7/58-60s/orchestrator main、M3.1-Flash/119.9s/scout skill-workshop-review）；120s 级 + skill-workshop-review 会话再次出现，但模型变成 MiniMax-M3，怀疑与 11:32 那条属同一族（长耗时 + 评审类会话），与 429 无关。
+  - 23:32:26 MiniMax-M2.7 / 59.7s / `agent:orchestrator:main` —— 主线模式继续。
+- 🟢 旁路观察：`memory/2026-04-15.md` 于 23:27 再被写（+3 KB），非 Life 流程，未介入。
+- Gateway uptime 2d02h03m，RSS 4.21 GB。

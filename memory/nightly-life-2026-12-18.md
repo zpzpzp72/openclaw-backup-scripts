@@ -141,3 +141,6 @@
 
 ### 23:22 增量
 - Life 管线无新产物。🟢 429 连续 16 窗清零；IdleTimeout 1 次（23:02:30，M2.7）。他方重写 memory/2026-04-15.md，未介入。
+
+### 23:52 增量
+- Life 管线无新产物。🟢 429 连续 17 窗清零；IdleTimeout 2 次（23:32:06 MiniMax-M3/119.9s skill-workshop-review；23:32:26 M2.7/59.7s 主线）—— 新形态：MiniMax-M3 出现在 120s 级超时里。
