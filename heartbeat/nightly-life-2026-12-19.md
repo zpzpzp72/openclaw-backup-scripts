@@ -231,3 +231,10 @@
 - 🟡 429 本窗 0 条：01:32:11 的 M3.1-Flash 仍是本日唯一一条，未扩散、未加密 → 仍属**单点复发**，账号级限流累计第 3 天、未证实恢复。
 - 🟡 `LlmIdleTimeoutError` 本窗 0 次（02:32 那次未出现）；本日累计 2 次（00:02、00:32，均 M2.7 / ~59.9s / orchestrator main）。
 - Gateway pid 144377，uptime 2d05h03m，RSS 4.28 GB，CPU 127%（单核满载持续）。
+
+## 增量 · 03:22 心跳场
+
+- 无新产物（`memory/dreaming/*` 与 `memory/.dreams/session-corpus/*` 为 memory 子系统产物，非 Life 管线）。
+- 🟡 **429 从单点扩散到两个模型**：02:55 后 6 条 `rate_limit`，03:10:46 MiniMax-M3.1-Flash、03:22:29 MiniMax-M2.7（fallback 到 deepseek-flash）。形态回到 12-18 12:09 之后：首发 M3.1-Flash → 扩散到 M2.7。本日累计 7 条。账号级限流第 3 天，确认未恢复。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底，不自行重试。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.7s，orchestrator main）。
+- Gateway pid 144377，uptime 2d05h33m，RSS 4.25 GB，CPU 128%。

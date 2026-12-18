@@ -31,3 +31,6 @@
 
 ### 02:52 增量
 - 无新产物。429 本窗 0 条（今日累计 1 条，单点复发未扩散）；IdleTimeout 本窗 0 次（今日累计 2 次）。Gateway uptime 2d05h03m，RSS 4.28 GB，CPU 127%。
+
+### 03:22 增量
+- 无新产物。🟡 429 扩散：02:55 后 6 条（03:10 M3.1-Flash、03:22 M2.7），本日累计 7 条。IdleTimeout 1 次（M2.7）。Gateway uptime 2d05h33m，RSS 4.25 GB，CPU 128%。
