@@ -40,3 +40,6 @@
 
 ### 04:22 增量
 - 无新产物。🟡 429 连续密集：03:55 后 12 条，本日累计 31 条。IdleTimeout 1 次（M2.7）。Gateway uptime 2d06h33m，RSS 3.91 GB，CPU 128%。
+
+### 04:52 增量
+- 无新产物。🟡 429 连续第 3 窗密集（12 条/窗，本日累计 43 条）。IdleTimeout 1 次（M2.7）。Gateway uptime 2d07h03m，RSS 3.96 GB，CPU 128%。

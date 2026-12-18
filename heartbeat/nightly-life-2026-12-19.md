@@ -252,3 +252,10 @@
 - 🟡 **429 连续第 2 窗密集**（03:55 后 12 条，M2.7 / M3.1-Flash 各半），本日累计 31 条 —— 已回到 12-18 12:25 后「每窗 9–12 条」的稳态。账号级限流第 3 天，确认未恢复。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底。
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.7s，orchestrator main）。
 - Gateway pid 144377，uptime 2d06h33m，RSS 3.91 GB，CPU 128%。
+
+## 增量 · 04:52 心跳场
+
+- 无新产物。
+- 🟡 429 连续第 3 窗密集（每窗 12 条），本日累计 43 条 —— 稳定在 12-18 后段同一水平。账号级限流第 3 天，确认未恢复。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.8s，orchestrator main）——「每小时 32 分」主线模式恢复。
+- Gateway pid 144377，uptime 2d07h03m，RSS 3.96 GB，CPU 128%。
