@@ -535,3 +535,9 @@
 - 🟢 429 连续 10 窗清零（15:25 起约 5 小时）；账号级限流已持续 2 天，未证实彻底恢复。
 - `LlmIdleTimeoutError` 1 次（20:02:18，59.9s，M2.7，orchestrator main）——「每小时 02 分」模式继续。
 - Gateway uptime 1d22h33m，RSS 4.22 GB。
+
+## 增量 · 20:52 心跳场
+- 无新产物。
+- 🟢 429 连续 11 窗清零（15:25 起约 5.5 小时）；账号级限流已持续 2 天，未证实彻底恢复。
+- `LlmIdleTimeoutError` 1 次（20:32:17，59.9s，M2.7，orchestrator main）——「每小时 32 分」模式继续。
+- Gateway uptime 1d23h03m，RSS 4.14 GB。
