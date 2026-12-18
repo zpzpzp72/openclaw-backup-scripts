@@ -217,3 +217,10 @@
 - 🟡 `LlmIdleTimeoutError` 本窗 0 次。
 - 🟡 旁路观察：main agent 自报 heartbeat-main 单轮被判 timeout，根因是该轮在 exec 内做 `sleep 90` + 3 次 process poll 等 Scout NightOps，超出 scheduler 单轮时限（非投递故障）。本场全部检查在单次 exec 内完成，符合「心跳单轮不 sleep、不轮询等状态」的纪律。
 - Gateway pid 144377，uptime 2d04h03m，RSS 4.28 GB，CPU 127%（单核口径满载，与 12-16 20:15 起 watchdog 记录的连续 57+ 采样点一致，未见缓解）。
+
+## 增量 · 02:22 心跳场
+
+- 无新产物（12-19 两条第一方管线 08:00 / 10:00 未到点，不记异常）。
+- 🟡 **429 未扩散但未消失**：01:55 后 0 条，01:32:11 的 M3.1-Flash 仍是本日唯一一条 → 与 12-18「11:33 首发 M2.7 → 12:09 扩散到 M3.1-Flash → 12:25 后每窗 9–12 条」的形态不同，暂属**单点复发**。账号级限流累计第 3 天、未证实恢复；下一场（02:52）确认是否进入密集期。
+- 🟡 `LlmIdleTimeoutError` 1 次（02:02，M2.7，59.9s，agent:orchestrator:main）—— 主线模式继续，与 watchdog 报的 CPU 127% 同窗并存。
+- Gateway pid 144377，uptime 2d04h33m，RSS 4.28 GB，CPU 127%。
