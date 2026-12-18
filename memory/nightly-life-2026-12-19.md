@@ -49,3 +49,6 @@
 
 ### 05:52 增量
 - 无新产物。🟡 429 本窗清零（累计仍 46 条），与 12-18 05:52 同形态，按经验不判为恢复。IdleTimeout 1 次（M2.7）。Gateway uptime 2d08h03m，RSS 3.95 GB，CPU 129%。
+
+### 06:22 增量
+- 无新产物。🟢 429 连续第 2 窗清零（累计仍 46 条），不判为恢复。IdleTimeout 1 次（M2.7）。Gateway uptime 2d08h33m，RSS 3.95 GB，CPU 129%。
