@@ -65,3 +65,8 @@
 - 无新产物。
 - `LlmIdleTimeoutError` 第 11 次（11:02:49，59.7s），回到「每小时 02 分」，交替出现已 7 小时，🟡。
 - 429 连续九场清零。
+
+### 11:52 增量
+- 无新产物。
+- 🟡 MiniMax 429 复发（11:33:35，`failoverReason=rate_limit`，M2.7）——清零 9 场/5.7 小时后首次，额度判断下调为「仍不稳」，已持续 2 天。
+- 🟡 `LlmIdleTimeoutError` 第 12 次（11:32:31，M3.1-Flash，119.9s，scout skill-workshop-review 第 43 次请求）——与 orchestrator main 那条固定超时是**不同来源**，分开记。

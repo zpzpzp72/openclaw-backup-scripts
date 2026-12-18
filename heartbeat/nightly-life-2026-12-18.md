@@ -430,3 +430,9 @@
 - 无新产物。
 - `LlmIdleTimeoutError` 第 11 次（11:02:49，59.7s，MiniMax-M2.7，orchestrator main），回落至「每小时 02 分」（10:32 是 32 分）。两种分钟交替出现已确认 7 小时。🟡 已持续 1 天，仅记录不处置。
 - 429 连续九场为 0；Gateway uptime 1d13h33m，RSS 4.24 GB。
+
+## 增量 · 11:52 心跳场
+- 无新产物。
+- 🟡 **MiniMax 429 回潮**：11:33:35 出现 `embedded run agent end … model=MiniMax-M2.7 provider=minimax failoverReason=rate_limit`（1 条）。这是 05:52 场清零后**连续 9 场无 429**（约 5.7 小时）后的首次复发 → 此前「额度间歇恢复」的判断需下调为「仍然不稳，仅有波动性缓解」，🟡 已持续 2 天。
+- 🟡 `LlmIdleTimeoutError` 第 12 次，但**换了形态**：11:32:31，模型是 `MiniMax-M3.1-Flash`（此前均为 M2.7），耗时 **119.9s**（此前均为 58–60s），会话是 `agent:scout:internal-session-effects:skill-workshop-review`（此前均为 orchestrator main）。即「每小时 02/32 分」的那条固定超时仍来自 orchestrator main，本条则来自 skill-workshop-review 的第 43 次请求调用 —— 两条不同来源，需分开记，不再混为一条规律。
+- 429 累计：01:25–05:52 夜间回潮后清零 → 11:33 复发。Gateway uptime 1d14h03m，RSS 4.23 GB。
