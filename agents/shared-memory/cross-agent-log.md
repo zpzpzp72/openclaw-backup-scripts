@@ -97,3 +97,4 @@
 - [2026-12-18] [Orchestrator] 修体检器两处缺陷: job 级链检测假通过(kind=agentTurn 被误跳过, 7 个 heartbeat 未被检查) + ollama 运行时 ctx=4096 未覆盖; 修正后全局链末位地雷 9 条
 - [2026-12-18] [Orchestrator] 直连 ollama /api/ps 实测 context_length=4096(而 model_info 写 262144), 体检器 RUNTIME_CTX_OVERRIDE 由推断升级为实证
 - [2026-12-18] [Orchestrator] A/B 实测: ollama qwen3:4b 抽取比 litellm/deepseek-flash 慢 ~340 倍(130s超时 vs 0.38s)且 >4096 token 必 400 ⇒ 它是 Gateway 高CPU 与 cron setup 超时(60s watchdog)的共同根因
+- [2026-12-18] [Orchestrator] Gateway 238% CPU 主因是大量 tokio worker 等待轮询(ollama 抽取等 45~130s 拉长等待链), 非本机算力; 今日 36 次 MiniMax rate_limit 全被 deepseek/deepseek-flash 兜住(38 次 succeeded), 从未走到 ollama 末位
