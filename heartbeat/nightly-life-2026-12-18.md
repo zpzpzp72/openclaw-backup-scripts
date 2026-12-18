@@ -436,3 +436,9 @@
 - 🟡 **MiniMax 429 回潮**：11:33:35 出现 `embedded run agent end … model=MiniMax-M2.7 provider=minimax failoverReason=rate_limit`（1 条）。这是 05:52 场清零后**连续 9 场无 429**（约 5.7 小时）后的首次复发 → 此前「额度间歇恢复」的判断需下调为「仍然不稳，仅有波动性缓解」，🟡 已持续 2 天。
 - 🟡 `LlmIdleTimeoutError` 第 12 次，但**换了形态**：11:32:31，模型是 `MiniMax-M3.1-Flash`（此前均为 M2.7），耗时 **119.9s**（此前均为 58–60s），会话是 `agent:scout:internal-session-effects:skill-workshop-review`（此前均为 orchestrator main）。即「每小时 02/32 分」的那条固定超时仍来自 orchestrator main，本条则来自 skill-workshop-review 的第 43 次请求调用 —— 两条不同来源，需分开记，不再混为一条规律。
 - 429 累计：01:25–05:52 夜间回潮后清零 → 11:33 复发。Gateway uptime 1d14h03m，RSS 4.23 GB。
+
+## 增量 · 12:22 心跳场
+- 无新产物。
+- 🟡 **429 扩散到 M3.1-Flash**：11:55 后 429 = 6，其中 12:09:07 `model=MiniMax-M3.1-Flash provider=minimax failoverReason=rate_limit`，fallback 决策指向 `deepseek/deepseek-flash`。此前 429 只出现在 M2.7（11:33 一次），现在主力 fallback 模型也中招 → 说明是**整个 MiniMax 账号的额度/限流**，不是单模型问题。🟡 已持续 2 天。
+- `LlmIdleTimeoutError` 第 13 次（12:02:50，59.6s，M2.7，orchestrator main）——回到 02/32 分那条固定超时线。
+- Gateway uptime 1d14h33m，RSS 4.18 GB。

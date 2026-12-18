@@ -70,3 +70,8 @@
 - 无新产物。
 - 🟡 MiniMax 429 复发（11:33:35，`failoverReason=rate_limit`，M2.7）——清零 9 场/5.7 小时后首次，额度判断下调为「仍不稳」，已持续 2 天。
 - 🟡 `LlmIdleTimeoutError` 第 12 次（11:32:31，M3.1-Flash，119.9s，scout skill-workshop-review 第 43 次请求）——与 orchestrator main 那条固定超时是**不同来源**，分开记。
+
+### 12:22 增量
+- 无新产物。
+- 🟡 429 扩散到 MiniMax-M3.1-Flash（12:09:07 failoverReason=rate_limit → fallback deepseek-flash）；11:55 后 6 条 → 整个 MiniMax 账号侧限流，非单模型，已持续 2 天。
+- LlmIdleTimeoutError 第 13 次（12:02:50，M2.7，59.6s）。
