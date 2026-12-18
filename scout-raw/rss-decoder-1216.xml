@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>The Decoder</title>
+	<atom:link href="https://the-decoder.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://the-decoder.com/</link>
+	<description>AI, Menschen, Wirtschaft</description>
+	<lastBuildDate>Wed, 16 Dec 2026 11:42:48 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.0.9</generator>
+	<item>
+		<title>ChatGPT and Claude often keep using personal details after agreeing to forget them</title>
+		<link>https://the-decoder.com/chatgpt-and-claude-often-keep-using-personal-details-after-agreeing-to-forget-them/</link>
+					<comments>https://the-decoder.com/chatgpt-and-claude-often-keep-using-personal-details-after-agreeing-to-forget-them/#respond</comments>
+		
+		<dc:creator><![CDATA[Jonathan Kemper]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 11:42:54 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44254</guid>
+
+					<description><![CDATA[<p><img width="1344" height="756" src="https://the-decoder.com/wp-content/uploads/2026/12/chatbot-eraser-memory-nano-banana-3.webp" class="attachment-full size-full wp-post-image" alt="Illustration: Ein Radiergummi entfernt Porträts und Fingerabdrücke von einer digitalen Schaltfläche." style="height: auto; margin-bottom: 10px;" decoding="async" fetchpriority="high" /></p>
+<p>        Using a benchmark called MemCtrl, researchers found that ChatGPT and Claude failed to honor requests to delete personal data in 40 to 65 percent of cases. In one test, ChatGPT filled out forms using 16 of the 24 details it had been asked to forget. The problem has less to do with the models themselves than with how chatbots store and retrieve memories across chats.</p>
+<p>The article <a href="https://the-decoder.com/chatgpt-and-claude-often-keep-using-personal-details-after-agreeing-to-forget-them/">ChatGPT and Claude often keep using personal details after agreeing to forget them</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/chatgpt-and-claude-often-keep-using-personal-details-after-agreeing-to-forget-them/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Google&#039;s new music model Lyria 4 can weave your guitar riffs and hummed melodies into full songs</title>
+		<link>https://the-decoder.com/googles-new-music-model-lyria-4-can-weave-your-guitar-riffs-and-hummed-melodies-into-full-songs/</link>
+					<comments>https://the-decoder.com/googles-new-music-model-lyria-4-can-weave-your-guitar-riffs-and-hummed-melodies-into-full-songs/#respond</comments>
+		
+		<dc:creator><![CDATA[Manuel Uth]]></dc:creator>
+		<pubDate>Wed, 16 Dec 2026 09:08:30 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[AI and music]]></category>
+		<category><![CDATA[Google Deepmind]]></category>
+		<category><![CDATA[Lyria]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44248</guid>
+
+					<description><![CDATA[<p><img width="1376" height="768" src="https://the-decoder.com/wp-content/uploads/2026/12/lyria_4.jpg" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Google Deepmind has released Lyria 4, a new AI music model that lets users edit individual song sections, lyrics, and stems with text prompts without regenerating the entire track. Users can upload their own recordings, such as guitar riffs, as a starting point. Lyria 4 is rolling out across several Google services, but full editing capabilities and broader access will arrive in the coming months.</p>
+<p>The article <a href="https://the-decoder.com/googles-new-music-model-lyria-4-can-weave-your-guitar-riffs-and-hummed-melodies-into-full-songs/">Google&#039;s new music model Lyria 4 can weave your guitar riffs and hummed melodies into full songs</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/googles-new-music-model-lyria-4-can-weave-your-guitar-riffs-and-hummed-melodies-into-full-songs/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Anthropic rejects UK Parliament&#039;s second request for unredacted AI safety report</title>
+		<link>https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/</link>
+					<comments>https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/#respond</comments>
+		
+		<dc:creator><![CDATA[Matthias Bastian]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 19:56:35 +0000</pubDate>
+				<category><![CDATA[AI and society]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44242</guid>
+
+					<description><![CDATA[<p><img width="1536" height="864" src="https://the-decoder.com/wp-content/uploads/2026/12/claude_uk.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Anthropic has twice refused to give the UK Parliament an unredacted copy of METR's safety report. The company declined even to let lawmakers review it in confidence, offering a meeting instead. METR says the redacted passages cover its most important findings about how much progress Anthropic has actually made.</p>
+<p>The article <a href="https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/">Anthropic rejects UK Parliament&#039;s second request for unredacted AI safety report</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/anthropic-rejects-uk-parliaments-second-request-for-unredacted-ai-safety-report/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Companies are using more AI, but the leaders are pulling further ahead, OpenAI says</title>
+		<link>https://the-decoder.com/companies-are-using-more-ai-but-the-leaders-are-pulling-further-ahead-openai-says/</link>
+					<comments>https://the-decoder.com/companies-are-using-more-ai-but-the-leaders-are-pulling-further-ahead-openai-says/#respond</comments>
+		
+		<dc:creator><![CDATA[Matthias Bastian]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 19:27:47 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44232</guid>
+
+					<description><![CDATA[<p><img width="1376" height="768" src="https://the-decoder.com/wp-content/uploads/2026/12/openai_logo_wall-2.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        The top 10 percent of companies generate 8.1 times as many output tokens per user as companies in the middle of the pack, up from 4.9 times as many in May, according to OpenAI. AI agents like Codex and Dots are the main drivers: their share of all enterprise AI output rose from 38 percent to 76 percent in six months. OpenAI says even leading companies have barely tapped the features available to them.</p>
+<p>The article <a href="https://the-decoder.com/companies-are-using-more-ai-but-the-leaders-are-pulling-further-ahead-openai-says/">Companies are using more AI, but the leaders are pulling further ahead, OpenAI says</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/companies-are-using-more-ai-but-the-leaders-are-pulling-further-ahead-openai-says/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Google opens background Computer Use to free Gemini Mac users</title>
+		<link>https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/</link>
+					<comments>https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/#respond</comments>
+		
+		<dc:creator><![CDATA[Matthias Bastian]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 19:20:13 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[Gemini]]></category>
+		<category><![CDATA[Google]]></category>
+		<category><![CDATA[Google Gemini]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44230</guid>
+
+					<description><![CDATA[<p><img width="1376" height="768" src="https://the-decoder.com/wp-content/uploads/2026/12/gemini_agents.jpg" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Google has opened up Computer Use in the free Gemini app for Mac. The AI can fill out web forms or edit photos in the background, leaving your screen and mouse free. The update also adds Apple Mail integration, file creation, and a Windows mini-chat you can open with Alt+G, all a day after OpenAI's Skydive.</p>
+<p>The article <a href="https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/">Google opens background Computer Use to free Gemini Mac users</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/google-opens-background-computer-use-to-free-gemini-mac-users/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/Gemini-Computer-Use.mp4" length="64881998" type="video/mp4" />
+
+			</item>
+		<item>
+		<title>Deepseek&#039;s newest model beat rivals on hacking performance and price</title>
+		<link>https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/</link>
+					<comments>https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/#respond</comments>
+		
+		<dc:creator><![CDATA[Matthias Bastian]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 18:47:30 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[AI and China]]></category>
+		<category><![CDATA[China]]></category>
+		<category><![CDATA[Cybersecurity]]></category>
+		<category><![CDATA[Deepseek]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44221</guid>
+
+					<description><![CDATA[<p><img width="1360" height="768" src="https://the-decoder.com/wp-content/uploads/2026/12/deepseek_whale_cyber.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Deepseek V4.1 Flash 1214 tops the Blackbox Arena leaderboard. The open-weights model solved 37 of 100 hacking tasks, beating Amazon's Ergo 1.0 and Anthropic's Claude Opus 5. At $1.08 per solution, it's also the cheapest model in the ranking. It didn't refuse a single request on safety grounds.</p>
+<p>The article <a href="https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/">Deepseek&#039;s newest model beat rivals on hacking performance and price</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/deepseeks-newest-model-beat-rivals-on-hacking-performance-and-price/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Kling AI launches Kling 4.5 Preview, generating 45-second AI video clips in one pass</title>
+		<link>https://the-decoder.com/kling-ai-launches-kling-4-5-preview-generating-45-second-ai-video-clips-in-one-pass/</link>
+					<comments>https://the-decoder.com/kling-ai-launches-kling-4-5-preview-generating-45-second-ai-video-clips-in-one-pass/#respond</comments>
+		
+		<dc:creator><![CDATA[Matthias Bastian]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 17:31:38 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[AI and Video]]></category>
+		<category><![CDATA[Kling]]></category>
+		<category><![CDATA[Kling AI]]></category>
+		<category><![CDATA[Video]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44211</guid>
+
+					<description><![CDATA[<p><img width="1536" height="864" src="https://the-decoder.com/wp-content/uploads/2026/12/klingai.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Kling AI has released Kling 4.5 Preview. The new video model generates clips from 3 to 45 seconds long in a single pass, complete with lip-synced dialogue in dozens of languages, stereo music, and sound effects.</p>
+<p>The article <a href="https://the-decoder.com/kling-ai-launches-kling-4-5-preview-generating-45-second-ai-video-clips-in-one-pass/">Kling AI launches Kling 4.5 Preview, generating 45-second AI video clips in one pass</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/kling-ai-launches-kling-4-5-preview-generating-45-second-ai-video-clips-in-one-pass/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/klinge_examples-2.mp4" length="62208867" type="video/mp4" />
+<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/klinge_examples-3.mp4" length="46410486" type="video/mp4" />
+<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/klinge_examples-4.mp4" length="28092405" type="video/mp4" />
+<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/klinge_examples-5.mp4" length="23263305" type="video/mp4" />
+<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/klinge_examples-1.mp4" length="114530459" type="video/mp4" />
+
+			</item>
+		<item>
+		<title>Claude Enterprise gets an automatic model router that picks between Haiku, Sonnet, and Opus</title>
+		<link>https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/</link>
+					<comments>https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/#respond</comments>
+		
+		<dc:creator><![CDATA[Jonathan Kemper]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 13:13:57 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44205</guid>
+
+					<description><![CDATA[<p><img width="1376" height="768" src="https://the-decoder.com/wp-content/uploads/2026/10/anthropic_claude-2.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Claude Enterprise customers can now let an automatic router choose which model handles each chat.</p>
+<p>The article <a href="https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/">Claude Enterprise gets an automatic model router that picks between Haiku, Sonnet, and Opus</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/claude-enterprise-gets-an-automatic-model-router-that-picks-between-haiku-sonnet-and-opus/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Claude&#039;s new widgets hint at a future where you prompt your own phone OS</title>
+		<link>https://the-decoder.com/claudes-new-widgets-hint-at-a-future-where-you-prompt-your-own-phone-os/</link>
+					<comments>https://the-decoder.com/claudes-new-widgets-hint-at-a-future-where-you-prompt-your-own-phone-os/#respond</comments>
+		
+		<dc:creator><![CDATA[Jonathan Kemper]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 12:11:59 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[Anthropic]]></category>
+		<category><![CDATA[Claude]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44197</guid>
+
+					<description><![CDATA[<p><img width="1536" height="1024" src="https://the-decoder.com/wp-content/uploads/2026/11/anthropic_claude_logo.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Anthropic's Claude app can now turn a text prompt into a custom home screen widget for iPhone, iPad, or Android.</p>
+<p>The article <a href="https://the-decoder.com/claudes-new-widgets-hint-at-a-future-where-you-prompt-your-own-phone-os/">Claude&#039;s new widgets hint at a future where you prompt your own phone OS</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/claudes-new-widgets-hint-at-a-future-where-you-prompt-your-own-phone-os/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Nvidia halts shipments of four US-compliant AI chips to China</title>
+		<link>https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china/</link>
+					<comments>https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china/#respond</comments>
+		
+		<dc:creator><![CDATA[Maximilian Schreiner]]></dc:creator>
+		<pubDate>Tue, 15 Dec 2026 12:10:55 +0000</pubDate>
+				<category><![CDATA[AI and society]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[China]]></category>
+		<category><![CDATA[Nvidia]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44194</guid>
+
+					<description><![CDATA[<p><img width="1536" height="1024" src="https://the-decoder.com/wp-content/uploads/2026/11/nvidia_logo_glitch.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Nvidia has halted shipments of several AI chips to China even though the chips comply with US export rules.</p>
+<p>The article <a href="https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china/">Nvidia halts shipments of four US-compliant AI chips to China</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+	</channel>
+</rss>

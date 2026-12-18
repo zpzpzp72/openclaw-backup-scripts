@@ -2626,3 +2626,15 @@ Control UI 上 mic 按钮不会出现。**脚本退出码仍非零、且前半�
 - 同类坑: code-mode exec 跑的是 **JavaScript**，不是 shell。想跑 shell 必须调 async tool global；
   直接写 shell 命令会报 `code-mode exec runs JavaScript, not shell commands`。
 - 影响: 两次 07:30 心跳查询失败，浪费了预算。
+
+## ERR-20261218-002 — LanceDB manifest 不是 JSON；心跳内连续采样导致 automation timeout
+
+- 时间: 2026-12-18 10:05 心跳
+- 现象①: `json.load(open('.../memories.lance/_versions/*.manifest'))` → `UnicodeDecodeError: 'utf-8' codec can't decode byte 0x91`。
+  根因: LanceDB manifest 是 **二进制格式**（Arrow/Lance 自有格式），不是 JSON。⇒ 判断表结构/版本内容只能靠
+  文件大小、mtime、数量等外部特征，不能直接当 JSON 解析。
+- 现象②: `heartbeat-orchestrator` 再次被判 timeout。原因: 我为抓 CPU 尖峰连续跑了多轮 90~120s 的
+  连续采样 exec（python 内嵌 sleep 循环），累计远超 cron 的 600s job 预算。
+- 教训: **"我知道预算但决定再跑一轮" 本身就是纪律失效**。纪律只在"不诱惑"时有效。
+  ⇒ 硬规则: 心跳内 yieldMs ≤ 45000；禁止任何连续采样循环；累计轮询预算 ≤90s、整轮 ≤240s；
+  超时立即停，只落盘 + 出结论；采样类诊断改由 `sessions_spawn` 在非心跳窗口执行。

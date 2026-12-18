@@ -21,8 +21,10 @@ set -uo pipefail
 SCRIPT_DIR="/home/zhiping/.openclaw/workspace/scripts"
 CLEANUP="$SCRIPT_DIR/nas-recycle-cleanup.sh"
 LOG="/home/zhiping/.openclaw/logs/nas-recycle-guard.log"
+STATE="/home/zhiping/.openclaw/logs/nas-recycle-guard.state"
 NAS_MOUNT="/mnt/h"
 THRESHOLD_GB=64      # 低于此可用空间才触发清理
+DELTA_ALERT_GB=20    # 24h 内可用空间下降超此值 → 单独告警(不触发删除)
 DAYS=14             # 保留期(与 NAS 主备份的 30 天形成梯度)
 
 mkdir -p "$(dirname "$LOG")"
@@ -35,6 +37,18 @@ if [ -z "$AVAIL" ]; then
   log "❌ 读不到 NAS 可用空间,退出(不做任何删除)"
   exit 1
 fi
+
+# ── 日内突变监测(2026-12-01 新增) ──
+# 绝对阈值有盲区: 11-30→12-01 可用 233G→98G(-135G/24h),
+# 期间每天都「>=64G 无需清理」,直到真撞线才响。故额外记录日环比。
+PREV=$(awk '{print $2}' "$STATE" 2>/dev/null)
+if [ -n "${PREV:-}" ]; then
+  DROP=$(( PREV - AVAIL ))
+  if [ "$DROP" -ge "$DELTA_ALERT_GB" ]; then
+    log "⚠️ NAS 24h 可用空间突降 ${DROP}G (${PREV}G → ${AVAIL}G),请查 NAS 网页端确认是用户数据还是备份堆积"
+  fi
+fi
+echo "$(date +%Y-%m-%d) $AVAIL" > "$STATE"
 
 if [ "$AVAIL" -ge "$THRESHOLD_GB" ]; then
   log "ℹ️ NAS 可用 ${AVAIL}G >= 阈值 ${THRESHOLD_GB}G,无需清理(跳过)"

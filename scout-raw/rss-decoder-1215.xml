@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>The Decoder</title>
+	<atom:link href="https://the-decoder.com/feed/" rel="self" type="application/rss+xml" />
+	<link>https://the-decoder.com/</link>
+	<description>AI, Menschen, Wirtschaft</description>
+	<lastBuildDate>Mon, 14 Dec 2026 20:51:56 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.0.9</generator>
+	<item>
+		<title>OpenAI launches Skydive to let ChatGPT control computers via live video</title>
+		<link>https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/</link>
+					<comments>https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/#respond</comments>
+		
+		<dc:creator><![CDATA[Matthias Bastian]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 20:08:32 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<category><![CDATA[Skydive]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44172</guid>
+
+					<description><![CDATA[<p><img width="1360" height="768" src="https://the-decoder.com/wp-content/uploads/2026/12/openai_skydive.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" fetchpriority="high" /></p>
+<p>        OpenAI's new "Skydive" adds much faster computer use to the ChatGPT app for macOS. Instead of analyzing one screenshot at a time, the AI watches a live feed of the screen.</p>
+<p>The article <a href="https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/">OpenAI launches Skydive to let ChatGPT control computers via live video</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/skydive_demo.mp4" length="79389435" type="video/mp4" />
+<enclosure url="http://the-decoder.de/wp-content/uploads/2026/12/openai_speed_demo_skydive.mp4" length="3009118" type="video/mp4" />
+
+			</item>
+		<item>
+		<title>OpenAI is folding ChatGPT&#039;s &quot;Work&quot; agent mode into regular chat</title>
+		<link>https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/</link>
+					<comments>https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/#respond</comments>
+		
+		<dc:creator><![CDATA[Matthias Bastian]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 19:48:19 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[ChatGPT]]></category>
+		<category><![CDATA[OpenAI]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44168</guid>
+
+					<description><![CDATA[<p><img width="1536" height="864" src="https://the-decoder.com/wp-content/uploads/2026/12/openai_chatgpt-3.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        OpenAI has scrapped its separate "Work" mode, bringing more sophisticated agent features directly into regular ChatGPT conversations. For complex tasks, ChatGPT automatically switches to a higher reasoning level or suggests doing so. ChatGPT and Codex will now share a token allowance. Text-only chats in "Instant" mode remain unlimited, but higher reasoning levels draw on the shared allowance.</p>
+<p>The article <a href="https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/">OpenAI is folding ChatGPT&#039;s &quot;Work&quot; agent mode into regular chat</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/openai-is-folding-chatgpts-work-agent-mode-into-regular-chatopenai-merges-chatgpts-work-agent-features-into-regular-chat/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Google&#039;s new Gemini agent and Gemini 4 Live turn AI into an autonomous assistant</title>
+		<link>https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/</link>
+					<comments>https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/#respond</comments>
+		
+		<dc:creator><![CDATA[Matthias Bastian]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 18:52:49 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Gemini]]></category>
+		<category><![CDATA[Gemini Agent]]></category>
+		<category><![CDATA[Google]]></category>
+		<category><![CDATA[Google Gemini]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44161</guid>
+
+					<description><![CDATA[<p><img width="1536" height="864" src="https://the-decoder.com/wp-content/uploads/2026/12/google_gemini_agent.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Google is turning Gemini into an everyday assistant that can act on its own. The new Gemini agent brings questions, plans, and background tasks into one ongoing conversation, connects to Google apps, and checks in each morning without being asked. The agent is launching in four countries first, while Gemini 4 Live is rolling out worldwide in more than 70 languages.</p>
+<p>The article <a href="https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/">Google&#039;s new Gemini agent and Gemini 4 Live turn AI into an autonomous assistant</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/gemini_agent_demo.mp4" length="11291475" type="video/mp4" />
+<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/gemini_4_live.mp4" length="4089910" type="video/mp4" />
+
+			</item>
+		<item>
+		<title>ByteDance&#039;s Seed3D 3.0 generates 3D objects with 4K geometry and 8K textures</title>
+		<link>https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures/</link>
+					<comments>https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures/#respond</comments>
+		
+		<dc:creator><![CDATA[Matthias Bastian]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 18:11:14 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[ByteDance]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44151</guid>
+
+					<description><![CDATA[<p><img width="1536" height="864" src="https://the-decoder.com/wp-content/uploads/2026/12/bytedance_logo.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        ByteDance's Seed3D 3.0 generates 3D objects with 4K geometry and 8K textures. Users can choose from five levels of precision for tasks ranging from design sketches to 3D printing. The system also breaks complex objects into individually editable parts and produces simulation models for robot testing.</p>
+<p>The article <a href="https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures/">ByteDance&#039;s Seed3D 3.0 generates 3D objects with 4K geometry and 8K textures</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/bytedances-seed3d-3-0-generates-3d-objects-with-4k-geometry-and-8k-textures/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/4k_8k_textures.mp4" length="8821202" type="video/mp4" />
+<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/seedance_robot_sim.mp4" length="15646578" type="video/mp4" />
+
+			</item>
+		<item>
+		<title>DeepSeek&#039;s V4.1-Flash-1214 update speeds up agents with parallel tool calls and expanded computer control</title>
+		<link>https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/</link>
+					<comments>https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/#respond</comments>
+		
+		<dc:creator><![CDATA[Matthias Bastian]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 16:07:19 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[AI and China]]></category>
+		<category><![CDATA[AI in China]]></category>
+		<category><![CDATA[China]]></category>
+		<category><![CDATA[Deepseek]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44136</guid>
+
+					<description><![CDATA[<p><img width="2048" height="1152" src="https://the-decoder.com/wp-content/uploads/2026/06/deepseek_red_whale.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Deepseek is updating V4.1-Flash with parallel tool calls that it says should help agents complete tasks much faster. Despite a big jump in benchmark scores, the model still trails the leading proprietary models by a substantial margin, and the gap may even be widening a little. But Deepseek's prices remain well below those of its Western competitors in some cases.</p>
+<p>The article <a href="https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/">DeepSeek&#039;s V4.1-Flash-1214 update speeds up agents with parallel tool calls and expanded computer control</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/deepseek_41_3D-1.mp4" length="3195091" type="video/mp4" />
+<enclosure url="http://the-decoder.com/wp-content/uploads/2026/12/deepseek_41_3D-2.mp4" length="8498260" type="video/mp4" />
+
+			</item>
+		<item>
+		<title>Blocking AI from cryptography research could backfire on cybersecurity, expert argues</title>
+		<link>https://the-decoder.com/blocking-ai-from-cryptography-research-could-backfire-on-cybersecurity-expert-argues/</link>
+					<comments>https://the-decoder.com/blocking-ai-from-cryptography-research-could-backfire-on-cybersecurity-expert-argues/#respond</comments>
+		
+		<dc:creator><![CDATA[Manuel Uth]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 15:19:57 +0000</pubDate>
+				<category><![CDATA[AI and society]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[AI and security]]></category>
+		<category><![CDATA[cryptography]]></category>
+		<category><![CDATA[Cybersecurity]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44132</guid>
+
+					<description><![CDATA[<p><img width="1376" height="768" src="https://the-decoder.com/wp-content/uploads/2026/12/cryptography_research_risk.jpg" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        After AI-powered attacks on widely used encryption came to light, OpenAI and Anthropic are blocking cryptography-related features in their models under pressure from the NSA. Cryptographer Paul Grubbs warns that the filters also affect legitimate research and give government agencies a dangerous knowledge advantage. For him, this marks the start of a new "crypto war."</p>
+<p>The article <a href="https://the-decoder.com/blocking-ai-from-cryptography-research-could-backfire-on-cybersecurity-expert-argues/">Blocking AI from cryptography research could backfire on cybersecurity, expert argues</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/blocking-ai-from-cryptography-research-could-backfire-on-cybersecurity-expert-argues/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>South Korea launches free, government-backed AI service to rival ChatGPT</title>
+		<link>https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/</link>
+					<comments>https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/#respond</comments>
+		
+		<dc:creator><![CDATA[Maximilian Schreiner]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 14:31:53 +0000</pubDate>
+				<category><![CDATA[AI and society]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[AI and policy]]></category>
+		<category><![CDATA[South Korea]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44126</guid>
+
+					<description><![CDATA[<p><img width="1376" height="768" src="https://the-decoder.com/wp-content/uploads/2026/12/ai_capabilities.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        South Korea is launching a free, government-backed AI service as an alternative to foreign offerings like ChatGPT.</p>
+<p>The article <a href="https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/">South Korea launches free, government-backed AI service to rival ChatGPT</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/south-korea-launches-free-government-backed-ai-service-to-rival-chatgpt/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>How Meta&#039;s secret AI book project made scanners the next hardware casualty after GPUs and memory</title>
+		<link>https://the-decoder.com/how-metas-secret-ai-book-project-made-scanners-the-next-hardware-casualty-after-gpus-and-memory/</link>
+					<comments>https://the-decoder.com/how-metas-secret-ai-book-project-made-scanners-the-next-hardware-casualty-after-gpus-and-memory/#respond</comments>
+		
+		<dc:creator><![CDATA[Maximilian Schreiner]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 14:25:40 +0000</pubDate>
+				<category><![CDATA[AI and society]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[AI training]]></category>
+		<category><![CDATA[Meta]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44125</guid>
+
+					<description><![CDATA[<p><img width="2048" height="1152" src="https://the-decoder.com/wp-content/uploads/2026/07/meta_logo-2.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Meta briefly bought up the world's supply of scanners for a secret AI book project. It was particularly interested in STEM textbooks.</p>
+<p>The article <a href="https://the-decoder.com/how-metas-secret-ai-book-project-made-scanners-the-next-hardware-casualty-after-gpus-and-memory/">How Meta&#039;s secret AI book project made scanners the next hardware casualty after GPUs and memory</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/how-metas-secret-ai-book-project-made-scanners-the-next-hardware-casualty-after-gpus-and-memory/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Video game traps can delay autonomous AI hackers, though newer models are already finding ways around them</title>
+		<link>https://the-decoder.com/video-game-traps-can-delay-autonomous-ai-hackers-though-newer-models-are-already-finding-ways-around-them/</link>
+					<comments>https://the-decoder.com/video-game-traps-can-delay-autonomous-ai-hackers-though-newer-models-are-already-finding-ways-around-them/#respond</comments>
+		
+		<dc:creator><![CDATA[Maximilian Schreiner]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 11:25:38 +0000</pubDate>
+				<category><![CDATA[AI in practice]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[Cybersecurity]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44122</guid>
+
+					<description><![CDATA[<p><img width="1536" height="1024" src="https://the-decoder.com/wp-content/uploads/2025/05/gameboy_retro_vibes_neural_Network.png" class="attachment-full size-full wp-post-image" alt="" style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        Digital time sinks can slow down autonomous AI hackers, but stronger models can already get around some of these decoys.</p>
+<p>The article <a href="https://the-decoder.com/video-game-traps-can-delay-autonomous-ai-hackers-though-newer-models-are-already-finding-ways-around-them/">Video game traps can delay autonomous AI hackers, though newer models are already finding ways around them</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/video-game-traps-can-delay-autonomous-ai-hackers-though-newer-models-are-already-finding-ways-around-them/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>What happened when Shanghai&#039;s AI industry grew too fast for the party to keep up</title>
+		<link>https://the-decoder.com/what-happened-when-shanghais-ai-industry-grew-too-fast-for-the-party-to-keep-up/</link>
+					<comments>https://the-decoder.com/what-happened-when-shanghais-ai-industry-grew-too-fast-for-the-party-to-keep-up/#respond</comments>
+		
+		<dc:creator><![CDATA[Maximilian Schreiner]]></dc:creator>
+		<pubDate>Mon, 14 Dec 2026 10:25:27 +0000</pubDate>
+				<category><![CDATA[AI and society]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[Short News]]></category>
+		<category><![CDATA[China]]></category>
+		<category><![CDATA[USA]]></category>
+		<guid isPermaLink="false">https://the-decoder.com/?p=44119</guid>
+
+					<description><![CDATA[<p><img width="1456" height="816" src="https://the-decoder.com/wp-content/uploads/2024/08/china_ai_chip.png" class="attachment-full size-full wp-post-image" alt="An investigation by the New York Times shows that despite US export restrictions, there is a lively trade in advanced AI chips in China. Dozens of suppliers in Shenzhen are doing business worth over 100 million dollars in some cases." style="height: auto; margin-bottom: 10px;" decoding="async" /></p>
+<p>        China's leaders are putting political control first, unsettling the country's AI companies by making it clear that they're not free to grow unchecked.</p>
+<p>The article <a href="https://the-decoder.com/what-happened-when-shanghais-ai-industry-grew-too-fast-for-the-party-to-keep-up/">What happened when Shanghai&#039;s AI industry grew too fast for the party to keep up</a> appeared first on <a href="https://the-decoder.com">The Decoder</a>.</p>
+]]></description>
+		
+					<wfw:commentRss>https://the-decoder.com/what-happened-when-shanghais-ai-industry-grew-too-fast-for-the-party-to-keep-up/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+	</channel>
+</rss>

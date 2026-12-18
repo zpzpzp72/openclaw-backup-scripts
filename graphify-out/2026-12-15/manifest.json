@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-15",
+ "kind": "nightly-scout-snapshot",
+ "sources": [
+  "arxiv:cs.AI",
+  "arxiv:cs.MA",
+  "arxiv:mcp",
+  "github:mcp-org+anthropic+openai+vercel releases",
+  "github:3repos-commits",
+  "github:security-advisories-servers+registry",
+  "hn:firebaseio-top30",
+  "rss:openai/decoder",
+  "anthropic:news-html-table+articles",
+  "openai:deployment-safety-hub",
+  "web:the-decoder articles",
+  "policy:mofcom-export-controls"
+ ],
+ "raw_dir": "scout-raw",
+ "corpus": "graphify-out/raw/scout-2026-12-15-corpus.md",
+ "node_count": 4997,
+ "edge_count": 9956,
+ "arxiv_count": 4807,
+ "release_count": 42,
+ "commit_count": 60,
+ "advisory_count": 31,
+ "news_count": 30,
+ "previous_snapshot": "graphify-out/2026-12-02",
+ "next_window": "2026-11-28T00:30+08:00"
+}

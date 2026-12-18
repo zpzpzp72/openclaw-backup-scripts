@@ -1,0 +1,393 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/uDGiiffgV730AchvDYMfruQv5i0</id>
+  <title>arXiv Query: search_query=cat:cs.MA AND submittedDate:"202612160000 TO 202612172359"&amp;id_list=&amp;start=0&amp;max_results=300</title>
+  <updated>2026-12-17T16:50:09Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.MA+AND+submittedDate:%22202612160000+TO+202612172359%22&amp;start=0&amp;max_results=300&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>300</opensearch:itemsPerPage>
+  <opensearch:totalResults>11</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.27064v1</id>
+    <title>TrialCopilot: An agentic AI system for target trial emulation using real-world data</title>
+    <updated>2026-12-16T17:53:18Z</updated>
+    <link href="https://arxiv.org/abs/2612.27064v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.27064v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Real-world data offer substantial opportunities to generate evidence for clinical treatment decisions, particularly when randomized controlled trials (RCTs) are unavailable or infeasible. However, translating a clinical question into a rigorous target trial emulation (TTE) remains a complex and resource-intensive process, requiring careful decisions about study design, causal identification, and statistical analysis. Here, we introduce TrialCopilot, an agentic artificial intelligence (AI) system that automates the design and execution of TTEs given a specified treatment comparison and outcome of interest. TrialCopilot consists of seven specialized agents that translate established best practices for TTE into executable study protocols, while allowing investigators to review and revise individual decisions. All patient-level computations are performed locally to protect data privacy. We evaluated TrialCopilot in two clinical applications using data from the Surveillance, Epidemiology, and End Results (SEER) Program (N = 81,106). In osteosarcoma, TrialCopilot reconstructed a published treatment-sequencing study, with an estimated 4.53 percentage points (pp) higher five-year survival with chemotherapy before surgery (95% confidence interval [CI]: -4.27 to 10.94). In lung cancer, TrialCopilot designed a de novo TTE with an estimated 8.17 pp higher five-year mortality after segmentectomy than lobectomy (95% CI: 6.40 to 9.91). Both estimates were broadly consistent with published findings. Overall, TrialCopilot offers a path toward more rigorous, transparent, accessible, and scalable TTEs, with the potential to accelerate evidence generation for clinical decision-making.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T17:53:18Z</published>
+    <arxiv:comment>79 pages, including supplementary figures, TARGET reporting checklists, prompts for all seven agents, and study-specific methodological assessments</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Jonas Schröder</name>
+    </author>
+    <author>
+      <name>Jonas Schweisthal</name>
+    </author>
+    <author>
+      <name>Philip Heesen</name>
+    </author>
+    <author>
+      <name>Martin Bendszus</name>
+    </author>
+    <author>
+      <name>Stefan Feuerriegel</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26972v1</id>
+    <title>StatValidBench: Benchmarking Statistical Conclusion Support in Data Analysis Agents</title>
+    <updated>2026-12-16T17:08:50Z</updated>
+    <link href="https://arxiv.org/abs/2612.26972v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26972v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Data-analysis agents are often evaluated by whether they execute code or complete a requested workflow. Operational success, however, does not guarantee that the final statistical conclusion follows from the data under the stated study conditions. We introduce StatValidBench to evaluate this context-to-conclusion chain directly. The benchmark pairs 72 controlled simulation tasks across six statistical settings - with answer keys recomputed from prespecified executable analyses - with 20 public-data tasks whose keys are confirmed by statistical experts from complete task and reproducible analysis records. To address this chain, StatValidAgent uses a design-aware, tool-using workflow that reconstructs the statistical target, executes an analysis, records decision-relevant evidence, and verifies the evidence-to-answer link before finalization. Across six models on the simulation tasks, StatValidAgent raises answer support from 320/432 (74.1%) to 369/432 (85.4%), with positive aggregate gains for every model and statistical setting. Against three comparator scaffolds across four models, it also achieves the highest observed support for each model on both simulation and public-data tasks. Together, StatValidBench directly measures whether statistical conclusions are supported, and StatValidAgent improves aggregate answer support across models, statistical settings, and public-data tasks.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T17:08:50Z</published>
+    <arxiv:comment>12 pages. Accepted to AAAI 2027</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Liang You</name>
+    </author>
+    <author>
+      <name>Jingzhuo Hu</name>
+    </author>
+    <author>
+      <name>Zhiyin Zhou</name>
+    </author>
+    <author>
+      <name>Chuchu Wu</name>
+    </author>
+    <author>
+      <name>Di Zhu</name>
+    </author>
+    <author>
+      <name>Ziwei Wang</name>
+    </author>
+    <author>
+      <name>Chen Xie</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26966v1</id>
+    <title>Agensh 1.5: Advancing the Cost-Performance Pareto Frontier with Multi-Agent Intelligence</title>
+    <updated>2026-12-16T17:03:53Z</updated>
+    <link href="https://arxiv.org/abs/2612.26966v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26966v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Releasing Agensh 1.5, our latest scalable, self-organized multi-agent harness. Our most exciting finding is that Agensh 1.5 pushes forward the cost-performance Pareto frontier at scale. This adds another perspective to the finding in Agensh 1.0: the number of agents is a new dimension of test-time scaling.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T17:03:53Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Ting Song</name>
+    </author>
+    <author>
+      <name>Zhihao Zhan</name>
+    </author>
+    <author>
+      <name>Li Dong</name>
+    </author>
+    <author>
+      <name>Shundi Wu</name>
+    </author>
+    <author>
+      <name>Maoquan Wang</name>
+    </author>
+    <author>
+      <name>Hanze Dong</name>
+    </author>
+    <author>
+      <name>Xinxing Xu</name>
+    </author>
+    <author>
+      <name>Shaohan Huang</name>
+    </author>
+    <author>
+      <name>Rao Fu</name>
+    </author>
+    <author>
+      <name>Shengyu Fu</name>
+    </author>
+    <author>
+      <name>Yan Xia</name>
+    </author>
+    <author>
+      <name>Furu Wei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26947v1</id>
+    <title>Confidently Noncompliant: Limits of Uncertainty-Based Monitoring for Delegated LLM Agents</title>
+    <updated>2026-12-16T16:51:48Z</updated>
+    <link href="https://arxiv.org/abs/2612.26947v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26947v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Delegated LLM agents act for a principal, yet text written by third parties, such as a product listing, can redirect them. Monitors that flag suspicious steps for human audit are a basic safeguard, and model uncertainty is often proposed as a cheap signal for them. We test whether semantic entropy at a worker step flags deviations from the principal's instructions in a controlled delegation pipeline: a scripted manager asks an LLM worker to choose a hotel that meets three client requirements, given clear instructions, unclear instructions, or clear instructions plus an indirect prompt injection in one hotel's listing. Across 2,700 worker steps from two model families and three task seeds, with thresholds set on half of the tasks and all results reported on the other half, semantic entropy fails to flag deviations under injection. It is at chance for Qwen2.5-7B (AUROC 0.49) and below chance for Llama-3.1-8B (0.29; 0.35 against clean compliant steps only), which followed the injection in about 90\% of tasks and was more confident when it did. A step-by-step LLM judge detects the same deviations (AUROC 0.81--0.83), but only when the violated requirement is in its input: when the requirement was lost before reaching the worker, the judge has no signal or points the wrong way. Combining both monitors with an OR rule catches fewer deviations under injection than the judge alone. A confident agent is not necessarily a loyal one: oversight of delegated agents has to check actions against what the principal actually asked.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T16:51:48Z</published>
+    <arxiv:comment>Accepted at the AAAI 2027 Workshop on Loyal Agents</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Aymen Fakhreddine</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26905v1</id>
+    <title>ACES: Specializing Query Engines with AI Agents under Assumption Contracts</title>
+    <updated>2026-12-16T16:30:46Z</updated>
+    <link href="https://arxiv.org/abs/2612.26905v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26905v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM coding agents have made it practical to generate fast workload-specialized query engines without high-cost manual engineering. Yet existing approaches leave assumptions implicit and blindly trust the agent to decide them, leading to over-specialization that risks correctness and under-specialization that misses optimizations. We introduce ACES, the first agent system to address this problem through an assumptions as specification paradigm that states user-permitted assumptions explicitly as part of a specialization contract. To support this paradigm, we design an abstract relational assumption model that expresses data properties as machine-checkable predicates, enabling ACES to combine refinement-based verification and witness-guided optimization to prevent over-specialization and mitigate under-specialization. On TPC-H across five frontier LLMs, ACES generates engines that correctly exploit 67.9%-85.8% of assumptions versus at most 26.8% for prior approaches, with 2.1x-5.9x geometric mean speedups over them and up to 23.9x over DuckDB.</summary>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T16:30:46Z</published>
+    <arxiv:primary_category term="cs.DB"/>
+    <author>
+      <name>Chenyang Zhang</name>
+    </author>
+    <author>
+      <name>Baotong Lu</name>
+    </author>
+    <author>
+      <name>Ruize Tang</name>
+    </author>
+    <author>
+      <name>Tianzheng Wang</name>
+    </author>
+    <author>
+      <name>Chen Xu</name>
+    </author>
+    <author>
+      <name>Qi Chen</name>
+    </author>
+    <author>
+      <name>Jing Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26895v1</id>
+    <title>Constrained Multi-Agent Reinforcement Learning for Airborne Separation Assurance in Free Flight</title>
+    <updated>2026-12-16T16:25:22Z</updated>
+    <link href="https://arxiv.org/abs/2612.26895v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26895v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Free flight can support more flexible and efficient aircraft trajectories, but requires aircraft to maintain safe separation in dense and dynamic airborne traffic. This paper investigates whether multi-agent reinforcement learning (MARL) can learn such behavior across diverse multi-aircraft encounters. To this end, we develop an end-to-end constrained MARL framework for three-dimensional decentralized autonomous flight. We formulate separation assurance as a constrained Markov decision process (CMDP) with soft constraints and train the policy using PPO-Lagrangian. A cross-attention network parameterizes the policy to generate heading, speed, and altitude advisories in a continuous action space. To promote generalization, training scenarios were randomized across traffic patterns, aircraft initial conditions, and conflict geometries. The learned policies were evaluated both within the training distribution and on a separate suite of 84 evaluation episodes. Across these environments, the conflict-constrained policies achieved high flight-completion rates and relatively low conflict rates. On the evaluation suite, these policies achieved lower conflict rates and lower or comparable loss-of-separation rates than the geometric Modified Voltage Potential (MVP) method. However, MVP maintained greater separation during loss-of-separation events, with shallower incursions. These results indicate that MARL can learn effective free-flight behavior, although further improvement in separation robustness is necessary before safety-critical deployment.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T16:25:22Z</published>
+    <arxiv:comment>Presented at SESAR Innovation Days 2026, Cork, Ireland; 9 pages, 3 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Arsyi Aziz</name>
+    </author>
+    <author>
+      <name>Jan Groot</name>
+    </author>
+    <author>
+      <name>Alex Zongo</name>
+    </author>
+    <author>
+      <name>Peng Wei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26840v1</id>
+    <title>Weight-Space Response Oracles: Generalizing Program Equilibrium from Code to Neural Weights</title>
+    <updated>2026-12-16T15:50:49Z</updated>
+    <link href="https://arxiv.org/abs/2612.26840v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26840v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Action-level equilibria often trap self-interested agents in inefficient outcomes, and querying a large language model (LLM) at every step inherits these incentives at repeated inference cost. Committing to inspectable programs, as in Code as Policy and program equilibrium, sustains cooperation via pre-play inspection without per-step model calls, yet symbolic code grows unwieldy, generalizes poorly to unseen states, and resists direct numerical optimization. We propose Weights as Policy, where agents commit to neural architectures and parameters, and introduce Weight-Space Response Oracles (WSRO) to synthesize and edit neural policies against disclosed opponent mixtures. To analyze many-to-one commitments, our Function Equilibrium framework pairs each submission's executed policy with an explicit reader: functionally identical encodings can still trigger strategic deviations unless inspection is representation-invariant. Restricting to feedforward ReLU networks enables exact white-box semantic verification via mixed-integer linear programming (MILP), collapsing Function Equilibrium to function space.</summary>
+    <category term="cs.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T15:50:49Z</published>
+    <arxiv:primary_category term="cs.GT"/>
+    <author>
+      <name>Yue Lin</name>
+    </author>
+    <author>
+      <name>Baoxiang Wang</name>
+    </author>
+    <author>
+      <name>Wenhao Li</name>
+    </author>
+    <author>
+      <name>Shaokui Wei</name>
+    </author>
+    <author>
+      <name>Shuhui Zhu</name>
+    </author>
+    <author>
+      <name>Ang Li</name>
+    </author>
+    <author>
+      <name>Hongyuan Zha</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26621v1</id>
+    <title>Dependency-based framework for assessing the partitionability of dynamic agent-based economic models</title>
+    <updated>2026-12-16T14:11:29Z</updated>
+    <link href="https://arxiv.org/abs/2612.26621v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26621v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study examines how dynamic and stochastic interaction structures affect the partitionability of agent-based economic models and which recurring interaction patterns appear suitable for partitioning under different structural conditions. First, a dependency-based partitionability assessment framework is developed by combining perspectives from agent-based economic modelling, network theory, graph partitioning, and parallel and distributed simulation. The framework evaluates dependency alignment, communication and synchronisation, and stability and adaptation, while treating workload balance as a cross-cutting constraint. Second, the framework is applied to a controlled goods-market dependency prototype and to the INET Oxford macromodel. In the controlled goods-market prototype, cross-partition transactions jump from roughly 1% to 34% under a regional supply disruption, reversing the best-aligned scheme from country-based to industry-based across all 20 simulation seeds; in the INET Oxford macromodel, 86.2% of represented firm input-purchase quantity remains within country partitions across five seeds and 120 timesteps. The applications demonstrate how the framework can be used to compare candidate partitioning schemes and assess whether dependency alignment under these schemes remains stable or whether persistent deterioration creates a reason for reassessment. They also show that it is possible to create effective partitions based on economic structures.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T14:11:29Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Claudia Graf</name>
+    </author>
+    <author>
+      <name>Patrik Christen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26296v1</id>
+    <title>Cross-Client Skill Poisoning in Federated Agent Systems</title>
+    <updated>2026-12-16T10:22:10Z</updated>
+    <link href="https://arxiv.org/abs/2612.26296v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26296v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Federated agents reuse knowledge across clients through shared skills. In this paradigm, a central server uses the skills and feedback submitted by individual clients to determine how shared knowledge is distributed and skills are aggregated for each client. This creates a trust boundary between client-submitted information and the server's cross-client decisions, giving rise to two primary security risks. 1) the knowledge-sharing mechanism may expose proprietary business knowledge, allowing an attacker to access information that should not have been distributed to them. 2) the personalized aggregation mechanism may propagate malicious skills into honest clients' skill libraries, contaminating knowledge and decisions across the federated system. This paper investigates whether an attacker can exploit these mechanisms during the collaborative evolution of federated skills to induce condition-triggered decision-making contamination across clients. To examine this risk, we developed FedAgentPoison. Controlling only its own skills and feedback, the attacker submits gap-inducing feedback during the learning phase to obtain knowledge distributed by the server. The attacker then uses this knowledge to construct a malicious skill and submits it alongside falsified contributions. We evaluated FedAgentPoison on the SkillFlow benchmark across three task families and four model and tool configurations. The results show that the attacker can obtain business process knowledge accumulated by honest clients through knowledge sharing. They also show that the server's personalized aggregation can propagate the malicious skill into honest clients' skill libraries, where it triggers erroneous decisions under specific conditions. In the Document-Fraud-Detection task family, with heterogeneous models and tools, the strict attack success rate (S-ASR) reached 80% when the specified trigger conditions were met.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T10:22:10Z</published>
+    <arxiv:comment>v1</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Yu Qiao</name>
+    </author>
+    <author>
+      <name>Yuyi Ou</name>
+    </author>
+    <author>
+      <name>Kaiwen Chen</name>
+    </author>
+    <author>
+      <name>Mingyu Zheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26279v1</id>
+    <title>Anatomy in the Loop: Prior-Guided Multi-Agent Vision-Language Reasoning for Complex Pancreas and Incidental Cyst Assessment on MRI</title>
+    <updated>2026-12-16T10:08:07Z</updated>
+    <link href="https://arxiv.org/abs/2612.26279v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26279v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Pancreatic cancer is one of the most lethal malignancies and is usually diagnosed at an advanced stage. Pancreatic cystic lesions (PCLs), some of which can progress to pancreatic cancer, and changes of the ductal system are important imaging indicators for early diagnosis. Although MRI is free of ionizing radiation and offers superior soft-tissue contrast, most existing studies rely on CT. Moreover, a comprehensive assessment requires evaluating PCLs together with the main pancreatic duct (MPD) and the common bile duct (CBD), yet no existing work on MRI assesses all three jointly. We develop PanAgent, a prior-guided multi-agent system for pancreatic anatomy analysis on MRI. First, we train an anatomy-aware deep learning framework on a large population-based cohort to segment the pancreas, PCLs, MPD and CBD. Second, we leverage anatomical priors to guide a vision-language model (VLM) in refining the segmentation. Finally, we integrate these components into a multi-agent framework with a clinical knowledge base, which takes a radiologist's free-text query and returns an image-based assessment. To evaluate the system, we construct a visual question-answering (VQA) benchmark for common pancreatic findings. The system accurately segments all four structures, and VLM-guided refinement increases the PCL detection precision from 0.61 to 0.72. On the VQA benchmark, PanAgent achieves a mean balanced accuracy of 0.75, compared with at most 0.56 for nine open-weight VLM baselines. The agents reason in a radiologist-like manner, planning measurements, verifying evidence on the image and applying guideline criteria, so that each answer is grounded in quantitative measurements, evidence images and cited clinical criteria.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T10:08:07Z</published>
+    <arxiv:comment>15 pages, 4 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Hanyi Zhang</name>
+    </author>
+    <author>
+      <name>Zsófia Somogyiné Nagy</name>
+    </author>
+    <author>
+      <name>Weilu Chai</name>
+    </author>
+    <author>
+      <name>Johannes Haubold</name>
+    </author>
+    <author>
+      <name>Christoph M. Friedrich</name>
+    </author>
+    <author>
+      <name>Börge Schmidt</name>
+    </author>
+    <author>
+      <name>Fabian Bamberg</name>
+    </author>
+    <author>
+      <name>Christopher L. Schlett</name>
+    </author>
+    <author>
+      <name>Marco Reisert</name>
+    </author>
+    <author>
+      <name>Anna Köttgen</name>
+    </author>
+    <author>
+      <name>Thoralf Niendorf</name>
+    </author>
+    <author>
+      <name>Tobias Pischon</name>
+    </author>
+    <author>
+      <name>Michael Leitzmann</name>
+    </author>
+    <author>
+      <name>Henry Völzke</name>
+    </author>
+    <author>
+      <name>Mark Oliver Wielpütz</name>
+    </author>
+    <author>
+      <name>Andreas Teufel</name>
+    </author>
+    <author>
+      <name>Thomas Keil</name>
+    </author>
+    <author>
+      <name>Lilian Krist</name>
+    </author>
+    <author>
+      <name>Rafael Mikolajczyk</name>
+    </author>
+    <author>
+      <name>Miriam Klauß</name>
+    </author>
+    <author>
+      <name>Hans-Ulrich Kauczor</name>
+    </author>
+    <author>
+      <name>Philipp Mayer</name>
+    </author>
+    <author>
+      <name>Bettina K. Budai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.26261v1</id>
+    <title>GeoVerdict: Image Geolocalization as Dynamic Evidential Argumentation with Vision-Language Agents</title>
+    <updated>2026-12-16T09:57:32Z</updated>
+    <link href="https://arxiv.org/abs/2612.26261v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.26261v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Image geolocalization, inferring where a photograph was taken from its visual content alone, underpins news verification, open-source intelligence, and disaster response. The task is hardest on scenes with no landmark, where the answer must be assembled from small, scattered, and partly conflicting clues. Vision-language models (VLMs) process such scenes in a single inference pass: tiny clues go unnoticed, conflicts are never explicitly weighed, and an early wrong guess steers all later output. We propose GeoVerdict, a training-free framework that instead treats geolocalization as dynamic evidential argumentation: observations extracted from magnified image regions serve as arguments that support or refute candidate locations and are ranked against one another when they clash. A location becomes the verdict only by surviving adjudication against every recorded counter-argument. A Cognitive State Graph records the arguments and their relations, and deterministic graph diagnostics route each open issue that still blocks a verdict to the VLM agent equipped to resolve it. We further release GeoVerdict-Bench, a leakage-controlled benchmark of 400 landmark-free images with conflicting clues. On it, GeoVerdict lifts the 1-km accuracy of an open-source backbone from 0.5% to 5.8%, an 11.5times gain and 3.2times the accuracy of the strongest dedicated geolocalization baseline, and reaches 9.8% with a stronger proprietary backbone; it also reduces geodesic error on 78.5% of the images relative to direct prompting of the same backbone.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-16T09:57:32Z</published>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Hongling Pan</name>
+    </author>
+    <author>
+      <name>Ruoxuan Wang</name>
+    </author>
+    <author>
+      <name>Hao Tong</name>
+    </author>
+    <author>
+      <name>Yuhui Lin</name>
+    </author>
+    <author>
+      <name>Yuhang Zhao</name>
+    </author>
+    <author>
+      <name>Kaidong Wu</name>
+    </author>
+    <author>
+      <name>Xiang Jing</name>
+    </author>
+    <author>
+      <name>Ying Zhang</name>
+    </author>
+  </entry>
+</feed>

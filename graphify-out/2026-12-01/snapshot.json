@@ -14011,13 +14011,13 @@
    "attrs": {}
   },
   {
-   "id": "hn:9c405067f7",
-   "label": "I built an LLM where Gemini 4 wrote the initial weights as code (97% of bytes)",
+   "id": "hn:8776439d00",
+   "label": "I built an LLM where Gemini 4 wrote the initial weights as code",
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 289,
-    "comments": 86,
+    "score": 518,
+    "comments": 181,
     "url": "https://weights-as-code.pages.dev/"
    }
   },
@@ -14027,8 +14027,8 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 254,
-    "comments": 41,
+    "score": 473,
+    "comments": 129,
     "url": "https://rtfeldman.com/roc-0.1.0"
    }
   },
@@ -14038,8 +14038,8 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 293,
-    "comments": 213,
+    "score": 909,
+    "comments": 451,
     "url": "https://github.com/QuixiAI/nvdriver"
    }
   },
@@ -14049,8 +14049,8 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 110,
-    "comments": 5,
+    "score": 400,
+    "comments": 47,
     "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution"
    }
   },
@@ -14060,8 +14060,8 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 103,
-    "comments": 19,
+    "score": 201,
+    "comments": 28,
     "url": "https://ncase.me/alexnot-paper/AlexNot2026.pdf"
    }
   },
@@ -14071,9 +14071,53 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 685,
-    "comments": 224,
+    "score": 1086,
+    "comments": 369,
     "url": "https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/"
+   }
+  },
+  {
+   "id": "hn:08d28d098c",
+   "label": "The TV Mahjong Game: Straight and to the Point",
+   "kind": "news",
+   "attrs": {
+    "org": "hackernews",
+    "score": 69,
+    "comments": 6,
+    "url": "https://nicole.express/2026/girlfriend-mode-activated.html"
+   }
+  },
+  {
+   "id": "hn:c6e334f56c",
+   "label": "Self-improving software is inevitable",
+   "kind": "news",
+   "attrs": {
+    "org": "hackernews",
+    "score": 89,
+    "comments": 88,
+    "url": "https://boristane.com/blog/self-improving-software-is-inevitable/"
+   }
+  },
+  {
+   "id": "hn:9755ef2481",
+   "label": "Goldman Sachs values Stack Overflow, which Prosus acquired for $1.8B, at $50M",
+   "kind": "news",
+   "attrs": {
+    "org": "hackernews",
+    "score": 104,
+    "comments": 132,
+    "url": "https://twitter.com/refsrc/status/2127426272737612080"
+   }
+  },
+  {
+   "id": "hn:102a1e552b",
+   "label": "Open-source, GPU-first EM simulation and automated meshing for KiCad",
+   "kind": "news",
+   "attrs": {
+    "org": "hackernews",
+    "score": 102,
+    "comments": 19,
+    "url": "https://github.com/0xSufi/fieldforge"
    }
   },
   {
@@ -14082,9 +14126,20 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 387,
-    "comments": 178,
+    "score": 477,
+    "comments": 213,
     "url": "https://cyrusjavan.com/posts/solving-with-uniqueness/"
+   }
+  },
+  {
+   "id": "hn:e1f6cd9cec",
+   "label": "Cryptanalytic result from Anthropic: paper title leaked",
+   "kind": "news",
+   "attrs": {
+    "org": "hackernews",
+    "score": 554,
+    "comments": 763,
+    "url": "https://twitter.com/justalexoki/status/2127397764250456277"
    }
   },
   {
@@ -14093,9 +14148,20 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 63,
-    "comments": 13,
+    "score": 109,
+    "comments": 35,
     "url": "https://aresluna.org/ui-style-guides/Palm%20OS/Zen%20of%20Palm%20(2003).pdf"
+   }
+  },
+  {
+   "id": "hn:e221c061ce",
+   "label": "Georgia Waffle House cuts cooling energy use 40% with new salt-based A/C system",
+   "kind": "news",
+   "attrs": {
+    "org": "hackernews",
+    "score": 286,
+    "comments": 161,
+    "url": "https://techxplore.com/news/2026-11-georgia-waffle-house-cooling-energy.html"
    }
   },
   {
@@ -14104,9 +14170,20 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 384,
-    "comments": 198,
+    "score": 427,
+    "comments": 243,
     "url": "https://radar.cloudflare.com/post-quantum"
+   }
+  },
+  {
+   "id": "hn:39597d3ce1",
+   "label": "Letter to a Junior Technical Writer",
+   "kind": "news",
+   "attrs": {
+    "org": "hackernews",
+    "score": 74,
+    "comments": 68,
+    "url": "https://passo.uno/letter-to-a-junior-tech-writer/"
    }
   },
   {
@@ -14115,8 +14192,8 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 174,
-    "comments": 70,
+    "score": 215,
+    "comments": 89,
     "url": "https://cetra3.github.io/blog/state-of-allocators-2026-finally-stabilised/"
    }
   },
@@ -14126,8 +14203,8 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 473,
-    "comments": 173,
+    "score": 526,
+    "comments": 199,
     "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate"
    }
   },
@@ -14137,9 +14214,20 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 498,
-    "comments": 133,
+    "score": 540,
+    "comments": 144,
     "url": "https://bencane.com/posts/2026-11-25-failover-often/"
+   }
+  },
+  {
+   "id": "hn:3df6f24def",
+   "label": "Cloth Simulation with XBPD",
+   "kind": "news",
+   "attrs": {
+    "org": "hackernews",
+    "score": 69,
+    "comments": 20,
+    "url": "https://ricar.do/2026/11/26/cloth-sim.html"
    }
   },
   {
@@ -14148,9 +14236,20 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 283,
-    "comments": 133,
+    "score": 327,
+    "comments": 186,
     "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/"
+   }
+  },
+  {
+   "id": "hn:e5e58ad3c2",
+   "label": "Universal 3D nanoscale assembly with DNA polycubes",
+   "kind": "news",
+   "attrs": {
+    "org": "hackernews",
+    "score": 73,
+    "comments": 10,
+    "url": "https://www.science.org/doi/10.1126/scirobotics.aeh7974"
    }
   },
   {
@@ -14159,8 +14258,8 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 86,
-    "comments": 12,
+    "score": 113,
+    "comments": 35,
     "url": "https://unya.github.io/xl1200-emu/"
    }
   },
@@ -14170,8 +14269,8 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 287,
-    "comments": 155,
+    "score": 309,
+    "comments": 171,
     "url": "https://www.expressvpn.com/research/2billion-credentials-exposed"
    }
   },
@@ -14181,8 +14280,8 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 133,
-    "comments": 47,
+    "score": 149,
+    "comments": 57,
     "url": "https://bioengineer.org/simulated-martian-conditions-reshape-cyanobacterial-growth-and-lipid-metabolism-for-space-missions/"
    }
   },
@@ -14192,8 +14291,8 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 837,
-    "comments": 371,
+    "score": 972,
+    "comments": 451,
     "url": "https://bannedfromgoogle.com/"
    }
   },
@@ -14203,9 +14302,20 @@
    "kind": "news",
    "attrs": {
     "org": "hackernews",
-    "score": 247,
-    "comments": 76,
+    "score": 255,
+    "comments": 84,
     "url": "https://arxiv.org/abs/2611.27425"
+   }
+  },
+  {
+   "id": "hn:b55a98f63c",
+   "label": "Historic Great Lakes Bulker Departs for Boneyard",
+   "kind": "news",
+   "attrs": {
+    "org": "hackernews",
+    "score": 71,
+    "comments": 40,
+    "url": "https://maritime-executive.com/article/historic-great-lakes-bulker-set-to-depart-for-boneyard"
    }
   }
  ],
@@ -25180,13 +25290,13 @@
   },
   {
    "source": "theme-2026-12-01",
-   "target": "hn:9c405067f7",
+   "target": "hn:8776439d00",
    "relation": "covers",
    "confidence": "EXTRACTED"
   },
   {
    "source": "org:hackernews",
-   "target": "hn:9c405067f7",
+   "target": "hn:8776439d00",
    "relation": "published",
    "confidence": "EXTRACTED"
   },
@@ -25252,6 +25362,54 @@
   },
   {
    "source": "theme-2026-12-01",
+   "target": "hn:08d28d098c",
+   "relation": "covers",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "org:hackernews",
+   "target": "hn:08d28d098c",
+   "relation": "published",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "theme-2026-12-01",
+   "target": "hn:c6e334f56c",
+   "relation": "covers",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "org:hackernews",
+   "target": "hn:c6e334f56c",
+   "relation": "published",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "theme-2026-12-01",
+   "target": "hn:9755ef2481",
+   "relation": "covers",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "org:hackernews",
+   "target": "hn:9755ef2481",
+   "relation": "published",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "theme-2026-12-01",
+   "target": "hn:102a1e552b",
+   "relation": "covers",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "org:hackernews",
+   "target": "hn:102a1e552b",
+   "relation": "published",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "theme-2026-12-01",
    "target": "hn:5ed38caa17",
    "relation": "covers",
    "confidence": "EXTRACTED"
@@ -25259,6 +25417,18 @@
   {
    "source": "org:hackernews",
    "target": "hn:5ed38caa17",
+   "relation": "published",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "theme-2026-12-01",
+   "target": "hn:e1f6cd9cec",
+   "relation": "covers",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "org:hackernews",
+   "target": "hn:e1f6cd9cec",
    "relation": "published",
    "confidence": "EXTRACTED"
   },
@@ -25276,6 +25446,18 @@
   },
   {
    "source": "theme-2026-12-01",
+   "target": "hn:e221c061ce",
+   "relation": "covers",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "org:hackernews",
+   "target": "hn:e221c061ce",
+   "relation": "published",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "theme-2026-12-01",
    "target": "hn:c076d593e6",
    "relation": "covers",
    "confidence": "EXTRACTED"
@@ -25283,6 +25465,18 @@
   {
    "source": "org:hackernews",
    "target": "hn:c076d593e6",
+   "relation": "published",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "theme-2026-12-01",
+   "target": "hn:39597d3ce1",
+   "relation": "covers",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "org:hackernews",
+   "target": "hn:39597d3ce1",
    "relation": "published",
    "confidence": "EXTRACTED"
   },
@@ -25324,6 +25518,18 @@
   },
   {
    "source": "theme-2026-12-01",
+   "target": "hn:3df6f24def",
+   "relation": "covers",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "org:hackernews",
+   "target": "hn:3df6f24def",
+   "relation": "published",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "theme-2026-12-01",
    "target": "hn:2b3ea8131e",
    "relation": "covers",
    "confidence": "EXTRACTED"
@@ -25331,6 +25537,18 @@
   {
    "source": "org:hackernews",
    "target": "hn:2b3ea8131e",
+   "relation": "published",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "theme-2026-12-01",
+   "target": "hn:e5e58ad3c2",
+   "relation": "covers",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "org:hackernews",
+   "target": "hn:e5e58ad3c2",
    "relation": "published",
    "confidence": "EXTRACTED"
   },
@@ -25391,6 +25609,18 @@
   {
    "source": "org:hackernews",
    "target": "hn:3a9ade7155",
+   "relation": "published",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "theme-2026-12-01",
+   "target": "hn:b55a98f63c",
+   "relation": "covers",
+   "confidence": "EXTRACTED"
+  },
+  {
+   "source": "org:hackernews",
+   "target": "hn:b55a98f63c",
    "relation": "published",
    "confidence": "EXTRACTED"
   },

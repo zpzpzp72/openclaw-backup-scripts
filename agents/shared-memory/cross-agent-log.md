@@ -99,3 +99,5 @@
 - [2026-12-18] [Orchestrator] A/B 实测: ollama qwen3:4b 抽取比 litellm/deepseek-flash 慢 ~340 倍(130s超时 vs 0.38s)且 >4096 token 必 400 ⇒ 它是 Gateway 高CPU 与 cron setup 超时(60s watchdog)的共同根因
 - [2026-12-18] [Orchestrator] Gateway 238% CPU 主因是大量 tokio worker 等待轮询(ollama 抽取等 45~130s 拉长等待链), 非本机算力; 今日 36 次 MiniMax rate_limit 全被 deepseek/deepseek-flash 兜住(38 次 succeeded), 从未走到 ollama 末位
 - [2026-12-18] [Orchestrator] 两个 openclaw.json 补丁备好并 dry-run 验证通过: 插件抽取模型换 litellm/deepseek-flash + 全局 fallback 末位换掉 ollama(9处), 待 Owner 批准应用
+- [2026-12-18] [Orchestrator] 纠正: Gateway 高 CPU 的 48 个 tokio-runtime-worker 属 LanceDB Rust 运行时(.node原生插件), 非 OpenClaw fetch 轮询; CPU 为突发尖峰(常态约6%), 与 extract-candidates 超时同窗口
+- [2026-12-18] [Orchestrator] LanceDB memories.lance/_versions 累积 1968 个 manifest/810MB 且旧版本从不回收(插件无 cleanup API); 12-18 idle-timeout 风暴已从 91 降至 12 条且全为 minimax, ollama 末位地雷未引爆

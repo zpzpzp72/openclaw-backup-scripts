@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Ekrx3MX6KOhJnYHl2YJS8H3YvNY</id>
+  <title>arXiv Query: search_query=cat:cs.LG AND submittedDate:"202612020000 TO 202612152359"&amp;id_list=&amp;start=2400&amp;max_results=300</title>
+  <updated>2026-12-15T05:58:17Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=cat:cs.LG+AND+submittedDate:%22202612020000+TO+202612152359%22&amp;start=2400&amp;max_results=300&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>300</opensearch:itemsPerPage>
+  <opensearch:totalResults>2403</opensearch:totalResults>
+  <opensearch:startIndex>2400</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.02926v1</id>
+    <title>Optimistic Predicate Logic: Rethinking Multi-Objective Bayesian Optimization</title>
+    <updated>2026-12-02T00:24:26Z</updated>
+    <link href="https://arxiv.org/abs/2612.02926v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.02926v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study multi-objective Bayesian optimization (MOBO) on finite domains with independent evaluation resources, so different objectives can be evaluated concurrently at different inputs. We introduce optimistic predicate logic (OPL) to express the correctness of a candidate Pareto set through pairwise objective comparisons. The verification yield (VY) tree propagates comparison scores to a root score and identifies a comparison to query. An availability mask restricts queries to objectives still available in the current batch. The confidence-bound variant, OPL-CB, certifies exact set recovery at a zero root score on the confidence event under a no-ties condition. The expected-improvement variant, OPL-EI, bounds the posterior probability of violating an individual comparison by at least a specified tolerance. For fixed Gaussian-process models under the no-ties condition, we use the first query of each nonempty batch to bound the cumulative OPL-CB root score. Its best-iterate value vanishes under an information-gain growth condition. We also derive a two-sided additive error for dominated selections and inadequate coverage. Across five benchmarks, the ranking of OPL-CB and OPL-EI by the reported coverage-based error varies across tasks.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T00:24:26Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Quoc Phong Nguyen</name>
+    </author>
+    <author>
+      <name>Sunil Gupta</name>
+    </author>
+    <author>
+      <name>Bryan Kian Hsiang Low</name>
+    </author>
+    <author>
+      <name>Patrick Jaillet</name>
+    </author>
+    <author>
+      <name>Svetha Venkatesh</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.02919v1</id>
+    <title>Actions Without Reasons: Filling the Reasoning Gap in a Large-Scale Public Dataset of Real Coding-Agent Trajectories</title>
+    <updated>2026-12-02T00:20:14Z</updated>
+    <link href="https://arxiv.org/abs/2612.02919v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.02919v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Trajectories collected from deployed coding agents record many actions but little of the reasoning behind them. In a dataset of 20,000 sessions and 775K assistant turns, we observe only 17.6 non-empty reasoning blocks per 100 turns, i.e., more than 82% of assistant turns carry no reasoning supervision. In this paper, we study whether the missing reasoning can be synthesized from the recorded actions. Specifically, we propose an action-grounded synthesis method in which a writer model is shown the context and the kind of the next action (e.g., reading a file) but not its arguments, and several candidate rationales are generated for each position. The candidate under which a frozen student model assigns the highest log-probability to the true action is retained, where candidates are compared only within the same position. Moreover, we show that filtering rationales with a fixed threshold on this score strongly favors hindsight: 49.6% of the rationales written with the action visible pass the threshold, compared with 1.6% of those written without it. In matched-budget training of a 7B student, keeping the native reasoning lowers held-out real-thinking perplexity by 18.4%, and adding synthesized reasoning at empty positions improves held-out action log-probability by 3.9% on average across seed pairs, which exceeds the seed variation. It is worth noting that both metrics are proxies: no downstream benchmark was run, and the selection step was not tested in isolation. Finally, we release Trajector-SWE-20K, a public dataset of 20,000 consented sessions that have been redacted, credential-screened, decontaminated, and deduplicated.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T00:20:14Z</published>
+    <arxiv:comment>19 pages. Accepted at the NeurIPS 2026 Workshop on Transitioning from Pre-Training to Post-Training</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Qin Wang</name>
+    </author>
+    <author>
+      <name>Afsoun Owji</name>
+    </author>
+    <author>
+      <name>Hang Yin</name>
+    </author>
+    <author>
+      <name>Guangyi Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.02912v1</id>
+    <title>What Predicts Forgetting in LoRA Fine-Tuning Across Optimizers</title>
+    <updated>2026-12-02T00:11:27Z</updated>
+    <link href="https://arxiv.org/abs/2612.02912v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.02912v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Which property of a fine-tuning update determines how much a language model forgets? Recent work argues that the KL divergence from the base model on the new task is the one consistent predictor. We test candidate predictors under a stricter protocol: we change the optimizer while holding task, model and LoRA adapter fixed, fit forgetting as a monotone function of each candidate on all optimizers but one, and predict the held-out optimizer. On Llama-3.2 1B and 3B fine-tuned on grade-school math, KL and weight distance fit pooled runs in-sample but predict held-out optimizers no better than a constant ($R^2\le0.11$): at equal KL, optimizers whose updates differ in shape from AdamW's forget 20-80% more. The predictor that transfers is the K-FAC form of the Fisher-weighted update size on general text, $\operatorname{tr}(ΔW^\top G\,ΔW\,Σ)$, which combines the second moment $Σ$ of each layer's inputs with the second moment $G$ of the loss gradient at its outputs: it predicts held-out optimizers with $R^2$ 0.55-0.79 in all four model, dataset and adapter settings, including LoRA on all linear layers. Its gradient-free special case $G=I$, $\|ΔW\|_Σ^2=\mathbb{E}_x\|ΔW x\|^2$, does as well when only the attention projections are adapted ($R^2$ 0.67-0.77) but not when the MLP is adapted (0.22). A causal test confirms the role of the input subspace: removing from every update the principal subspace of general-text inputs reduces forgetting ninefold at unchanged task accuracy and unchanged KL, whereas removing a random or least-energy subspace of the same dimension does not reduce forgetting. Forgetting under LoRA fine-tuning is governed by where the update falls relative to the inputs and loss sensitivity of general text, not by how far the model moves in weight space or in its output distribution on the new task.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-02T00:11:27Z</published>
+    <arxiv:comment>13 pages, 5 figures, 4 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Zhiyong Jin</name>
+    </author>
+  </entry>
+</feed>
