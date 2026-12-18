@@ -1,0 +1,107 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "fallbacks": [
+          "deepseek/deepseek-flash",
+          "minimax/MiniMax-M3.1-Flash",
+          "minimax/MiniMax-M2.7",
+          "litellm/GLM-5.3-Flash",
+          "litellm/deepseek-flash",
+          "litellm/LongCat-2.0",
+          "litellm/deepseek-flash"
+        ]
+      }
+    },
+    "entries": {
+      "main": {
+        "model": {
+          "fallbacks": [
+            "deepseek/deepseek-flash",
+            "litellm/GLM-5.3-Flash",
+            "litellm/deepseek-flash",
+            "litellm/LongCat-2.0",
+            "litellm/deepseek-flash"
+          ]
+        }
+      },
+      "orchestrator": {
+        "model": {
+          "fallbacks": [
+            "deepseek/deepseek-flash",
+            "litellm/GLM-5.3-Flash",
+            "litellm/deepseek-flash",
+            "litellm/LongCat-2.0",
+            "litellm/deepseek-flash"
+          ]
+        }
+      },
+      "scout": {
+        "model": {
+          "fallbacks": [
+            "deepseek/deepseek-flash",
+            "litellm/GLM-5.3-Flash",
+            "litellm/deepseek-flash",
+            "litellm/LongCat-2.0",
+            "litellm/deepseek-flash"
+          ]
+        }
+      },
+      "coder": {
+        "model": {
+          "fallbacks": [
+            "deepseek/deepseek-flash",
+            "litellm/GLM-5.3-Flash",
+            "litellm/deepseek-flash",
+            "litellm/LongCat-2.0",
+            "litellm/deepseek-flash"
+          ]
+        }
+      },
+      "life": {
+        "model": {
+          "fallbacks": [
+            "deepseek/deepseek-flash",
+            "litellm/GLM-5.3-Flash",
+            "litellm/deepseek-flash",
+            "litellm/LongCat-2.0",
+            "litellm/deepseek-flash"
+          ]
+        }
+      },
+      "finance": {
+        "model": {
+          "fallbacks": [
+            "deepseek/deepseek-flash",
+            "litellm/GLM-5.3-Flash",
+            "litellm/deepseek-flash",
+            "litellm/LongCat-2.0",
+            "litellm/deepseek-flash"
+          ]
+        }
+      },
+      "health": {
+        "model": {
+          "fallbacks": [
+            "deepseek/deepseek-flash",
+            "litellm/GLM-5.3-Flash",
+            "litellm/deepseek-flash",
+            "litellm/LongCat-2.0",
+            "litellm/deepseek-flash"
+          ]
+        }
+      },
+      "work": {
+        "model": {
+          "fallbacks": [
+            "deepseek/deepseek-flash",
+            "litellm/GLM-5.3-Flash",
+            "litellm/deepseek-flash",
+            "litellm/LongCat-2.0",
+            "litellm/deepseek-flash"
+          ]
+        }
+      }
+    }
+  }
+}
