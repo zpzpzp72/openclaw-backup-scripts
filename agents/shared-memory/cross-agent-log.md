@@ -111,3 +111,4 @@
 - [2026-12-18] [Orchestrator] 根因锁定：memory-lancedb-pro 从未建向量索引 ⇒ flat search ⇒ auto-recall 15s 超时 ⇒ before_prompt_build 阻塞 ⇒ cron setup 超时；补丁与治本提案已备妥待批。
 - [2026-12-18] [Orchestrator] 12:00-23:00 连续 22 轮 heartbeat-orchestrator 全部成功（err=0，dur 64~223s），库今日 +875 fragment，CPU 尖峰 300~780% 持续。
 - [2026-12-19] [Orchestrator] 新增同类失败：`Scout NightOps` 00:30 首跑 setup 超时（重试成功），印证 flat search 根因仍在持续命中其他 job。
+- [2026-12-19] [Orchestrator] 同根因第三次命中：`Memory Dreaming Promotion` 03:00 setup 超时（公网IP 12-18、Scout NightOps 00:30、Memory Dreaming 03:00）⇒ 根因影响面覆盖全部定时任务，非个例。
