@@ -18,9 +18,18 @@ if [ -z "$S" ]; then echo "usage: fetch_arxiv_window.sh <MMDD>" >&2; exit 2; fi
 mkdir -p scout-raw
 
 grab() { # $1=url $2=out
-  # skip if a previous run already produced a complete-looking file
-  if [ -s "$2" ] && [ "$(wc -c < "$2")" -gt 10000 ]; then
-    echo "SKIP (exists) $(wc -c < "$2") $2"; return 0
+  # Skip only if a previous run produced a COMPLETE file.
+  # (2026-12-18 fix: the old check was only "size > 10KB", which a TRUNCATED download
+  #  passes -- e.g. cs.LG was cut at 729KB mid-page. A listing page is complete only
+  #  if it ends with </html>; API XML only if it contains </feed>.)
+  if [ -s "$2" ]; then
+    if tail -c 64 "$2" | grep -q "</html>"; then
+      echo "SKIP (complete) $(wc -c < "$2") $2"; return 0
+    fi
+    if tail -c 64 "$2" | grep -q "</feed>"; then
+      echo "SKIP (complete) $(wc -c < "$2") $2"; return 0
+    fi
+    echo "  stale/incomplete ($(wc -c < "$2") $2) -> refetch" >&2
   fi
   for i in 1 2 3; do
     if curl -sSL --max-time 120 -A "$UA" "$1" -o "$2" && [ -s "$2" ] && [ "$(wc -c < "$2")" -gt 200 ]; then
