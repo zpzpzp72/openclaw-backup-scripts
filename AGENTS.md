@@ -252,6 +252,8 @@ See [Scheduled Tasks (Cron) vs Heartbeat](/automation#scheduled-tasks-cron-vs-he
 
 **Things to check (rotate through these, 2-4 times per day):** emails for urgent unread messages; calendar for events in the next 24-48h; social mentions; weather if your human might go out.
 
+**Heartbeat 单轮纪律（2026-12-19 追加）**: 单轮只允许一次 `openclaw cron list --json`（一次 exec 内出结论）。禁止 `sleep` + process poll 之类的等待循环——本轮 exec 拖太久会被调度器判 "timeout / couldn't confirm whether a message was delivered"。要等某个作业自愈，留给下一轮再看。<!-- project: github.com/zpzpzp72/openclaw-backup-scripts -->
+
 Track your checks in a workspace file of your choosing, for example `memory/heartbeat-state.json`:
 
 ```json

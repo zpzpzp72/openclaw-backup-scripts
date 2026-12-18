@@ -208,3 +208,12 @@
 - 🟡 `LlmIdleTimeoutError`：00:55 后 1 次（M2.7，59.7s，agent:orchestrator:main）；与 watchdog 报告的 Gateway 单核满载（连续 57 采样点 124–127%）同窗并存，时间相关性仍未验证。
 - 🟢 12-19 两条第一方管线未到点（08:00 / 10:00），不记异常；12-18 全绿。
 - Gateway pid 144377，uptime 2d03h33m，RSS 4.24 GB。
+
+## 增量 · 01:52 心跳场
+
+- 无新产物（NightOps 01:00 正式日报已在；12-19 两条第一方管线 08:00 / 10:00 未到点，不记异常）。
+- 🔴 **MiniMax 429 复发：12-18 15:25 起约 20 窗（约 10 小时）清零窗口结束。** 01:32:11 `failoverReason=rate_limit`，模型 **MiniMax-M3.1-Flash**（12-19 首条）。账号级限流累计进入**第 3 天，确认未恢复**。建议（需 owner）：充值或降额；在此之前保留 deepseek-flash 作为 fallback，不自行重试受限模型。
+  - 与 12-18 形态对照：12-18 11:33 首发于 M2.7、12:09 扩散到 M3.1-Flash；本次首发即 M3.1-Flash。下一场观察是否回到 M2.7 / 每窗 9–12 条。
+- 🟡 `LlmIdleTimeoutError` 本窗 0 次。
+- 🟡 旁路观察：main agent 自报 heartbeat-main 单轮被判 timeout，根因是该轮在 exec 内做 `sleep 90` + 3 次 process poll 等 Scout NightOps，超出 scheduler 单轮时限（非投递故障）。本场全部检查在单次 exec 内完成，符合「心跳单轮不 sleep、不轮询等状态」的纪律。
+- Gateway pid 144377，uptime 2d04h03m，RSS 4.28 GB，CPU 127%（单核口径满载，与 12-16 20:15 起 watchdog 记录的连续 57+ 采样点一致，未见缓解）。

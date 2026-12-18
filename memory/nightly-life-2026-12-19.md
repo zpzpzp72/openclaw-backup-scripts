@@ -22,3 +22,6 @@
 
 ### 01:22 增量
 - NightOps 01:00 正式日报已产出（22,464 B / 2,990 B）。🟢 更正 00:52 场的路径误判：rows_1218/1219.json 在工作区根目录而非 scout-raw/。🟡 429 连续约 20 窗清零（10 小时），账号级未证实恢复；IdleTimeout 本窗 1 次。Gateway uptime 2d03h33m，RSS 4.24 GB。
+
+### 01:52 增量
+- 无新产物。🔴 **429 复发**：01:32:11 MiniMax-M3.1-Flash rate_limit，12-18 15:25 起约 20 窗（10 小时）清零窗口结束，账号级限流累计第 3 天、确认未恢复。🟡 IdleTimeout 本窗 0 次。旁路：main agent 心跳单轮因 sleep+poll 超时被判 timeout（非投递故障）。Gateway uptime 2d04h03m，RSS 4.28 GB，CPU 127%。
