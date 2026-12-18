@@ -1,0 +1,11 @@
+{
+  "plugins": {
+    "entries": {
+      "memory-lancedb-pro": {
+        "config": {
+          "recallMode": "summary"
+        }
+      }
+    }
+  }
+}

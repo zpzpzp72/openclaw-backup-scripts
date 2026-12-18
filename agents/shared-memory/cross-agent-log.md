@@ -105,3 +105,4 @@
 - [2026-12-18] [Orchestrator] 找到 CPU 尖峰更可能根因: LanceDB FTS 索引自 07-23 未更新(仅 1 个非空索引目录)而 data 已 5556 fragment, BM25 查询疑似退化为全表扫描; 插件自带 `memory-pro reindex-fts` 修复命令(未实测)
 - [2026-12-18] [Orchestrator] 根因锁定: memory-lancedb-pro 从未创建向量索引(仅 FTS), vectorSearch 退化为 flat search 对全库 5556 fragment×1024维做暴力距离计算 ⇒ Gateway CPU 尖峰; 治本需加 IVF-PQ 向量索引, 快速缓解为降低 auto-recall 频率
 - [2026-12-18] [Orchestrator] auto-recall 104/104 全部 15s 超时(召回永远等不到结果) = 全库 flat 向量扫描的直接证据; 真正能降 CPU 的配置项只有 recallMode(summary/off) 与 autoRecallExcludeAgents, 缩小 candidatePoolSize 无效
+- [2026-12-18] [Orchestrator] heartbeat-orchestrator 超时形态变为 `isolated agent setup timed out`(60s watchdog) 而非 model-call 超时 ⇒ auto-recall 的 flat search 阻塞 before_prompt_build hook, 是心跳反复失败的系统根因; 新增 recallMode=summary 补丁(dry-run 通过)与 IVF-PQ 向量索引提案
