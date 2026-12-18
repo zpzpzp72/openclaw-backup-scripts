@@ -266,3 +266,10 @@
 - 🟡 **429 密度回落但未清零**：04:55 后 3 条（1 条 M3.1-Flash + failover 行），前两窗均为 12 条/窗，本日累计 46 条。判为「波动性缓解」，与 12-18 的清零→复发路径一致，**不视为已恢复**。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底。
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，orchestrator main）。
 - Gateway pid 144377，uptime 2d07h34m，RSS 3.84 GB，CPU 128%。
+
+## 增量 · 05:52 心跳场
+
+- 无新产物。
+- 🟡 **429 本窗清零**（05:25–05:52 计数 0），本日累计仍为 46 条。与 12-18 的 05:52 清零窗口形态相同 —— 12-18 该窗口之后有 5.7 小时平静，但 11:33:35 复发。**因此本轮不判为「额度已恢复」**，仅记「清零窗口开启」，并按 12-18 的经验标注复发风险。**建议（需 owner）**：仍以充值/降额为唯一解，保留 deepseek-flash 兜底。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.7s，orchestrator main）。
+- Gateway pid 144377，uptime 2d08h03m，RSS 3.95 GB，CPU 129%。
