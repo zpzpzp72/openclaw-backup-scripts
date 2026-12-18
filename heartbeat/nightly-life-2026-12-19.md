@@ -259,3 +259,10 @@
 - 🟡 429 连续第 3 窗密集（每窗 12 条），本日累计 43 条 —— 稳定在 12-18 后段同一水平。账号级限流第 3 天，确认未恢复。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底。
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.8s，orchestrator main）——「每小时 32 分」主线模式恢复。
 - Gateway pid 144377，uptime 2d07h03m，RSS 3.96 GB，CPU 128%。
+
+## 增量 · 05:22 心跳场
+
+- 无新 Life 产物。旁路观察：`reports/amat_close_20261219_050001.log` 显示 amat 收盘任务 05:00 正常启动并因「美东周末」主动跳过报告，属设计行为非故障。
+- 🟡 **429 密度回落但未清零**：04:55 后 3 条（1 条 M3.1-Flash + failover 行），前两窗均为 12 条/窗，本日累计 46 条。判为「波动性缓解」，与 12-18 的清零→复发路径一致，**不视为已恢复**。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，orchestrator main）。
+- Gateway pid 144377，uptime 2d07h34m，RSS 3.84 GB，CPU 128%。

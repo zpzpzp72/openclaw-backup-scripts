@@ -43,3 +43,6 @@
 
 ### 04:52 增量
 - 无新产物。🟡 429 连续第 3 窗密集（12 条/窗，本日累计 43 条）。IdleTimeout 1 次（M2.7）。Gateway uptime 2d07h03m，RSS 3.96 GB，CPU 128%。
+
+### 05:22 增量
+- 无新 Life 产物（amat 05:00 因美东周末主动跳过，非故障）。🟡 429 密度回落：04:55 后 3 条（前两窗 12 条/窗），本日累计 46 条，未清零。IdleTimeout 1 次（M2.7）。Gateway uptime 2d07h34m，RSS 3.84 GB，CPU 128%。
