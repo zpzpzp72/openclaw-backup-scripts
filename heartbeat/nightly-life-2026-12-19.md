@@ -280,3 +280,10 @@
 - 🟢 429 连续第 2 窗清零（05:55–06:22 计数 0），本日累计仍 46 条 —— 清零窗口已持续 1 窗。仍按 12-18 经验不判为恢复（那天 11:33:35 复发）。
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.8s，orchestrator main）。
 - Gateway pid 144377，uptime 2d08h33m，RSS 3.95 GB，CPU 129%。
+
+## 增量 · 06:52 心跳场
+
+- 无新产物。
+- 🟢 429 连续第 3 窗清零（累计仍 46 条），清零窗口已约 1.5 小时。仍不判为恢复（12-18 同形态于 11:33:35 复发）。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，orchestrator main）。
+- Gateway pid 144377，uptime 2d09h03m，RSS 3.95 GB，CPU 128%。
