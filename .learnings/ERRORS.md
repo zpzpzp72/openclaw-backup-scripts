@@ -2616,4 +2616,13 @@ Control UI 上 mic 按钮不会出现。**脚本退出码仍非零、且前半�
 2. **换轮次前先回收**：句柄丢失不代表进程结束，要按 PID 显式 kill（`ps -eo pid,args | grep <my-script>`）
 3. 等待结果要**写文件**而不是只留在会话输出里——句柄会丢，文件不会
 4. 在配额窗口（MEMORY 记录的 5h 整点滚动）内，**不要开高频轮询**
-5. 报告失败时先自查：有没有自己留下的后台循环在同期空转
+5. 报告失败时先自查：有没有自己留下的后台循环在同期空转## ERR-20261218-001 — code-mode 下 exec 必须用顶层参数，不能用 args 包装
+
+- 时间: 2026-12-18 05:30 / 07:30 心跳
+- 现象: 连续两次报 `Validation failed for tool "exec": - command: must have required properties command`。
+- 根因: 在 code-mode 里我写成了 `tools.exec({ command: ... })` / `dispatch_action` 风格的 args 包装；
+  但 exec 的 schema 是**顶层参数**（title/command/yieldMs），必须直接传 `command: "..."`。
+- 正确写法: `exec({ command: "df -h /mnt/h | tail -1; ...", yieldMs: 40000 })` —— 单条命令用 `&&` 或 `;` 合并。
+- 同类坑: code-mode exec 跑的是 **JavaScript**，不是 shell。想跑 shell 必须调 async tool global；
+  直接写 shell 命令会报 `code-mode exec runs JavaScript, not shell commands`。
+- 影响: 两次 07:30 心跳查询失败，浪费了预算。
