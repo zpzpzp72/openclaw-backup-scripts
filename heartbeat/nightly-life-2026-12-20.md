@@ -65,3 +65,11 @@
 - 🟡 上游自报延续：Scout NightOps 00:30 setup timeout 连续第 3 天（00:31:30 重试成功）；memory-weekly-audit consecutiveErrors=2；NAS 53G/100%。
 - 🟢 `context_overflow` 0；`LlmIdleTimeoutError` 本窗无新增（今日累计 2）。
 - 🟢 Gateway pid 144377，uptime 3d03h10m，RSS ~4.1 GB，CPU 132%（持续满载，与既有告警同项）。
+
+## 增量 · 01:22 心跳场
+
+- 无新管线产物（本窗仅本日三份 Life 心跳文件自身在 00:22 / 00:52 被写入）。Life NightOps 01:00 场产出待下窗确认。
+- 🟡 429 连续第 2 窗 12 条/窗（00:55 后 12 条），12-20 累计 **24 条**。账号级限流第 4 天。建议 owner 充值/降额。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，触发分钟 02 分档）。
+- 🟢 `context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 3d03h33m，RSS 4.10 GB，CPU 132%。

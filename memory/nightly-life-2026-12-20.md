@@ -20,3 +20,6 @@
 - 🟡 429 今日累计 19 条（00:49 首现、00:56 最新，本窗 +12），账号级限流第 4 天。
 - 🟡 memory-lancedb-pro 本窗 qwen3:4b 超时 7 次 + hook 超时 2 次；IdleTimeout 无新增（仍 2 次）；context_overflow 0。
 - Gateway uptime 3d03h10m，RSS ~4.1 GB，CPU 132%。
+
+### 01:22 增量
+- 无新管线产物。🟡 429 连续第 2 窗 12 条/窗，12-20 累计 24 条。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 3d03h33m，RSS 4.10 GB，CPU 132%。
