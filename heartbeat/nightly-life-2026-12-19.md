@@ -513,3 +513,10 @@
 - 🟡 **429 再次复发（本日第 3 次循环）**：14:09:04 `MiniMax-M3.1-Flash` `failoverReason=rate_limit`（runId 6118badb-15f4-478a-99dd-b4859bc846c6），13:55 后 6 条，本日累计 61 条。13:52 场记的连续 7 窗清零（约 4.5 小时）结束。**本日 429 循环节奏：01:32 首现 → 03:10 双模型扩散 → 05:52 清零 → 09:39 复发 → 10:25 清零 → 14:09 复发**。账号级限流第 3 天，持续间歇性。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底。
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.7s，orchestrator main）。
 - Gateway pid 144377，uptime 2d16h33m，RSS 3.99 GB，CPU 130%。
+
+## 增量 · 14:52 心跳场
+
+- 无新产物。
+- 🟡 429 进入密集期：14:25 后 12 条（M2.7 与 M3.1-Flash 同时被限流，每窗 12 条 = 本日夜间高峰同密度），本日累计 73 条。14:09 复发后未再清零。账号级限流第 3 天。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底。
+- 🟢 `LlmIdleTimeoutError` 本窗 0 次（此前每窗固定 1 次的「每小时 02/32 分」主线模式本窗未出现）。
+- Gateway pid 144377，uptime 2d17h03m，RSS 4.02 GB，CPU 130%。
