@@ -362,3 +362,11 @@
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.6s，orchestrator main）。
 - 🟢 工具坑已记录：08:22 场 `openclaw message read` 在非交互 exec 内挂死 29 分钟，已记 `ERR-20261219-002`，后续改用 `openclaw cron runs` 的 receipts 取 messageId。
 - Gateway pid 144377，uptime 2d11h03m，RSS 3.95 GB，CPU 129%。
+
+## 增量 · 09:22 心跳场
+
+- 无新产物（B站日报 10:00 未到点，不记异常）。
+- 🟢 429 连续第 8 窗清零（累计 46 条），清零窗口已约 3.5 小时；仍不判为恢复（12-18 同形态于 11:33:35 复发）。**建议（需 owner）**：充值或降额仍是唯一解。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，orchestrator main）。
+- 🟢 `context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 2d11h33m，RSS 3.88 GB，CPU 129%。

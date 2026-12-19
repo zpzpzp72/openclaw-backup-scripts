@@ -72,3 +72,6 @@
 
 ### 08:52 增量
 - 无新产物。🟢 429 连续第 7 窗清零（累计 46 条），不判为恢复；context_overflow 0。IdleTimeout 1 次（M2.7）。已记 `ERR-20261219-002`（`openclaw message read` 在非交互 exec 内挂死）。Gateway uptime 2d11h03m，RSS 3.95 GB，CPU 129%。
+
+### 09:22 增量
+- 无新产物。🟢 429 连续第 8 窗清零（累计 46 条），约 3.5 小时窗口，不判为恢复。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 2d11h33m，RSS 3.88 GB，CPU 129%。
