@@ -95,3 +95,11 @@
 - 🟡 429 连续第 5 窗 12 条/窗（02:25 后 12 条），12-20 累计 **60 条**。账号级限流第 4 天。
 - 🟢 `LlmIdleTimeoutError` 本窗 0 次；`context_overflow` 本窗 0。
 - Gateway pid 144377，uptime 3d05h03m，RSS 3.93 GB，CPU 132%。
+
+## 增量 · 03:22 心跳场
+
+- 无 Life 管线产物。旁路：记忆子系统产出 `memory/dreaming/{light,rem}/2026-12-20.md`、`agents/life/memory/dreaming/{light,rem}/2026-12-20.md`、session-corpus 12-17/12-19/12-20（非 Life 管线，未介入）。
+- 🟡 429 第 6 窗上行：02:55 后 **17 条**（前 5 窗均 12 条），12-20 累计 **77 条** —— 本日单窗最高。账号级限流第 4 天。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，02 分档）。
+- 🟢 `context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 3d05h33m，RSS 3.80 GB，CPU 132%。

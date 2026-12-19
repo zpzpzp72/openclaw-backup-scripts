@@ -32,3 +32,6 @@
 
 ### 02:52 增量
 - 无新管线产物。🟡 429 连续第 5 窗 12 条/窗，12-20 累计 60 条。IdleTimeout 与 context_overflow 本窗均 0。Gateway uptime 3d05h03m，RSS 3.93 GB，CPU 132%。
+
+### 03:22 增量
+- 无 Life 管线产物（旁路：dreaming 12-20 / session-corpus 回补，非 Life）。🟡 429 单窗升至 17 条（前 5 窗均 12），12-20 累计 77 条，本日单窗最高。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 3d05h33m，RSS 3.80 GB，CPU 132%。
