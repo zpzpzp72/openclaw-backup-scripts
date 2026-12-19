@@ -572,3 +572,11 @@
 - 🟢 429 连续第 6 窗清零（累计 76 条），14:09 复发后平静约 4.2 小时；仍不判为恢复。
 - 🟢 `LlmIdleTimeoutError` 本窗 0 次；`context_overflow` 本窗 0。
 - Gateway pid 144377，uptime 2d20h33m，RSS 3.94 GB，CPU 130%。
+
+## 增量 · 18:52 心跳场
+
+- 无新产物。
+- 🟢 429 连续第 7 窗清零（累计 76 条），14:09 复发后平静约 4.7 小时；仍不判为恢复。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.6s，orchestrator main）。
+- 🟢 `context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 2d21h03m，RSS 4.01 GB，CPU 131%。
