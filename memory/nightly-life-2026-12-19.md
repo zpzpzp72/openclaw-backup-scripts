@@ -87,3 +87,6 @@
 - 🟡 429 持续：09:55 后 3 条，本日累计 55 条。IdleTimeout 1 次（M2.7）。
 - 选题 4 条（AI 占一半 / 万妖城系列追更 / 苏轼×辛弃疾单条拆解 / 弹幕连续三天腰斩）已写入主报告。
 - Gateway uptime 2d12h33m，RSS 3.92 GB，CPU 129%。
+
+### 10:52 增量
+- 无新产物。🟢 429 本窗清零（累计 55 条），09:39 复发后短暂平静，不判为恢复。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 2d13h03m，RSS 3.95 GB，CPU 129%。
