@@ -6,3 +6,17 @@
 - 🟢 12-20 起 429 清零（12-19 全天累计 115 条，23:26 第 5 次复发）。账号级限流第 3 天，建议 owner 充值或降额。
 - 🟡 IdleTimeout 1 次（M2.7，59.9s）；context_overflow 0。
 - Gateway uptime 3d02h33m，RSS 3.92 GB，CPU 132%。
+
+### 00:52 增量
+- 上游到位：`heartbeat/nightly-scout-2026-12-20.md`（7,290 B）—— arXiv 周末真实零；RSS OpenAI +6 / The Decoder +10 / Google +1 / Anthropic +1；HN top30 换血 29/30。
+- 已给 4 条选题（Rattle 形式化验证 / 24GB 单卡本地模型 / Skydive 控屏 / 周末真实零方法向）。
+- 🟡 429 跨日复发 00:49:48（M3.1-Flash），12-20 累计 12 条，账号级限流第 4 天。IdleTimeout 1 次（M2.7）。context_overflow 0。
+- 🟡 上游自报：Scout NightOps 00:30 setup timeout 连续第 3 天；NAS 53G/100%。
+- Gateway uptime 3d03h03m，RSS 4.21 GB，CPU 132%。
+
+### 00:59 Life NightOps 增量
+- 12-20 摘要与 B站日报仍未到点（非故障）；无新第一方数据，指标对比搁置。
+- 补 3 条选题：Redis 确认 GitHub 签名密钥被入侵（HN 331）/ 微软后量子加密截止日提前至 2027 底（+GitLab 后量子 SSH）/ CockroachDB 新版本闭源（HN 419）。
+- 🟡 429 今日累计 19 条（00:49 首现、00:56 最新，本窗 +12），账号级限流第 4 天。
+- 🟡 memory-lancedb-pro 本窗 qwen3:4b 超时 7 次 + hook 超时 2 次；IdleTimeout 无新增（仍 2 次）；context_overflow 0。
+- Gateway uptime 3d03h10m，RSS ~4.1 GB，CPU 132%。

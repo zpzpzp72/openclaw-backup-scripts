@@ -23,3 +23,45 @@
 - 🟢 `context_overflow` 本窗 0。
 - 🟡 `memory/2026-04-15.md` 于 12-19 23:21 被重写（548,879 B），属 main agent 记忆流程，非 Life 管线，来源未确认，未介入。
 - Gateway pid 144377，uptime 3d02h33m，RSS 3.92 GB，CPU 132%。
+
+## 增量 · 00:52 心跳场
+
+### Step 1 当天产物
+- 上游 Scout 到位：`heartbeat/nightly-scout-2026-12-20.md`（7,290 B，00:37）。arXiv 1220 窗口 PASS，**NEW 0 篇**（周六/周日真实零，4 个 list 页与 1219 快照 `cmp SAME`，与 12-18 那种「假零」性质不同）。RSS：OpenAI +6（Staying in the loop / Intelligent UI in ChatGPT / Qodoo 50% fewer tokens / Etched 等）、The Decoder +10（OpenAI Skydive 让 ChatGPT 通过实时视频控电脑 / Anthropic Rattle 形式化验证语言 / Meta Muse Glimmer 1.5 单卡 24GB 本地跑 / GPT-6.3 Astra 业务模拟漏洞）、Google AI Blog +1（2026 year in review: agentic era）、Anthropic +1（Expanding our safeguards on AI research）。HN top30 **29/30 换血**，头部 Anna's Archive 1363、Gemini Helium 775、Anthropic Rattle 752、Wix 域名纠纷 712、Muse Glimmer 1.5 676、GTA VI Linux 30fps 619、RTX 3090 跑 Mistral 5 Nano 107.9 tok/s 379。LanceDB 944 行，max date=2026-12-19，策展缺口 0 天。
+- 当日摘要（08:03/08:05）与 B站日报（10:00）仍未到点。
+
+### Step 3 选题建议（基于 12-20 Scout 上游）
+1. **《Anthropic 造了门新语言 Rattle：把「代码正确」变成机器可验证的数学命题》** ｜ 平台：B站/公众号 ｜ 角度：Rust 启发的形式化验证语言 + HN 752 分热议，对比「AI 写代码靠测试兜底」的思路差 ｜ 素材：`heartbeat/nightly-scout-2026-12-20.md`（The Decoder 22:17 / HN 752）｜ 预估热度：中高（HN 头部 + 独家概念新，需补中文技术解读）。
+2. **《单卡 24GB 跑 Muse Glimmer 1.5：Meta 把「本地大模型」的门槛又踩低一格》** ｜ 平台：B站 ｜ 角度：本地推理硬件门槛 + 与 RTX 3090 跑 Mistral 5 Nano 107.9 tok/s 两条实测并列，讲「消费级硬件能到这了」 ｜ 素材：同上（The Decoder 18:00 / HN 676 / 379）｜ 预估热度：高（本地部署话题稳定受众）。
+3. **《OpenAI 的「Skydive」让 ChatGPT 看你的屏幕实时操作电脑 —— 这是 agent 还是监控？》** ｜ 平台：B站/视频号 ｜ 角度：agent 接管桌面 + 权限/隐私边界，配合 12-19 的 AI 内容占比跃升线讲「AI 从内容生产走向操作电脑」 ｜ 素材：`heartbeat/nightly-scout-2026-12-20.md`（The Decoder 22:30）｜ 预估热度：中高（争议向，易出评论）。
+4. **《周末 arXiv 零新增：为什么 12-18 那次「0 篇」是假的，这次是真的》** ｜ 平台：公众号 ｜ 角度：数据方法向，讲采集窗口语义（submittedDate vs 公告日）——用本管线 12-18 假零→12-19 回补 585 篇的真实事故做例 ｜ 素材：`heartbeat/nightly-scout-2026-12-20.md` + `scout-raw/arxiv-backfill-1216-1217-parsed.json` ｜ 预估热度：低到中（垂类，但差异化强）。
+
+### Step 5 异常清单
+- 🟡 429 跨日复发：00:49:48 M3.1-Flash 首发，00:25 后 12 条，12-20 累计 12 条（12-19 全天 115 条）。账号级限流**第 4 天**。建议 owner 充值/降额。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，60.0s，orchestrator main）。Scout 自报 12-19 全天 38 次（12-18 为 35 次）。
+- 🟡 Scout 上游自报 🔴：Scout NightOps 00:30 首跑 setup timeout **连续第 3 天**（00:31:30 重试成功）；memory-lancedb-pro 今日 7 次 hook 15s 超时、12-19 全天 189 次 + qwen3:4b 超时 236 次；memory-weekly-audit consecutiveErrors=2；NAS 53G/100%（Scout 口径），比 Life 侧 12-19 读到的 59G 少 6G，趋势向下。
+- 🟢 `context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 3d03h03m，RSS 4.21 GB，CPU 132%。
+
+## 增量 · 00:59 Life NightOps 场
+
+### Step 1 当天产物
+- 12-20 第一方产物仍未到点：`reports/news_digest_20261220_*.html`（预定 08:03/08:05）、`reports/bilibili-hot-daily/bilibili_hot_2026-12-20.md`（预定 10:00）均未生成，**非故障**。
+- 上游 Scout 12-20 已在 00:37 落盘（7,290 B），本场只读复用；无新增外部抓取。
+- 12-19 管线产物维持齐备（摘要 2 份、B站日报 1 份），无回补/重跑。
+
+### Step 2 增量对比
+- 无新第一方数据，**不做指标对比**；12-19 读数与 00:52 场一致，不重复。
+- 运维侧变化：429 今日累计 **19 条**（00:49:48 首现，最新 00:56:01），较 00:52 快照新增 12 条；`LlmIdleTimeoutError` 仍为 2 次无新增；`context_overflow` 0。
+
+### Step 3 选题建议（补充 00:52 场未覆盖角度）
+1. **《Redis 确认 GitHub 被入侵：盗号者拿到了代码签名密钥，这意味着什么》** ｜ 平台：B站/公众号 ｜ 角度：不是普通撞库，而是**签名密钥**失守——讲清「源码托管 + 签名链路」的信任边界，配合 12-19 GitHub 生态安全话题 ｜ 素材：`heartbeat/nightly-scout-2026-12-20.md`（HN 331，Redis confirms GitHub breach）｜ 预估热度：中（安全向，易出技术解读与评论）。
+2. **《微软把「后量子加密」截止日提前到 2027 年底：AI 加速了攻防时间表》** ｜ 平台：公众号/X ｜ 角度：把「AI 风险」与「量子安全迁移」串起来；辅以同日 GitLab 支持后量子 SSH 密钥（HN 230）作为行业动作佐证 ｜ 素材：同上（The Decoder 03:14 / HN 230）｜ 预估热度：中（政策+技术交叉，适合深度稿）。
+3. **《CockroachDB 新版本要闭源：开源数据库的商业模式又退一步》** ｜ 平台：B站/公众号 ｜ 角度：开发者社区情绪点（HN 419），做「开源基础设施公司为何反复改许可证」的复盘，而非只报新闻 ｜ 素材：同上（HN 419，New versions of CockroachDB are going to be closed source）｜ 预估热度：中高（开发者受众明确）。
+
+### Step 5 异常清单
+- 🟡 **MiniMax 429 持续**：12-20 累计 19 条，00:49–00:56 集中出现（M3.1-Flash 首发，深寻 fallback 兜底成功）。账号级限流**第 4 天**，建议 owner 充值或降额。
+- 🟡 **memory-lancedb-pro 超时**：00:52–00:59 窗口内 qwen3:4b `extract-candidates` 超时 7 次、`before_prompt_build` hook 超时 2 次；与 Scout 00:37 报告口径一致（今日截至 00:40 已 7 次 hook / 10 次 qwen 超时）。影响 auto-recall，非阻塞。
+- 🟡 上游自报延续：Scout NightOps 00:30 setup timeout 连续第 3 天（00:31:30 重试成功）；memory-weekly-audit consecutiveErrors=2；NAS 53G/100%。
+- 🟢 `context_overflow` 0；`LlmIdleTimeoutError` 本窗无新增（今日累计 2）。
+- 🟢 Gateway pid 144377，uptime 3d03h10m，RSS ~4.1 GB，CPU 132%（持续满载，与既有告警同项）。
