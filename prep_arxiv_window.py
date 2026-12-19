@@ -154,5 +154,5 @@ json.dump(new, open('scout-raw/arxiv-%s-newids-final.json' % S, 'w'), ensure_asc
 pubs = {}
 for x in all_entries.values():
     pubs[x['published'][:10]] = pubs.get(x['published'][:10], 0) + 1
-print('pub range', min(pubs), max(pubs))
-print('top pub', sorted(pubs.items(), reverse=True)[:8])
+print('pub range', (min(pubs), max(pubs)) if pubs else ('(none)', '(none)'))
+print('top pub', sorted(pubs.items(), reverse=True)[:8] if pubs else [])
