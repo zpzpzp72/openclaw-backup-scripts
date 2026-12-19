@@ -301,3 +301,56 @@
 - 🟢 429 连续第 5 窗清零（累计仍 46 条），清零窗口约 2.5 小时。仍不判为恢复（12-18 同形态于 11:33:35 复发）。**建议（需 owner）**：充值或降额仍是唯一解。
 - 🟢 `LlmIdleTimeoutError` 本窗 0 次（此前每窗均有一次「每小时 02/32 分」主线超时，本窗落在 07:25–07:52 之间未出现）。
 - Gateway pid 144377，uptime 2d10h03m，RSS 3.90 GB，CPU 128%。
+
+## 增量 · 08:22 心跳场
+
+### Step 1 当天产物
+
+- ✅ **新闻摘要已到点产出两份**（双执行源问题所致）：
+  - `reports/news_digest_20261219_080326.html`（20,472 B，30 条）—— 系统 crontab `0 8 * * *` → `run_news_digest.sh`
+  - `reports/news_digest_20261219_080504.html`（19,973 B，30 条）—— OpenClaw cron job `fe5fa0ce`（agent=scout）再跑一遍
+  - 两版标题集合重叠 **11/30**；A 独有 19 条偏「OpenClaw 生态/资本/开发者文档」（如「OpenClaw 话题两周涨 15 倍，超越 Claude」「两个 95 后华人搞出硬件版 Clawdbot，售价 1700 元」），B 独有 19 条偏「落地案例/质疑/涨价」（如「闲鱼与小红书：OpenClaw 爆火背后的非技术推手」「六个月后，养龙虾又上了热搜」「上门安装 OpenClaw，年入百万？」）
+- ✅ **推送均成功**：邮件 08:03:32 Gmail 成功（9892890@qq.com / 42194972@qq.com / wlpyc@126.com，共 30 条）；飞书群 `oc_f54afb4bc6f317bdae35af63d2a48926` 收到 **3 条**相关消息：
+  - `om_x100b7d68d20d48acb4cd8e0a685ace5` —— 脚本自带 `send_digest_feishu.py` 推送 080326
+  - `om_x100b7d68ec0078a4b2c8e1dd5981e92` —— cron job 推送 080504
+  - `om_x100b7d68ebeb7cb4b1008e3d827db0c` —— delivery announce 回执
+- ⏳ B站日报 10:00 到点，未到，不记异常。
+
+### Step 2 增量复盘
+
+- 无对比基线可比：12-19 日报尚未生成（Life NightOps 01:00 场已出日报，10:00 B站日报为 12-19 首份 top10 快照），本场不产出新的互动率对比。
+
+### Step 3 选题建议
+
+1. **《两个月前还是"全民养虾"，现在大家开始算回本了吗》**
+   - 平台：知乎 / 小红书
+   - 角度：把摘要里「上门安装 OpenClaw，年入百万？」「爆火的 OpenClaw，正在重新定价所有 AI 创业赛道」和「OpenClaw 话题两周涨 15 倍」并置，做「热度 → 变现 → 退场」三段式时间线
+   - 素材来源：`reports/news_digest_20261219_080504.html`（B 独有条目）、`reports/news_digest_20261219_080326.html`（A 独有「港股互联网迎关键拐点」「36Kr Analysis: OpenClaw Agents May Signal the End of the Traditional AI…」）
+   - 预估热度：高（话题自带争议 + 两版素材互补，30 条里至少 6 条直接可用）
+2. **《OpenClaw 的「生态位」：从工具到 1700 元硬件，再到铁威马 NAS 里的"继续养"》**
+   - 平台：B站（知识区/数码区）
+   - 角度：用「硬件版 Clawdbot 1700 元」「NAS 里接着养」「上海一群青年造学术版 OpenClaw」「OpenClaw 让每个聊天软件都有机会变成微信」四条拼出「谁在造、造给谁」的地图
+   - 素材来源：`reports/news_digest_20261219_080326.html` 与 `reports/news_digest_20261219_080504.html`（A/B 独有条目交叉）
+   - 预估热度：中高（适合做 6–8 分钟盘点，标题可点具体硬件价格做钩子）
+3. **《安全红线：接入邮箱后智能体批量删邮件，遇事只能人到设备前终止》**
+   - 平台：公众号 / 知乎
+   - 角度：拿摘要里「安全研究员将 OpenClaw 接入邮箱后，智能体无视停止指令批量删除邮件」与「Meta 收购不成后封杀、OpenClaw 失控网暴人类」两条做「自主权边界」风险稿，落到普通用户「该不该给 agent 发邮箱权限」
+   - 素材来源：`reports/news_digest_20261219_080326.html`（A 独有两条）、`reports/news_digest_20261219_080504.html`（B 独有「六个月后…没降风险门槛」）
+   - 预估热度：中（安全类内容传播偏慢但长尾稳，适合配合「六大关卡」清单形式）
+4. **《Claude Opus 5 / Gemini Ultra / Google Workspace CLI：官方入口正在一个个打开》**
+   - 平台：X / 即刻 / 小红书
+   - 角度：把 Anthropic、Microsoft Autopilot、Google CLI 三条官方背书串成一条线，说明「OpenClaw 从野路子变成被官方生态接纳的中间层」
+   - 素材来源：`reports/news_digest_20261219_080326.html`（「Microsoft Autopilot is built on OpenClaw」「Anthropic: Use Anthropic Models with OpenClaw」「OpenClaw lets Google AI Ultra subscribers connect Gemini」）、`reports/news_digest_20261219_080504.html`（「Google 发布 CLI 将 Gmail 和 Drive 连接到 OpenClaw」「OpenClaw Claude Opus 5: Run Anthropic's New Flagship」）
+   - 预估热度：中（英文源偏技术圈，国内平台需翻译改写）
+
+### Step 4 落盘
+
+- 增量已写入本报告、`memory/nightly-life-2026-12-19.md`、`agents/life/memory/2026-12-19.md`；残留标记校验 0。
+
+### Step 5 异常清单
+
+- 🟡 **新闻摘要双执行源重复推送（已持续约 3 周）**：系统 crontab `0 8 * * *` 与 OpenClaw cron job `fe5fa0ce` 并存，今日再次产出两份 HTML 并在飞书群推 2 次 + announce 1 次。**建议（需 owner）**：二选一 —— 建议保留 OpenClaw cron job（便于用 runs 追踪与统一投递），停掉系统 crontab 那条；按纪律未自行改配置。
+- 🟡 **MiniMax 429 账号级限流（已持续 3 天）**：本日累计 46 条，05:52 起连续 6 窗清零但按 12-18 经验不判为恢复。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.4s，orchestrator main）——「每小时 02 分」主线模式持续。
+- 🟢 `context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 2d10h33m，RSS 3.90 GB，CPU 129%。
