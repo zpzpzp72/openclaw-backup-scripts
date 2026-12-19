@@ -165,3 +165,6 @@
 
 ### 23:22 增量
 - 无 Life 管线新产物。🟢 429 连续第 6 窗清零（累计 103 条），不判为恢复。IdleTimeout 1 次（M2.7）。context_overflow 0。旁路：memory/2026-04-15.md 再次被重写（非 Life 管线）。Gateway uptime 3d01h33m，RSS 4.02 GB，CPU 131%。
+
+### 23:52 增量
+- 无 Life 管线新产物。🟡 429 本日第 5 次复发：23:25 后 12 条，本日累计 115 条。IdleTimeout 1 次。Gateway uptime 3d02h03m，RSS 3.88 GB，CPU 132%。

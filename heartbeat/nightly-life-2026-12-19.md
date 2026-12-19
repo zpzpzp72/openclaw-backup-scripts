@@ -651,3 +651,10 @@
 - 🟢 `context_overflow` 本窗 0。
 - 🟡 旁路观察：`memory/2026-04-15.md` 本窗再次被重写（main agent 记忆流程，非 Life 管线，本日第 3 次看到该文件被改写），来源流程仍未确认，未介入。
 - Gateway pid 144377，uptime 3d01h33m，RSS 4.02 GB，CPU 131%。
+
+## 增量 · 23:52 心跳场
+
+- 无 Life 管线新产物。
+- 🟡 **429 本日第 5 次复发**：23:25 后 12 条（直接密集），本日累计 **115 条**。22:55 前连续 6 窗清零（约 4.5 小时）结束。账号级限流第 3 天。**建议（需 owner）**：充值或降额。
+- 🟡 `LlmIdleTimeoutError` 1 次。
+- Gateway pid 144377，uptime 3d02h03m，RSS 3.88 GB，CPU 132%。
