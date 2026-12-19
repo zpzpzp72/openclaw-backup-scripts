@@ -134,3 +134,11 @@
 - 🟡 429 单窗降至 3 条（连续 9 窗 12 条后首次收窄），12-20 累计 **116 条**。账号级限流第 4 天，仍不判为恢复。
 - 🟢 `LlmIdleTimeoutError` 本窗 0 次；`context_overflow` 本窗 0。
 - Gateway pid 144377，uptime 3d07h33m，RSS 3.39 GB，CPU 133%。
+
+## 增量 · 05:52 心跳场
+
+- 无 Life 管线产物。旁路：`memory/2026-04-15.md` 本窗再次被重写（main agent 记忆流程，非 Life 管线，来源未确认，未介入）。
+- 🟢 429 本窗清零（累计仍 116 条），仍不判为恢复。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.7s，32 分档）。
+- 🟢 `context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 3d08h03m，RSS 3.43 GB，CPU 134%。

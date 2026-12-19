@@ -47,3 +47,6 @@
 
 ### 05:22 增量
 - 无新管线产物。🟡 429 单窗降至 3 条（连续 9 窗 12 条后首次收窄），12-20 累计 116 条。IdleTimeout 与 context_overflow 本窗均 0。Gateway uptime 3d07h33m，RSS 3.39 GB，CPU 133%。
+
+### 05:52 增量
+- 无 Life 管线产物（旁路：memory/2026-04-15.md 再次被重写，非 Life 管线）。🟢 429 本窗清零（累计 116 条），不判为恢复。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 3d08h03m，RSS 3.43 GB，CPU 134%。

@@ -118,3 +118,4 @@
 - [2026-12-20] [Orchestrator] 同根因第 5 次命中：12-20 03:00 Memory Dreaming Promotion setup 超时（err=1，retry 03:01:30 排定）；3 天 5 次随机命中 ⇒ 根因未处置前会持续复现
 - [2026-12-20] [Orchestrator] /mnt/h 可用 47G：WSL 备份目录 12 份 tgz ≈76GB（MAX_BACKUPS=15 尚余 3 份），备份链只解释 245G→47G 跌幅的一部分，约 120GB 未归因，余量按 6.3GB/日约 7 天
 - [2026-12-20] [Orchestrator] 同根因第 6 次命中：12-20 05:30 公网IP setup 超时（05:31:30 重试成功、err 清零）；今日已 3 次且呈 2.5h 间隔 ⇒ 命中密度上升，疑与周期性负载叠加
+- [2026-12-20] [Orchestrator] NightOps 12-20：4 路 NightOps 全 ok、cron 仅 memory-weekly-audit err=2；flat search 根因今日 3 次命中(均自愈)、429 累计 116；/mnt/h 47G(~7天)；Coder 修 CI 漏跑门禁 d1065f4(gates 24/24, pytest 82)；Scout arXiv 周末真实零。已出 Tomorrow_Action_Plan_2026-12-21.md。
