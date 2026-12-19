@@ -113,3 +113,4 @@
 - [2026-12-19] [Orchestrator] 新增同类失败：`Scout NightOps` 00:30 首跑 setup 超时（重试成功），印证 flat search 根因仍在持续命中其他 job。
 - [2026-12-19] [Orchestrator] 同根因第三次命中：`Memory Dreaming Promotion` 03:00 setup 超时（公网IP 12-18、Scout NightOps 00:30、Memory Dreaming 03:00）⇒ 根因影响面覆盖全部定时任务，非个例。
 - [2026-12-19] [Orchestrator] NightOps：cron error 仅 2（公网IP err6 / memory-weekly-audit err2），备份链正常；P0 仍卡授权：NAS 53G 仅剩 ~5 天跑道（需清理 7 份 >14 天旧档 40.9GB）、fallback 末位 ollama、life litellm profile、MiniMax Token Plan。
+- [2026-12-19] [Orchestrator] 12-19 日终：heartbeat-orchestrator 连续 70 轮成功、cron 失败仅 2 次（均同根因重试自愈）；auto-recall 超时全天 98 次、库单日 +606 fragment ⇒ flat search 根因仍未处置，三份补丁与治本提案待批
