@@ -150,3 +150,6 @@
 
 ### 20:52 增量
 - 无新产物。🟢 429 本窗清零（累计 103 条），密集期仅约 50 分钟。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 2d23h03m，RSS 3.96 GB，CPU 131%。
+
+### 21:22 增量
+- 无新产物。🟢 429 连续第 2 窗清零（累计 103 条），不判为恢复。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 2d23h33m，RSS 3.94 GB，CPU 131%。
