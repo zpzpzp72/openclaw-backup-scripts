@@ -2753,4 +2753,3 @@ const cmd = [
 - 顶层只允许 `code`（JS 字符串）；shell 命令放在 `await exec({command: "...", yieldMs: 45000})` 里。
 - 多行/多引号命令用数组 join("\n") 构造，不要再对已拼好的字符串做 `.replace()`（见 ERR-20261218-005）。
 - 一次 exec 内把「只读检查」串成一条 shell（top、日志 grep、ls 计数、df），避免多次往返。
-EOF; git add -A; git commit -q -m 'orchestrator: 19:30 heartbeat + ERR-20261219-001'; git log --oneline -1
