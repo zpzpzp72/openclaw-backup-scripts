@@ -141,3 +141,6 @@
 
 ### 19:22 增量
 - 无新产物。🟡 429 再次复发并转密集：18:55 后 12 条，本日累计 88 条，本日第 4 次「清零→复发」循环。IdleTimeout 本窗 0，context_overflow 本窗 0。Gateway uptime 2d21h33m，RSS 4.03 GB，CPU 131%。
+
+### 19:52 增量
+- 无新产物。🟡 429 连续第 2 窗 12 条/窗密集（19:25 后 12 条），本日累计 100 条（首次破百）。IdleTimeout 本窗 0，context_overflow 本窗 0。Gateway uptime 2d22h03m，RSS 4.01 GB，CPU 131%。
