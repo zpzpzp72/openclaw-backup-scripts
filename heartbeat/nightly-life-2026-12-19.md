@@ -466,3 +466,11 @@
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，orchestrator main）。
 - 🟢 `context_overflow` 本窗 0。
 - Gateway pid 144377，uptime 2d13h33m，RSS 3.90 GB，CPU 129%。
+
+## 增量 · 11:52 心跳场
+
+- 无新产物。
+- 🟢 429 连续第 3 窗清零（累计 55 条），09:39 复发后已平静约 2 小时；仍不判为恢复。**建议（需 owner）**：充值或降额仍是唯一解。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.8s，orchestrator main）。
+- 🟢 `context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 2d14h03m，RSS 3.96 GB，CPU 129%。
