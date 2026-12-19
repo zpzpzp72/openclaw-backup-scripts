@@ -642,3 +642,12 @@
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.7s，触发分钟 32 分档）。
 - 🟢 `context_overflow` 本窗 0。
 - Gateway pid 144377，uptime 3d01h03m，RSS 3.95 GB，CPU 131%。
+
+## 增量 · 23:22 心跳场
+
+- 无 Life 管线新产物。
+- 🟢 429 连续第 6 窗清零（累计 103 条），仍不判为恢复。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，60.0s，触发分钟 02 分档）。
+- 🟢 `context_overflow` 本窗 0。
+- 🟡 旁路观察：`memory/2026-04-15.md` 本窗再次被重写（main agent 记忆流程，非 Life 管线，本日第 3 次看到该文件被改写），来源流程仍未确认，未介入。
+- Gateway pid 144377，uptime 3d01h33m，RSS 4.02 GB，CPU 131%。
