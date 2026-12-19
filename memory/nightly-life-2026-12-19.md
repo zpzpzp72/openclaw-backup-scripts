@@ -69,3 +69,6 @@
 - 🟢 429 连续第 6 窗清零（累计 46 条），不判为恢复。IdleTimeout 1 次（M2.7）。
 - 选题 4 条（热度回落时间线 / 生态位地图 / 安全红线 / 官方入口线）已写入主报告。
 - Gateway uptime 2d10h33m，RSS 3.90 GB，CPU 129%。
+
+### 08:52 增量
+- 无新产物。🟢 429 连续第 7 窗清零（累计 46 条），不判为恢复；context_overflow 0。IdleTimeout 1 次（M2.7）。已记 `ERR-20261219-002`（`openclaw message read` 在非交互 exec 内挂死）。Gateway uptime 2d11h03m，RSS 3.95 GB，CPU 129%。
