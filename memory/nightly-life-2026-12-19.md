@@ -117,3 +117,6 @@
 
 ### 15:22 增量
 - 无新产物。🟡 429 持续、密度回落（14:55 后 3 条，本日累计 76 条）。IdleTimeout 本窗 0（连续 2 窗未出现）。Gateway uptime 2d17h33m，RSS 3.90 GB，CPU 130%。
+
+### 15:52 增量
+- 无新产物。🟢 429 本窗清零（累计 76 条），不判为恢复。IdleTimeout 1 次（M2.7）——主线模式恢复。Gateway uptime 2d18h03m，RSS 3.98 GB，CPU 130%。
