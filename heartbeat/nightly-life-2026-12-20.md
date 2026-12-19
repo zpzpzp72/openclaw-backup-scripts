@@ -73,3 +73,10 @@
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，触发分钟 02 分档）。
 - 🟢 `context_overflow` 本窗 0。
 - Gateway pid 144377，uptime 3d03h33m，RSS 4.10 GB，CPU 132%。
+
+## 增量 · 01:52 心跳场
+
+- 无新管线产物。Life NightOps 01:00 场成功（70.5s，delivered 飞书 om_x100b7d5fce1494a0b3ee61eb81231b9），其增量已在文件中（3 条原创选题：Redis GitHub 签名密钥 / 微软后量子加密 2027 / CockroachDB 闭源）。
+- 🟡 429 连续第 3 窗 12 条/窗（01:25 后 12 条），12-20 累计 **36 条**。账号级限流第 4 天。
+- 🟢 `LlmIdleTimeoutError` 本窗 0 次；`context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 3d04h03m，RSS 4.01 GB，CPU 132%。
