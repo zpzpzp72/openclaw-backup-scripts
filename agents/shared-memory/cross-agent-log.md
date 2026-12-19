@@ -115,3 +115,4 @@
 - [2026-12-19] [Orchestrator] NightOps：cron error 仅 2（公网IP err6 / memory-weekly-audit err2），备份链正常；P0 仍卡授权：NAS 53G 仅剩 ~5 天跑道（需清理 7 份 >14 天旧档 40.9GB）、fallback 末位 ollama、life litellm profile、MiniMax Token Plan。
 - [2026-12-19] [Orchestrator] 12-19 日终：heartbeat-orchestrator 连续 70 轮成功、cron 失败仅 2 次（均同根因重试自愈）；auto-recall 超时全天 98 次、库单日 +606 fragment ⇒ flat search 根因仍未处置，三份补丁与治本提案待批
 - [2026-12-20] [Orchestrator] 同根因第 4 次命中：12-20 00:30 Scout NightOps 首跑 setup 超时（00:31:38 重试成功、err 自动清零）⇒ 跨 3 天 4 个不相关 job 命中，确认 flat search 根因为系统级随机故障
+- [2026-12-20] [Orchestrator] 同根因第 5 次命中：12-20 03:00 Memory Dreaming Promotion setup 超时（err=1，retry 03:01:30 排定）；3 天 5 次随机命中 ⇒ 根因未处置前会持续复现
