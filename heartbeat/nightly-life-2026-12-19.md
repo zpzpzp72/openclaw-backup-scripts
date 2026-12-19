@@ -294,3 +294,10 @@
 - 🟢 429 连续第 4 窗清零（累计仍 46 条），清零窗口已约 2 小时。仍不判为恢复（12-18 同形态于 11:33:35 复发）。**建议（需 owner）**：充值或降额仍是唯一解。
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.7s，orchestrator main）。
 - Gateway pid 144377，uptime 2d09h33m，RSS 3.87 GB，CPU 128%。
+
+## 增量 · 07:52 心跳场
+
+- 无新产物。Step 1 核对：`reports/news_digest_20261219*` 尚不存在（08:00 未到点）、`reports/bilibili-hot-daily/` 最新为 `bilibili_hot_2026-12-18.md`（10:00）—— 两条第一方管线均未到点，不记异常。
+- 🟢 429 连续第 5 窗清零（累计仍 46 条），清零窗口约 2.5 小时。仍不判为恢复（12-18 同形态于 11:33:35 复发）。**建议（需 owner）**：充值或降额仍是唯一解。
+- 🟢 `LlmIdleTimeoutError` 本窗 0 次（此前每窗均有一次「每小时 02/32 分」主线超时，本窗落在 07:25–07:52 之间未出现）。
+- Gateway pid 144377，uptime 2d10h03m，RSS 3.90 GB，CPU 128%。
