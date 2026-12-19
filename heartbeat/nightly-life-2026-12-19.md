@@ -534,3 +534,11 @@
 - 🟢 429 本窗清零（15:25 后 0 条），本日累计 76 条；14:09 复发后的密集期已回落，但按本日 3 次「清零→复发」规律，仍不判为恢复。
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，orchestrator main）——「每小时 32 分」主线模式恢复，前两窗的连续 0 次只是中断而非形态改变。
 - Gateway pid 144377，uptime 2d18h03m，RSS 3.98 GB，CPU 130%。
+
+## 增量 · 16:22 心跳场
+
+- 无新产物。
+- 🟢 429 连续第 2 窗清零（累计 76 条），仍不判为恢复。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.8s，orchestrator main）。
+- 🟢 `context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 2d18h33m，RSS 3.89 GB，CPU 130%。
