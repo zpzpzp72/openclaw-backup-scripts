@@ -370,3 +370,10 @@
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，orchestrator main）。
 - 🟢 `context_overflow` 本窗 0。
 - Gateway pid 144377，uptime 2d11h33m，RSS 3.88 GB，CPU 129%。
+
+## 增量 · 09:52 心跳场
+
+- 无新产物（B站日报 10:00 未到点）。
+- 🟡 **429 复发，清零窗口结束**：09:39:01 `MiniMax-M3.1-Flash` `failoverReason=rate_limit`（runId eeda736f-3793-4e59-a720-60490083881e），09:25 后 6 条，本日累计 52 条。清零窗口 05:52–09:25 约 3.5 小时，随后复发 —— 与 12-18（05:52 清零 → 11:33:35 复发）形态一致，**再次证明此前「不判为恢复」的保守判断正确**。账号级限流第 3 天。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底，不自行重试。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，orchestrator main）。
+- Gateway pid 144377，uptime 2d12h03m，RSS 3.92 GB，CPU 129%。

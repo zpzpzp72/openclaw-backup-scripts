@@ -75,3 +75,6 @@
 
 ### 09:22 增量
 - 无新产物。🟢 429 连续第 8 窗清零（累计 46 条），约 3.5 小时窗口，不判为恢复。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 2d11h33m，RSS 3.88 GB，CPU 129%。
+
+### 09:52 增量
+- 无新产物。🟡 429 复发：09:39:01 M3.1-Flash，清零窗口（05:52–09:25，约 3.5 小时）结束，本日累计 52 条。IdleTimeout 1 次（M2.7）。Gateway uptime 2d12h03m，RSS 3.92 GB，CPU 129%。
