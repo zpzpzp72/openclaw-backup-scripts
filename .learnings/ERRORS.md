@@ -2735,3 +2735,22 @@ const cmd = [
 **不是「命令没输出」，而是「命令被吃掉了一部分」**。
 ⇒ 此时**不能把「无输出」当成「无数据」**（与 ERR-20261127-001 同族：取不到数据 ≠ 数据表明没问题）。
 ⇒ 正确动作：**改用脚本文件方式重跑**，不要重复内联拼接。
+---
+
+## ERR-20261219-001 — exec code-mode 漏传 `code` 参数被工具校验拒绝（12-19 当日 2 次：14:30、19:00 轮）
+
+### 现象
+
+在 heartbeat 轮里调用 exec 时直接传了顶层 `command`/`yieldMs`，缺 `code`（或反之传 `code` 里嵌套 `exec({command})` 时漏传 command）→
+返回 `Validation failed for tool "exec": - code: must have required properties code`（或 `- command: must have required properties command`）。
+
+### 后果
+
+每轮浪费 1~2 次调用；19:00 轮还因此触发了一次 pending_tools → wait 往返。
+
+### 正确做法
+
+- 顶层只允许 `code`（JS 字符串）；shell 命令放在 `await exec({command: "...", yieldMs: 45000})` 里。
+- 多行/多引号命令用数组 join("\n") 构造，不要再对已拼好的字符串做 `.replace()`（见 ERR-20261218-005）。
+- 一次 exec 内把「只读检查」串成一条 shell（top、日志 grep、ls 计数、df），避免多次往返。
+EOF; git add -A; git commit -q -m 'orchestrator: 19:30 heartbeat + ERR-20261219-001'; git log --oneline -1
