@@ -594,3 +594,11 @@
 - 🟡 429 连续第 2 窗 12 条/窗密集（19:25 后 12 条），本日累计 **100 条**（本日首次破百；12-18 同日累计约 43+ 条的夜间水平已翻倍）。18:56 复发后未再清零。账号级限流第 3 天。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底。
 - 🟢 `LlmIdleTimeoutError` 本窗 0 次；`context_overflow` 本窗 0。
 - Gateway pid 144377，uptime 2d22h03m，RSS 4.01 GB，CPU 131%。
+
+## 增量 · 20:22 心跳场
+
+- 无新产物。
+- 🟡 429 仍在密集期但单窗条数下降：19:55 后 3 条（19:25 窗 12 条），本日累计 **103 条**，尚未清零。账号级限流第 3 天。**建议（需 owner）**：充值或降额；保留 deepseek-flash 兜底。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.7s，触发分钟回到 02 分档）。
+- 🟢 `context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 2d22h34m，RSS 3.81 GB（较上窗回落 0.20 GB），CPU 131%。
