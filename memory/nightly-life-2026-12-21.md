@@ -56,3 +56,9 @@
 - 无新产物。🟢 429 连续第 45 窗清零。🟢 本窗 IdleTimeout 0（今日 5 次）、context_overflow 0、无新 stall。
 - 🟡 slow SQLite 今日 transaction hold 30 次 / reclamation 15 次（本窗 +2/+1）。NAS 41 G / 100% 持平。
 - Gateway uptime 4d06h03m，RSS 3.47 GB，CPU 137%。无新选题。
+
+### 04:22 增量
+- 无新产物。🟡 **429 复发**：03:56:09 起本窗 12 条（M2.7 2 条、M3.1-Flash 2 条，均 fallback deepseek-flash），为连续 45 窗清零后首次复发 → 「仍不稳」，充值/降额建议升级。
+- 🟡 main-thread stall 本窗 6 次，最大 **18,506ms**（04:06:21，task=agent.prepare，self 首位 [native]），另 2,287ms typebox。slow SQLite 今日 hold 39 / reclamation 19。
+- 🟢 本窗 IdleTimeout 0（今日 5 次）；context_overflow 0。🟡 NAS 可用 36 G / 100%（再降 5 G）。
+- Gateway uptime 4d06h33m，RSS 3.52 GB，CPU 137%。无新选题。

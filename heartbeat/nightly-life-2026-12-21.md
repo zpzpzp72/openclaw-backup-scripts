@@ -240,3 +240,26 @@
 - 🟡 NAS `/mnt/h` 可用 **41 G / 100%**，与 03:22 场持平（03:00 备份已完成）。
 - 🟡 Gateway uptime 4d06h03m，CPU 137%，RSS 3.47 GB。
 - 🟡 沿用未决项，本场无新增、无解除。
+
+## 增量 · 04:22 心跳场
+
+### Step 1 当天产物
+- 无新管线产物（08:00 / 10:00 未到，正常时序）。
+
+### Step 2 增量复盘
+- 无数据支撑的新变化；12-21 日报/摘要未出，互动率与条目数仍拿不到，不重算。
+
+### Step 3 选题建议
+- 无新素材，不追加；沿用 00:52 场 4 条。
+
+### Step 4 落盘
+- 已追加三份文件。
+
+### Step 5 异常清单
+- 🟡 **MiniMax 429 复发（本场重点）**：03:56:09 起本窗 12 条 `failoverReason=rate_limit`，是 12-20 05:52 清零后连续 45 窗（约 22 小时）无 429 的首次复发；受影响 `minimax/MiniMax-M2.7` 2 条、`minimax/MiniMax-M3.1-Flash` 2 条，均 fallback 到 `deepseek/deepseek-flash`，未中断服务。12-21 累计 12 条。→ 此前「夜间清零延续」判断下调为「仍不稳」，充值/降额建议升级。
+- 🟡 **main-thread stall 18,506ms**（04:06:21，`task="agent.prepare"`，profile self 首位 `[native]` 165 样本）；本窗 stall 6 次（含 2,287ms typebox、1,040ms、1,001ms）。`agent.prepare` 是会话准备阶段，与 MCP 工具目录/schema 校验路径相关，继续支持 00:59 的 typebox 嫌疑。
+- 🟡 slow SQLite 今日累计 transaction hold **39 次**、reclamation **19 次**；本窗 reclamation 最大 5,085ms。
+- 🟢 本窗 IdleTimeout 0（今日累计 5 次）；`context_overflow` 0。
+- 🟡 NAS `/mnt/h` 可用 **36 G / 100%**（03:52 为 41 G，再降 5 G）→ 空间告警继续升级，需 owner 授权清理。
+- 🟡 Gateway uptime 4d06h33m，CPU 137%，RSS 3.52 GB。
+- 🟡 沿用未决项，本场无新增、无解除。
