@@ -68,3 +68,6 @@
 - 🟡 cron job `fe5fa0ce` 08:00 首跑 setup timeout（08:01 重试成功）—— 与 Scout NightOps 00:30 同型，**setup 超时连续第 3 天跨 job 出现**。
 - 已给 4 条选题（B站 UP 主实测 OpenClaw / 双摘要引擎重叠差 / Google Workspace CLI / setup 超时自运维）。
 - 🟢 429 连续第 6 窗清零（累计 116 条）。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 3d10h33m，RSS 3.42 GB，CPU 135%。
+
+### 08:52 增量
+- 无新管线产物（B站日报未到点）。🟢 429 连续第 7 窗清零（累计 116 条），不判为恢复。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 3d11h03m，RSS 3.55 GB，CPU 135%。
