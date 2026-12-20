@@ -85,3 +85,6 @@
 - 已给 4 条选题（可灵双条同榜 / 万妖城续集衰减 / top10 换手速度 / 弹幕翻 6 倍归因）。
 - 🟡 B站日报缺 AI 点评与邮件推送已持续 3 天以上，建议 owner 明确是否补配置。
 - 🟢 429 连续第 10 窗清零（累计 116 条）。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 3d12h33m，RSS 3.46 GB，CPU 135%。
+
+### 10:52 增量
+- 无新管线产物。🟢 429 连续第 11 窗清零（累计 116 条），不判为恢复。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 3d13h03m，RSS 3.47 GB，CPU 135%。
