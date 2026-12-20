@@ -33,3 +33,8 @@
 - 🟡 slow SQLite 今日 transaction hold 20 次 / reclamation 8 次；本窗最大 6,738ms（cold-maintain，主线程阻塞近 6.7s）→ 与 setup timeout 形态一致，建议挪出主线程或错峰。
 - 🟡 main-thread stall 01:25 后 1 次（1,036ms，GC 首位），较 00:31 的 6,468ms 收敛；typebox/MCP schema 校验仍是主因候选。
 - Gateway uptime 4d04h03m，RSS 3.61 GB，CPU 137%。无新选题。
+
+### 02:22 增量
+- 无新产物。🟢 429 连续第 42 窗清零。IdleTimeout 今日第 5 次（M2.7）。🟢 01:55 后无 stall。
+- 🟡 slow SQLite 今日 transaction hold 24 次 / reclamation 11 次（半小时内 +4/+3），底层争用未停。
+- Gateway uptime 4d04h33m，RSS 3.72 GB，CPU 137%。无新选题。

@@ -149,3 +149,25 @@
 - 🟡 main-thread stall 01:25 后 1 次（1,036ms，self 首位为 GC），较 00:31 的 6,468ms 明显收敛，说明 00:59 那次 2,189ms（typebox 940.5ms）仍是主因候选，未消失但本窗不复发。
 - 🟡 Gateway uptime 4d04h03m，CPU 137%，RSS 3.61 GB。
 - 🟡 沿用未决项，本场无新增、无解除：MiniMax 充值/降额、MCP 工具目录 schema 校验精简、Scout NightOps 连续 4 天 setup timeout、memory-lancedb-pro hook 超时、memory-weekly-audit err=2、NAS 47 G、双入口重复推送、OpenRouter 402、B站日报邮件、LiteLLM 坏 profile、缺 owner 通道。
+
+## 增量 · 02:22 心跳场
+
+### Step 1 当天产物
+- 无新管线产物（08:00 / 10:00 未到，正常时序）。
+
+### Step 2 增量复盘
+- 无数据支撑的新变化；12-21 日报/摘要未出，互动率与条目数仍拿不到，不重算。
+
+### Step 3 选题建议
+- 无新素材，不追加；沿用 00:52 场 4 条。
+
+### Step 4 落盘
+- 已追加三份文件。
+
+### Step 5 异常清单
+- 🟢 429 连续第 42 窗清零（12-21 至今 0 条），仍不判为恢复。
+- 🟡 `LlmIdleTimeoutError` 今日第 5 次（~02:02，M2.7）。
+- 🟡 slow SQLite 今日累计 transaction hold **24 次**、reclamation **11 次**（01:52 场为 20/8，30 分钟内再增 4/3）→ 主线程回收任务仍在持续挤占执行时间，1:55 后虽无 stall 记录，底层争用未停。
+- 🟢 01:55 后无 main-thread stall。
+- 🟡 Gateway uptime 4d04h33m，CPU 137%，RSS 3.72 GB。
+- 🟡 沿用未决项，本场无新增、无解除。
