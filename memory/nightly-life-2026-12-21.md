@@ -38,3 +38,8 @@
 - 无新产物。🟢 429 连续第 42 窗清零。IdleTimeout 今日第 5 次（M2.7）。🟢 01:55 后无 stall。
 - 🟡 slow SQLite 今日 transaction hold 24 次 / reclamation 11 次（半小时内 +4/+3），底层争用未停。
 - Gateway uptime 4d04h33m，RSS 3.72 GB，CPU 137%。无新选题。
+
+### 02:52 增量
+- 无新产物。🟢 429 连续第 43 窗清零。🟢 本窗 IdleTimeout 0（今日 5 次）、context_overflow 0、无新 stall。
+- 🟡 slow SQLite 今日 transaction hold 26 次 / reclamation 11 次（本窗 2 次：2,257ms、1,408ms）。
+- Gateway uptime 4d05h03m，RSS 3.65 GB，CPU 137%。无新选题。

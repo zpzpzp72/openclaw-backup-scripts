@@ -171,3 +171,25 @@
 - 🟢 01:55 后无 main-thread stall。
 - 🟡 Gateway uptime 4d04h33m，CPU 137%，RSS 3.72 GB。
 - 🟡 沿用未决项，本场无新增、无解除。
+
+## 增量 · 02:52 心跳场
+
+### Step 1 当天产物
+- 无新管线产物（08:00 / 10:00 未到，正常时序）。
+
+### Step 2 增量复盘
+- 无数据支撑的新变化；12-21 日报/摘要未出，互动率与条目数仍拿不到，不重算。
+
+### Step 3 选题建议
+- 无新素材，不追加；沿用 00:52 场 4 条。
+
+### Step 4 落盘
+- 已追加三份文件。
+
+### Step 5 异常清单
+- 🟢 429 连续第 43 窗清零（12-21 至今 0 条），仍不判为恢复。
+- 🟢 本窗无 `LlmIdleTimeoutError`（今日累计 5 次）；`context_overflow` 0。
+- 🟢 本窗无新增 main-thread stall。
+- 🟡 slow SQLite 今日累计 transaction hold **26 次**、reclamation **11 次**；本窗 2 次 transaction（2,257ms / 1,408ms），主线程回收争用持续但本窗无 stall 外显。
+- 🟡 Gateway uptime 4d05h03m，CPU 137%，RSS 3.65 GB。
+- 🟡 沿用未决项，本场无新增、无解除。
