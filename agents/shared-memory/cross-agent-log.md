@@ -121,3 +121,4 @@
 - [2026-12-20] [Orchestrator] NightOps 12-20：4 路 NightOps 全 ok、cron 仅 memory-weekly-audit err=2；flat search 根因今日 3 次命中(均自愈)、429 累计 116；/mnt/h 47G(~7天)；Coder 修 CI 漏跑门禁 d1065f4(gates 24/24, pytest 82)；Scout arXiv 周末真实零。已出 Tomorrow_Action_Plan_2026-12-21.md。
 - [2026-12-20] [Orchestrator] 同根因第 7 次命中：12-20 08:00 openclaw-news-digest setup 超时（08:01:30 重试成功、err 清零、飞书推送已送达）⇒ 命中从内部任务扩散到用户可见输出，影响面升级
 - [2026-12-20] [Orchestrator] 12-20 日终：4 个不相关 job 命中 flat-search setup 超时（00:30/03:00/05:30/08:00，2.5h 间隔），全部重试自愈；auto-recall 超时 107 次；frag 7010（+1154）；/mnt/h 47G；根因仍未处置
+- [2026-12-21] [Orchestrator] 12-21 00:30 Scout NightOps setup 超时（重试成功自愈）；与 12-20 00:30 同 job 同时刻同错误 ⇒ 00:30 槽位为每日必中高危槽
