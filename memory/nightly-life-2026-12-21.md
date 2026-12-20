@@ -51,3 +51,8 @@
 - 🟡 NAS `/mnt/h` 可用 41 G / 100%（03:00 备份后较 47 G 再降）。
 - 🟡 NAS 递归 find 挂死 29 分钟（已终止），改用 df 口径。
 - Gateway uptime 4d05h33m，RSS 3.50 GB，CPU 137%。无新选题。
+
+### 03:52 增量
+- 无新产物。🟢 429 连续第 45 窗清零。🟢 本窗 IdleTimeout 0（今日 5 次）、context_overflow 0、无新 stall。
+- 🟡 slow SQLite 今日 transaction hold 30 次 / reclamation 15 次（本窗 +2/+1）。NAS 41 G / 100% 持平。
+- Gateway uptime 4d06h03m，RSS 3.47 GB，CPU 137%。无新选题。
