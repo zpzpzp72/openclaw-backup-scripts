@@ -7,3 +7,18 @@
 - Gateway uptime 4d02h33m，RSS 3.54 GB，CPU 137%。
 - 12-20 结论沿用：总播放 +4.3%，加权点赞 −1.56pp，加权币藏 +0.48pp，加权弹幕 +0.74pp；明确 AI 占比 16.4%（12-19 为 49.5%）；两天 top10 零重合。
 - 12-20 已给 12 条选题，本场不追加。
+
+### 00:52 增量
+- 上游 Scout 已出（`heartbeat/nightly-scout-2026-12-21.md`，00:37）：arXiv 1221 NEW 0 篇（周末真实零，4 list 页与 1220 逐字节 SAME；周一批次预计 12-21 09:00 上线）；The Decoder +10，OpenAI/Google/Anthropic +0；HN top30 换血 28/30，头部 Anthropic 科学自由威胁 2731、Opus 5.5 拒写生物学代码 1691、Don't pay Claude API rates 912、Block Anthropic traffic 841；LanceDB 944 行 max date 12-19。
+- 🟢 429 连续第 39 窗清零（12-21 至今 0 条）。IdleTimeout 1 次（M2.7）。context_overflow 0。
+- 🟡 **新根因线索**：00:31:45 gateway main-thread stall 6.47s，同窗 slow SQLite transaction hold 10 次 / slow reclamation 4 次，与 Scout NightOps 连续第 4 天 setup timeout 时间重合。
+- 🟡 NAS `/mnt/h` 可用 47 G / 100%（昨日 53 G）。memory-lancedb-pro hook 超时密集（12-20 全天 195 次）。memory-weekly-audit consecutiveErrors=2。
+- Gateway uptime 4d03h03m，RSS 3.72 GB，CPU 137%。
+- 本场给出 4 条选题（Anthropic 科学自由 2731 / arXiv 真实零证伪 / OpenAI 贷款+数学双线 / Meta Muse 广告化）。
+
+### 01:00 增量（Life NightOps）
+- 当日第一方产物仍未到点（新闻摘要 08:00、B站日报 10:00）；Scout 00:37 已产出，本场无新增素材，选题沿用 00:52 的 4 条。
+- 🟡 **新根因证据**：00:59:12 main-thread stall 2,189ms，profile 首位 typebox `getValidator` 940.5ms（normalizeMcpToolCatalog）；life 工具目录 276 个（MCP 231）。12-20 全天 156 次 stall 中 27 份 profile 同为该堆栈 → MCP 工具目录 schema 校验嫌疑最大，建议 owner 评估精简/缓存。
+- 🟡 今日 slow transaction hold 13 次（00:59:32 一次 5.2s/coder 库）；slow reclamation 5 次；lancedb hook 超时 12 次。
+- 🟡 Gateway CPU 137%、RSS 3.58 GB、uptime 4d03h11m；NAS 47G/100%；memory-weekly-audit 仍 err=2。
+- 🟢 IdleTimeout 仍 2 次（无新增）、context_overflow 0、MiniMax 429 0 条；17 个 cron ok。

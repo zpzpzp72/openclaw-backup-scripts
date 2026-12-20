@@ -122,3 +122,4 @@
 - [2026-12-20] [Orchestrator] 同根因第 7 次命中：12-20 08:00 openclaw-news-digest setup 超时（08:01:30 重试成功、err 清零、飞书推送已送达）⇒ 命中从内部任务扩散到用户可见输出，影响面升级
 - [2026-12-20] [Orchestrator] 12-20 日终：4 个不相关 job 命中 flat-search setup 超时（00:30/03:00/05:30/08:00，2.5h 间隔），全部重试自愈；auto-recall 超时 107 次；frag 7010（+1154）；/mnt/h 47G；根因仍未处置
 - [2026-12-21] [Orchestrator] 12-21 00:30 Scout NightOps setup 超时（重试成功自愈）；与 12-20 00:30 同 job 同时刻同错误 ⇒ 00:30 槽位为每日必中高危槽
+- [2026-12-21] [Orchestrator] 12-21 00:30 轮 heartbeat-orchestrator dur=591517ms 撞 98.6% 超时线（历史最高）；成因是 Scout NightOps setup 超时后的重试与心跳同窗竞争 CPU ⇒ 重试会放大故障而非自愈
