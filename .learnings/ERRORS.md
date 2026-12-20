@@ -2831,4 +2831,4 @@ v57/v58 连续两轮把「NAS 备份闸门」写进 ZP 的待批清单，
 ### 附带
 
 本次同时发现 news-digest 被两条链路各做一遍（shell 脚本 + agent 作业，都发同一飞书群）→
-ZP 每天收到两份摘要。**同一产出两个权威 = 伪矛盾制造机**，已立 duplicate-producer-finder。
+ZP 每天收到两份摘要。**同一产出两个权威 = 伪矛盾制造机**，已立 duplicate-producer-finder。- [2026-12-21] ERR-20261221-001: exec code-mode 再次漏传 code 参数（`Validation failed for tool "exec": code: must have required properties code`）—— 当日第 1 次。正确做法仍是顶层只传 code，shell 命令放 await exec({command, yieldMs})。另：长 sleep 命令（>150s yieldMs）会被挂为后台 session 并在之后以 completion 事件回灌，属预期行为，勿当错误。
