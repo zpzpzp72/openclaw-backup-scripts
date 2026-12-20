@@ -105,3 +105,25 @@
 - 🟡 NAS `/mnt/h` 可用 **47 G / 100%**，与 00:52 持平；12-21 03:00 备份待跑。
 - 🟢 cron payload 指定的 `agents/life/HEARTBEAT.md` 不存在（本场 read 报 ENOENT），实际以 workspace 根 `HEARTBEAT.md` + `DIRECTIVE.md` 执行巡检；建议补一份 Life 专属清单消掉每次的报错日志。
 - 🟡 沿用未决：新闻摘要双入口重复推送、OpenRouter 402 致 B站日报无 AI 点评、B站日报邮件未启用、LiteLLM 坏 profile、外网代理超时、缺 owner 通道。均只备忘不动手。
+
+## 增量 · 01:22 心跳场
+
+### Step 1 当天产物
+- Life NightOps（00:59）本场执行成功：status=ok，deliveryStatus=delivered，messageId `om_x100b7db4d260cca0b0bfb3dddcf191e`；其报告内容已落在本文件 01:00 增量节。
+- B站日报 / 新闻摘要未到点（08:00 / 10:00），正常时序。
+
+### Step 2 增量复盘
+- 本场无新数据支撑的变化，互动率与条目数指标拿不到（原因：12-21 日报与摘要尚未生成），不编、不重算。
+
+### Step 3 选题建议
+- 无新素材，不追加；沿用 00:52 场 4 条。
+
+### Step 4 落盘
+- 已追加三份文件。
+
+### Step 5 异常清单
+- 🟢 429 连续第 40 窗清零（12-21 至今 0 条），仍不判为恢复。
+- 🟡 `LlmIdleTimeoutError` 今日第 3 次（本窗 ~01:02，M2.7，59.4s）。
+- 🟢 01:02 之后无新增 main-thread stall；slow SQLite 相关 2 次。
+- 🟡 Gateway uptime 4d03h33m，CPU 137%，RSS 3.50 GB。
+- 🟡 沿用 00:52 / 01:00 两场异常项（MCP 工具目录 schema 校验致主线程卡顿嫌疑、Scout NightOps 连续 4 天 setup timeout、MiniMax 充值、memory-lancedb-pro hook 超时、memory-weekly-audit err=2、NAS 47 G、双入口推送、OpenRouter 402、B站日报邮件、LiteLLM 坏 profile、缺 owner 通道），本场无新增、无解除。

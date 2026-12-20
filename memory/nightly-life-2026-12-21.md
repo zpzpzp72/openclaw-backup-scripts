@@ -22,3 +22,8 @@
 - 🟡 今日 slow transaction hold 13 次（00:59:32 一次 5.2s/coder 库）；slow reclamation 5 次；lancedb hook 超时 12 次。
 - 🟡 Gateway CPU 137%、RSS 3.58 GB、uptime 4d03h11m；NAS 47G/100%；memory-weekly-audit 仍 err=2。
 - 🟢 IdleTimeout 仍 2 次（无新增）、context_overflow 0、MiniMax 429 0 条；17 个 cron ok。
+
+### 01:22 增量
+- Life NightOps 00:59 场成功并已投递（`om_x100b7db4d260cca0b0bfb3dddcf191e`），其内容见 01:00 节，不重复。
+- 🟢 429 连续第 40 窗清零。IdleTimeout 今日第 3 次（本窗 ~01:02，M2.7）。01:02 后无 main-thread stall，slow SQLite 2 次。context_overflow 0。
+- Gateway uptime 4d03h33m，RSS 3.50 GB，CPU 137%。无新选题。
