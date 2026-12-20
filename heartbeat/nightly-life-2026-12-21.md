@@ -193,3 +193,28 @@
 - 🟡 slow SQLite 今日累计 transaction hold **26 次**、reclamation **11 次**；本窗 2 次 transaction（2,257ms / 1,408ms），主线程回收争用持续但本窗无 stall 外显。
 - 🟡 Gateway uptime 4d05h03m，CPU 137%，RSS 3.65 GB。
 - 🟡 沿用未决项，本场无新增、无解除。
+
+## 增量 · 03:22 心跳场
+
+### Step 1 当天产物
+- 无新管线产物（08:00 / 10:00 未到，正常时序）。
+- 旁路：`memory/dreaming/{light,rem}/2026-12-21.md`、`agents/life/memory/dreaming/{light,rem}/2026-12-21.md` 及 session-corpus 12-18/12-20/12-21 回补已生成，属记忆流程，非 Life 管线。
+
+### Step 2 增量复盘
+- 无数据支撑的新变化；12-21 日报/摘要未出，互动率与条目数仍拿不到，不重算。
+
+### Step 3 选题建议
+- 无新素材，不追加；沿用 00:52 场 4 条。
+
+### Step 4 落盘
+- 已追加三份文件。
+
+### Step 5 异常清单
+- 🟢 429 连续第 44 窗清零（12-21 至今 0 条），仍不判为恢复。
+- 🟢 本窗 IdleTimeout 0（今日累计 5 次）；`context_overflow` 0。
+- 🟡 slow SQLite 今日累计 transaction hold **28 次**、reclamation **14 次**；本窗 2 次 `lifecycle-projection-commit` 达 6,073ms / 4,112ms（主线程回收投影）→ 回收类任务继续在主线程上跑长事务，与 setup timeout 时间线仍吻合。建议：把 reclamation（cold-maintain / lifecycle-projection-commit）移出主线程或错峰。
+- 🟢 main-thread stall 本窗 1 次（567ms），较 00:31 的 6,468ms 明显收敛。
+- 🟡 **NAS `/mnt/h` 可用 41 G / 100%**（00:52 为 47 G，03:00 备份后再降 6 G）→ 空间告警升级，需 owner 授权清理旧 tgz。
+- 🟡 NAS 上递归 `find -name '*.tgz'` 挂死 29 分钟（已 SIGTERM），与既往禁用 NAS 递归扫描一致；本场改用 `df` 口径，建议写进工具注意事项避免复发。
+- 🟡 Gateway uptime 4d05h33m，CPU 137%，RSS 3.50 GB。
+- 🟡 沿用未决项，本场无新增、无解除。

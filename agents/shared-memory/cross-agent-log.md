@@ -124,3 +124,4 @@
 - [2026-12-21] [Orchestrator] 12-21 00:30 Scout NightOps setup 超时（重试成功自愈）；与 12-20 00:30 同 job 同时刻同错误 ⇒ 00:30 槽位为每日必中高危槽
 - [2026-12-21] [Orchestrator] 12-21 00:30 轮 heartbeat-orchestrator dur=591517ms 撞 98.6% 超时线（历史最高）；成因是 Scout NightOps setup 超时后的重试与心跳同窗竞争 CPU ⇒ 重试会放大故障而非自愈
 - [2026-12-21] [Orchestrator] 12-21 03:00 Memory Dreaming Promotion setup 超时（重试成功自愈）；03:00 槽位连续 3 天命中同一 job ⇒ 固定槽位命中，非随机
+- [2026-12-21] [Orchestrator] /mnt/h 可用跌至 41G(100%)；13 份备份占 82GB，MAX_BACKUPS=15 还可再占 12GB，约 2 天满盘；回收站无 tgz 故清理为空操作，SMB rm 不释放空间

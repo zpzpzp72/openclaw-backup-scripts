@@ -43,3 +43,11 @@
 - 无新产物。🟢 429 连续第 43 窗清零。🟢 本窗 IdleTimeout 0（今日 5 次）、context_overflow 0、无新 stall。
 - 🟡 slow SQLite 今日 transaction hold 26 次 / reclamation 11 次（本窗 2 次：2,257ms、1,408ms）。
 - Gateway uptime 4d05h03m，RSS 3.65 GB，CPU 137%。无新选题。
+
+### 03:22 增量
+- 无新管线产物；旁路 dreaming/session-corpus 已回补（非 Life 管线）。
+- 🟢 429 连续第 44 窗清零。🟢 本窗 IdleTimeout 0（今日 5 次）、context_overflow 0。🟢 stall 1 次仅 567ms。
+- 🟡 slow SQLite 今日 transaction hold 28 次 / reclamation 14 次，本窗 2 次 lifecycle-projection-commit 6,073ms / 4,112ms 跑在主线程 → 建议回收任务移出主线程或错峰。
+- 🟡 NAS `/mnt/h` 可用 41 G / 100%（03:00 备份后较 47 G 再降）。
+- 🟡 NAS 递归 find 挂死 29 分钟（已终止），改用 df 口径。
+- Gateway uptime 4d05h33m，RSS 3.50 GB，CPU 137%。无新选题。
