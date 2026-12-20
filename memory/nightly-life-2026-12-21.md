@@ -68,3 +68,9 @@
 - 🟡 429 本窗再 12 条，12-21 累计 24 条（03:56 起连续两窗）。IdleTimeout 本窗 1 次（今日 6 次）。context_overflow 0。
 - 🟡 stall 本窗 6 次（最大 2,285ms，较 18,506ms 收敛）；slow SQLite 今日 hold 44 / reclamation 19。
 - Gateway uptime 4d07h03m，RSS 3.42 GB，CPU 137%。无新选题。
+
+### 05:22 增量
+- 🔴 **NAS `/mnt/h` 可用仅 49 M / 100%**（04:52 为 8.7 G，30 分钟再降 8.6 G），即将写满，08:00 摘要 / 10:00 日报相关写入可能失败 → 请 owner 立即处置。
+- 🟡 429 本窗 3 条，12-21 累计 27 条（速率放缓）。IdleTimeout 本窗 1 次（今日 7 次）。context_overflow 0。
+- 🟡 stall 本窗 3 次（最大 1,133ms）；slow SQLite 今日 hold 49 / reclamation 21。
+- Gateway uptime 4d07h33m，RSS 3.42 GB，CPU 137%。无新选题。
