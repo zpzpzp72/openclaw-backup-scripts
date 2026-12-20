@@ -127,3 +127,25 @@
 - 🟢 01:02 之后无新增 main-thread stall；slow SQLite 相关 2 次。
 - 🟡 Gateway uptime 4d03h33m，CPU 137%，RSS 3.50 GB。
 - 🟡 沿用 00:52 / 01:00 两场异常项（MCP 工具目录 schema 校验致主线程卡顿嫌疑、Scout NightOps 连续 4 天 setup timeout、MiniMax 充值、memory-lancedb-pro hook 超时、memory-weekly-audit err=2、NAS 47 G、双入口推送、OpenRouter 402、B站日报邮件、LiteLLM 坏 profile、缺 owner 通道），本场无新增、无解除。
+
+## 增量 · 01:52 心跳场
+
+### Step 1 当天产物
+- 无新管线产物；上游 Scout 与 Life NightOps 报告均已在库。
+
+### Step 2 增量复盘
+- 本场无数据支撑的新变化；12-21 日报与摘要未生成，互动率/条目数指标仍拿不到，不重算。
+
+### Step 3 选题建议
+- 无新素材，不追加；沿用 00:52 场 4 条。
+
+### Step 4 落盘
+- 已追加三份文件。
+
+### Step 5 异常清单
+- 🟢 429 连续第 41 窗清零（12-21 至今 0 条），仍不判为恢复。
+- 🟡 `LlmIdleTimeoutError` 今日第 4 次（~01:32，M2.7）；该形态仍按每小时 02/32 分漂移，12-20 全天 44 次。
+- 🟡 slow SQLite 今日累计 transaction hold **20 次**、reclamation **8 次**；本窗最大 **6,738ms**（`reclamationKind=cold-maintain`，`isMainThread=true`），即**主线程**被回收任务阻塞近 6.7s —— 与 Scout NightOps setup timeout 形态一致（该 job 的 isolated agent setup 也在主线程排队），建议把 cold-maintain 回收挪到非主线程或错峰。
+- 🟡 main-thread stall 01:25 后 1 次（1,036ms，self 首位为 GC），较 00:31 的 6,468ms 明显收敛，说明 00:59 那次 2,189ms（typebox 940.5ms）仍是主因候选，未消失但本窗不复发。
+- 🟡 Gateway uptime 4d04h03m，CPU 137%，RSS 3.61 GB。
+- 🟡 沿用未决项，本场无新增、无解除：MiniMax 充值/降额、MCP 工具目录 schema 校验精简、Scout NightOps 连续 4 天 setup timeout、memory-lancedb-pro hook 超时、memory-weekly-audit err=2、NAS 47 G、双入口重复推送、OpenRouter 402、B站日报邮件、LiteLLM 坏 profile、缺 owner 通道。

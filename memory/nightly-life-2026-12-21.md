@@ -27,3 +27,9 @@
 - Life NightOps 00:59 场成功并已投递（`om_x100b7db4d260cca0b0bfb3dddcf191e`），其内容见 01:00 节，不重复。
 - 🟢 429 连续第 40 窗清零。IdleTimeout 今日第 3 次（本窗 ~01:02，M2.7）。01:02 后无 main-thread stall，slow SQLite 2 次。context_overflow 0。
 - Gateway uptime 4d03h33m，RSS 3.50 GB，CPU 137%。无新选题。
+
+### 01:52 增量
+- 无新产物。🟢 429 连续第 41 窗清零。IdleTimeout 今日第 4 次（M2.7）。
+- 🟡 slow SQLite 今日 transaction hold 20 次 / reclamation 8 次；本窗最大 6,738ms（cold-maintain，主线程阻塞近 6.7s）→ 与 setup timeout 形态一致，建议挪出主线程或错峰。
+- 🟡 main-thread stall 01:25 后 1 次（1,036ms，GC 首位），较 00:31 的 6,468ms 收敛；typebox/MCP schema 校验仍是主因候选。
+- Gateway uptime 4d04h03m，RSS 3.61 GB，CPU 137%。无新选题。
