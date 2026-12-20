@@ -62,3 +62,9 @@
 
 ### 07:52 增量
 - 无新管线产物（摘要未到点）。🟢 429 连续第 5 窗清零（累计 116 条），不判为恢复。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 3d10h03m，RSS 3.43 GB，CPU 134%。
+
+### 08:22 增量
+- 当日摘要两份到位：`news_digest_20261220_080344.html`（20,759 B，脚本源）/ `news_digest_20261220_080605.html`（21,269 B，cron job 源），28/30 条、重叠 16。邮件 08:03:55 Gmail 成功；飞书 3 条（om_x100b7d45f8c4c8a8b16ee1e355213d2 / om_x100b7d45f05b28a4b1f98d947cf11c1 / om_x100b7d458f8c1ca0b3d41ef85f91d89）。**双源重复推送再现（约 3 周）。**
+- 🟡 cron job `fe5fa0ce` 08:00 首跑 setup timeout（08:01 重试成功）—— 与 Scout NightOps 00:30 同型，**setup 超时连续第 3 天跨 job 出现**。
+- 已给 4 条选题（B站 UP 主实测 OpenClaw / 双摘要引擎重叠差 / Google Workspace CLI / setup 超时自运维）。
+- 🟢 429 连续第 6 窗清零（累计 116 条）。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 3d10h33m，RSS 3.42 GB，CPU 135%。

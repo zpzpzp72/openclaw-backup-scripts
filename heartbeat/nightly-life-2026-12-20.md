@@ -174,3 +174,23 @@
 - 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.9s，32 分档）。
 - 🟢 `context_overflow` 本窗 0。
 - Gateway pid 144377，uptime 3d10h03m，RSS 3.43 GB，CPU 134%。
+
+## 增量 · 08:22 心跳场
+
+### Step 1 当天产物
+- 当日新闻摘要**两份**（双源再确认）：`reports/news_digest_20261220_080344.html`（20,759 B，系统 crontab `0 8 * * *` → `run_news_digest.sh` 产出）+ `reports/news_digest_20261220_080605.html`（21,269 B，OpenClaw cron job `fe5fa0ce` 再跑一遍脚本产出）。标题集合 28 / 30 条，重叠 **16**。
+- 推送核验：邮件 08:03:55 Gmail 成功（30 条，9892890@qq.com / 42194972@qq.com / wlpyc@126.com）；飞书群 `oc_f54afb4bc6f317bdae35af63d2a48926` 落 3 条 —— `om_x100b7d45f8c4c8a8b16ee1e355213d2`（脚本推送 080344）、`om_x100b7d45f05b28a4b1f98d947cf11c1`（cron job 推送 080605）、`om_x100b7d458f8c1ca0b3d41ef85f91d89`（delivery announce 回执）。**文件齐、推送齐，但双源重复推送再现（已持续约 3 周，非今日新增）。**
+- B站日报 `bilibili_hot_2026-12-20.md` 预定 10:00，未到点。
+
+### Step 3 选题建议（基于当日摘要实际内容）
+1. **《B站六位 UP 主直播让「龙虾」接管真实任务，GitHub 星标逼近 40 万》** ｜ 平台：B站/公众号 ｜ 角度：OpenClaw 这波热度直接落到中文 UP 主直播实测，可做「普通人怎么把 agent 塞进日常」的教程线 ｜ 素材：`reports/news_digest_20261220_080605.html` 头条摘要条目（cron job run 1797725220403 summary 同源）｜ 预估热度：高（已有中文原生案例，素材现成）。
+2. **《两个 AI 摘要引擎同一天跑同一份新闻：为什么两份结果差了 16 条重叠？》** ｜ 平台：公众号 ｜ 角度：方法向 —— 脚本侧（Tavily + DuckDuckGo）与 agent 侧（模型自选源）的信源差异，用 28/30、重叠 16 的实测对比讲「AI 摘要可复现性」 ｜ 素材：`reports/news_digest_20261220_080344.html` 与 `reports/news_digest_20261220_080605.html` ｜ 预估热度：低到中（垂类，但可复用为内部方法论）。
+3. **《Google 官方出 CLI 工具，正式支持 OpenClaw 读 Gmail 和 Drive：AI 助理的合规入口来了》** ｜ 平台：B站/X ｜ 角度：权限合规化 + 办公自动化落地的实际入口 ｜ 素材：`reports/news_digest_20261220_080344.html`（Google Workspace CLI 条目）｜ 预估热度：中高（工作流向受众明确）。
+4. **《两条 OpenClaw 定时任务连续 3 天「首跑 setup 超时」：自动化本身也开始需要 watchdog》** ｜ 平台：公众号 ｜ 角度：自运维向 —— Scout NightOps 00:30 与新闻摘要 08:00 同型失败，暴露 gateway 启动负载偏高（CPU 持续 130%+）｜ 素材：`heartbeat/nightly-scout-2026-12-20.md` 🔴 告警 1 + cron job `fe5fa0ce` run 1797724860116 ｜ 预估热度：低（内部技术向）。
+
+### Step 5 异常清单
+- 🟡 **OpenClaw cron job `fe5fa0ce` 08:00 首跑失败**：`cron: isolated agent setup timed out before runner start`，08:01 重跑成功。与 Scout NightOps 00:30 首跑超时同型 —— **setup 超时已连续第 3 天出现在不同 job 上**，指向 gateway 侧启动负载（CPU 持续 130%+、RSS 3.4–4.2 GB）。建议 owner 在非高峰期做一次 gateway 重启观察，或给这些 job 加重试退避。
+- 🟡 双源重复推送（每日两份 HTML + 群里 2–3 条）持续约 3 周，属结构性配置问题，按纪律未自行改配置；建议收敛为一个执行源。
+- 🟢 429 连续第 6 窗清零（累计 116 条），仍不判为恢复。
+- 🟡 `LlmIdleTimeoutError` 1 次（M2.7，59.5s，02 分档）；`context_overflow` 本窗 0。
+- Gateway pid 144377，uptime 3d10h33m，RSS 3.42 GB，CPU 135%。

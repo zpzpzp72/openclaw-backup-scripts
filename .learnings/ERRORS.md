@@ -2789,3 +2789,7 @@ JS 源码里的长篇 Markdown 含双引号、反引号、${} 等字符时，任
 本次想写 ERR-20261219-001 时发现该编号已被 orchestrator 占用（exec 漏传 code 参数）。
 ⇒ **写入前先查该日编号占用情况**；**幂等判据用内容指纹（标题关键词），绝不用编号**。
 （昨天正因用了编号做幂等判据，导致条目静默丢失。）
+## ERR-20261220-001 — cron 错误文本触发工具错误检测器误报
+- 现象：exec 返回 `cron: isolated agent setup timed out before runner start` 等业务错误文本后，运行时 `<error-detected>` 标签把该工具结果误判为「工具执行失败」（[exec] 前缀 + 输出内容），与 exec 本身是否成功无关。
+- 影响：只是提示噪音，不影响命令结果；无需重跑。
+- 处理：看到 error-detected 时先看工具返回 status/output 是否正常，正常则忽略，勿重复执行同一检查。
