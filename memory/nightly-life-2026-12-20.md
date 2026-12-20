@@ -97,3 +97,6 @@
 
 ### 12:22 增量
 - 无新管线产物。🟢 429 连续第 14 窗清零（累计 116 条），不判为恢复。IdleTimeout 1 次（M2.7）。context_overflow 0。Gateway uptime 3d14h33m，RSS 3.53 GB，CPU 135%。
+
+### 12:52 增量
+- 无新管线产物。🟢 429 连续第 15 窗清零（累计 116 条），不判为恢复。IdleTimeout 与 context_overflow 本窗均 0。Gateway uptime 3d15h03m，RSS 3.48 GB，CPU 135%。
