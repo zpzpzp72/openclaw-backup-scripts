@@ -62,3 +62,9 @@
 - 🟡 main-thread stall 本窗 6 次，最大 **18,506ms**（04:06:21，task=agent.prepare，self 首位 [native]），另 2,287ms typebox。slow SQLite 今日 hold 39 / reclamation 19。
 - 🟢 本窗 IdleTimeout 0（今日 5 次）；context_overflow 0。🟡 NAS 可用 36 G / 100%（再降 5 G）。
 - Gateway uptime 4d06h33m，RSS 3.52 GB，CPU 137%。无新选题。
+
+### 04:52 增量
+- 🔴 **NAS `/mnt/h` 可用 8.7 G / 100%**（04:22 为 36 G，半小时降 27 G），需 owner 立即决定清理/扩容。
+- 🟡 429 本窗再 12 条，12-21 累计 24 条（03:56 起连续两窗）。IdleTimeout 本窗 1 次（今日 6 次）。context_overflow 0。
+- 🟡 stall 本窗 6 次（最大 2,285ms，较 18,506ms 收敛）；slow SQLite 今日 hold 44 / reclamation 19。
+- Gateway uptime 4d07h03m，RSS 3.42 GB，CPU 137%。无新选题。
