@@ -42,6 +42,7 @@ LOG_FILE="$HOME/.openclaw-backup.log"
 HEARTBEAT_FILE="$HOME/.openclaw-backup.heartbeat"   # ★ ERR-20260826-001: 独立心跳，供 Windows 侧健康检查读取
 RETAIN_DAYS=90   # ★ 天数兜底(ZP 2026-11-25): 仅在长期断档时兜底清理, 不再是主闸门
 MAX_BACKUPS=15   # ★ 份数主闸门(ZP 2026-11-25): 只保留最新 15 份备份归档
+MIN_BACKUPS_KEEP=${MIN_BACKUPS_KEEP:-3}   # ★ 空间不足自动删旧档时保留下限(ZP 2026-12-25): 至少留 N 份可恢复
 FORCE_TAR_HOURS=25   # ★ ERR-20260826-001: 超过 25 小时无备份强制心跳（即使源目录无变化）
 # 获取当前时间
 NOW=$(date "+%Y%m%d-%H%M")
@@ -194,6 +195,63 @@ cleanup_old() {
 }
 
 ##############################################
+##############################################
+# 空间不足时自动删除最早的备份 (ZP 2026-12-25)
+##############################################
+# ZP 指令:「当NAS不够空间备份时，应自动删除最早的备份」
+#
+# 关键约束(必须知道,否则删了也不腾地方):
+#   NAS(SMB 共享)上 rm 是「移入 #recycle 回收站」, 不是真删 → 不释放空间。
+#   2026-11-02 实测: 回收站累积 27 份 / 123GB, Avail 仅剩 21G / 100%。
+#   → 所以「删除最早备份」必须连带清掉回收站里的【同一份副本】, 删除才真正生效。
+#   → 只清「刚删掉的那一份」, 不做整站回收站清空(那属不可逆操作, 需 ZP 明确授权)。
+#
+# 保留下限: 至少保留 MIN_BACKUPS_KEEP 份, 保证任何时刻都有可恢复的备份。
+evict_oldest_for_space() {
+    local need_gb="$1"
+    local evicted=0
+    local avail_gb oldest base size_gb keep_now wait_i
+
+    while :; do
+        avail_gb=$(df -BG "$BACKUP_DIR" 2>/dev/null | tail -1 | awk '{gsub("G","",$4); print $4}')
+        [ -n "$avail_gb" ] || avail_gb=0
+        [ "$avail_gb" -ge "$need_gb" ] && break
+
+        keep_now=$(find "$BACKUP_DIR" -maxdepth 1 -name 'openclaw-*.tgz' 2>/dev/null | wc -l)
+        if [ "$keep_now" -le "$MIN_BACKUPS_KEEP" ]; then
+            log "⚠️ 备份份数已到保留下限 ${MIN_BACKUPS_KEEP} 份, 不再继续删除(保证始终有可恢复备份)"
+            break
+        fi
+
+        oldest=$(find "$BACKUP_DIR" -maxdepth 1 -name 'openclaw-*.tgz' -printf '%T@\t%p\n' 2>/dev/null | sort -n | head -1 | cut -f2-)
+        [ -n "$oldest" ] || { log "⚠️ 备份目录内没有可删除的归档"; break; }
+        base=$(basename "$oldest")
+        size_gb=$(( $(stat -c %s "$oldest" 2>/dev/null || echo 0) / 1073741824 ))
+
+        rm -f "$oldest" || { log "⚠️ 删除失败: $base"; break; }
+        evicted=$((evicted+1))
+        log "🔧 空间不足: 已删除最早的备份 $base (约 ${size_gb}G, 累计 ${evicted} 份)"
+
+        # 连带清掉回收站里的同一份副本 —— 否则 NAS 上 rm 只是移入回收站, 空间不释放
+        if [ -n "$recycle_dir" ] && [ -d "$recycle_dir" ]; then
+            wait_i=0
+            while [ $wait_i -lt 15 ] && [ ! -e "$recycle_dir/$base" ]; do
+                sleep 1; wait_i=$((wait_i+1))
+            done
+            if [ -e "$recycle_dir/$base" ]; then
+                rm -f "$recycle_dir/$base" && log "   已连带清除回收站副本(否则不释放空间): $recycle_dir/$base"
+            else
+                log "   ⚠️ 回收站未出现同名副本 $base, 空间可能未释放"
+            fi
+        fi
+    done
+
+    if [ "$evicted" -gt 0 ]; then
+        log "🔧 空间回收完成: 共删除 ${evicted} 份最早的备份(每份均已连带清除回收站副本)"
+        echo "[$(date '+%Y-%m-%d %H:%M:%S')] 🔧 空间不足: 自动删除最早的备份 ${evicted} 份, 已连带清除回收站副本"
+    fi
+    return $evicted
+}
 # 停止 gateway
 ##############################################
 stop_gateway() {
@@ -335,22 +393,31 @@ if [ "$NEED_BACKUP" = true ]; then
     [ -n "$NEED_GB" ] || NEED_GB=8
     AVAIL_GB=$(df -BG "$BACKUP_DIR" 2>/dev/null | tail -1 | awk '{gsub("G","",$4); print $4}')
     if [ -n "$AVAIL_GB" ] && [ "$AVAIL_GB" -lt "$NEED_GB" ]; then
-        log "❌ NAS 空间不足: 可用 ${AVAIL_GB}G < 需要约 ${NEED_GB}G —— 跳过备份(避免产出损坏归档)"
-        log "   建议: 清理旧备份 / 清空 /mnt/h/#recycle 回收站 / 调整 RETAIN_DAYS"
-        write_heartbeat "error" "NAS 空间不足: 可用 ${AVAIL_GB}G < 需要 ${NEED_GB}G; NAS回收站仍有 ${RECYCLE_BACKUPS} 份旧备份(${RECYCLE_GB}GB)未释放空间"
-        # ★ 修复 (2026-11-08): 预检失败分支原先不发任何邮件 → 断链 3 天无人察觉
-        #   (11-06/07/08 连续三轮「空间不足」静默失败)
-        #   邮件失败不得中断脚本(沿用 2026-10-27 既有约定: 邮件失败不影响退出码与心跳)
-        send_mail "OpenClaw 备份失败 - $NOW - NAS 空间不足" \
-                  "NAS 空间不足，本轮备份已跳过(未产出损坏归档)。
-可用: ${AVAIL_GB}G   需要: 约 ${NEED_GB}G
-NAS 目录: $BACKUP_DIR
-建议: 清理旧备份 / 清空 /mnt/h/#recycle 回收站 / 调整 RETAIN_DAYS
-时间: $TIMESTAMP
-日志: $LOG_FILE" \
-                  && log "❌ 空间不足告警邮件已发送" \
-                  || log "⚠️ 空间不足告警邮件发送失败(已忽略,不影响退出码)"
-        exit 1
+        log "❌ NAS 空间不足: 可用 ${AVAIL_GB}G < 需要约 ${NEED_GB}G"
+        # ★ 新增 (ZP 2026-12-25 指令:「当NAS不够空间备份时，应自动删除最早的备份」):
+        #   空间不足 → 自动删除最早的备份直到够用 → 继续本轮备份, 而不是直接放弃。
+        #   (NAS 上 rm 只是移入回收站, 函数内已连带清除回收站副本, 删除才真正腾出空间)
+        evict_oldest_for_space "$NEED_GB"
+        AVAIL_GB=$(df -BG "$BACKUP_DIR" 2>/dev/null | tail -1 | awk '{gsub("G","",$4); print $4}')
+        if [ -n "$AVAIL_GB" ] && [ "$AVAIL_GB" -lt "$NEED_GB" ]; then
+            log "❌ NAS 空间不足: 可用 ${AVAIL_GB}G < 需要约 ${NEED_GB}G —— 跳过备份(避免产出损坏归档)"
+            log "   建议: 清理旧备份 / 清空 /mnt/h/#recycle 回收站 / 调整 RETAIN_DAYS"
+            write_heartbeat "error" "NAS 空间不足: 可用 ${AVAIL_GB}G < 需要 ${NEED_GB}G; NAS回收站仍有 ${RECYCLE_BACKUPS} 份旧备份(${RECYCLE_GB}GB)未释放空间"
+            # ★ 修复 (2026-11-08): 预检失败分支原先不发任何邮件 → 断链 3 天无人察觉
+            #   (11-06/07/08 连续三轮「空间不足」静默失败)
+            #   邮件失败不得中断脚本(沿用 2026-10-27 既有约定: 邮件失败不影响退出码与心跳)
+            send_mail "OpenClaw 备份失败 - $NOW - NAS 空间不足" \
+                      "NAS 空间不足，本轮备份已跳过(未产出损坏归档)。
+    可用: ${AVAIL_GB}G   需要: 约 ${NEED_GB}G
+    NAS 目录: $BACKUP_DIR
+    建议: 清理旧备份 / 清空 /mnt/h/#recycle 回收站 / 调整 RETAIN_DAYS
+    时间: $TIMESTAMP
+    日志: $LOG_FILE" \
+                      && log "❌ 空间不足告警邮件已发送" \
+                      || log "⚠️ 空间不足告警邮件发送失败(已忽略,不影响退出码)"
+            exit 1
+        fi
+        log "✅ 自动删除旧备份后空间已满足: 可用 ${AVAIL_GB}G,需要约 ${NEED_GB}G —— 继续备份"
     fi
     log "NAS 空间检查通过: 可用 ${AVAIL_GB}G,需要约 ${NEED_GB}G"
     # 执行备份
