@@ -17,6 +17,7 @@ _Curated insights from sessions past. Updated periodically from daily notes._
   - **心跳**: `~/.openclaw-backup.heartbeat` (last_run_epoch/last_backup_epoch/status/detail)
   - **强制 tar 兜底**: 距上次备份 >25h (FORCE_TAR_HOURS) 即使无变化也 tar 一次
   - **保留策略 (2026-11-25 ZP 改)**: **份数主闸门 `MAX_BACKUPS=15`**（只保留最新 15 份）+ 天数兜底 `RETAIN_DAYS=90`。原为 `RETAIN_DAYS=30`（按天，日更下≈30 份）。选份数而非天数的原因：备份频率一变（补跑/双触发）份数就超标，而 NAS 空间是硬约束。改动在 `cleanup_old()` 内，已用 20 份合成档验证「保留最新 15、移出最旧 5、天数兜底 0 误伤」。
+  - **★ 空间不足自动删最早备份 (2026-12-25 ZP 指令)**: 脚本新增 `evict_oldest_for_space()` + `MIN_BACKUPS_KEEP=3`（保留下限）。空间预检失败时 → 删最旧归档直到够用 → **继续本轮备份**（不再直接放弃）；删完仍不足才告警 + exit 1。**关键：NAS 上 `rm` 只是移入 #recycle 不释放空间 → 必须连带清除回收站里同名副本**（只清自己删的那份，不整站清空）。沙盒实测通过（删最旧/连带清除/下限停手）。提交 0695576f。  - **⚠️ 备份依赖 WSL 开机**：12-22~12-24 备份断 3 天真因是 WSL 未开机（不是空间），WSL 不开则备份链整段静默中断、无告警通道。待议：是否需要 NAS/Windows 侧独立备份。  - **⚠️ 阈值型机制勿误诊**（ERR-20261220-001）：12-17~12-20 我连续两轮把「15 份闸门未生效」写进 ZP 待批清单，实测当前只有 12 份 < 15 阈值 → **闸门按设计不触发**，空间日降 6.2G 是「日增 1 份未到阈值」的预期行为。判据：先读当前值与阈值，再看现象。
   - **⚠️ 空间释放在两处**: NAS 上 `rm` = 移入 `#recycle/`，**不释放空间** → 主脚本删档只搬不还；真释放必须跑 `scripts/nas-recycle-cleanup.sh --execute --days N`（删回收站**内部**文件才真释放）。主脚本与回收站清理是**两条独立链路**，缺一不可。
   - **2026-11-25 实测清理**: 回收站 12 份 / 76.2 GB（10-14 ~ 11-05）已清空，NAS 可用 192G → **269G**（98% → 97%）。生效区当时 9 份 / 57.9 GB（单份均 6.43 GB，较 8 月的 4.3 GB 明显变大）。
   - **兜底副本**: root 分区 `/home/zhiping/openclaw-backups/` 有 7 份 / 42 GB 原生 `openclaw backup create` 归档（与 NAS 解耦），NAS 清理不影响恢复能力。<!-- project: github.com/zpzpzp72/openclaw-backup-scripts -->
